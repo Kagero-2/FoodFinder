@@ -27,20 +27,12 @@ function konteksWaktu() {
 }
 
 function tampilkanSapaan() {
-  var namaDepan = data.profil.nama.split(" ")[0];
-  if (sudahMasuk()) {
-    document.getElementById("sapaan").textContent = "Mau makan apa " + sapaanWaktu() + " ini, " + namaDepan + "?";
-  } else {
-    document.getElementById("sapaan").textContent = "Mau makan apa " + sapaanWaktu() + " ini?";
-  }
   var k = konteksWaktu();
-  document.getElementById("konteks").innerHTML = '<span class="redup">' + k.pesan + '</span><span class="baris">' + ikon("pin", 16) + "Dari " + aman(kosAktif().nama) + ' <a href="profil.html#kos">Ubah</a></span>';
+  document.getElementById("konteks").textContent = k.pesan + ". Temukan warung yang pas di sekitarmu.";
   var chipCepat = [
     { filter: k.filter, label: k.label },
     { filter: "buka", label: "Buka sekarang" },
-    { filter: "murah", label: "Harga mahasiswa" },
-    { filter: "dekat", label: "Dekat < 500 m" },
-    { filter: "piring", label: "Isi Piringku" }
+    { filter: "murah", label: "Harga mahasiswa" }
   ];
   var htmlChip = "";
   for (var c = 0; c < chipCepat.length; c++) {
@@ -56,13 +48,8 @@ function tampilkanPanduan() {
     return;
   }
   kotak.hidden = false;
-  var html = '<div class="baris-antara"><div class="kolom"><h2 id="judulPanduan">Mulai dalam 3 langkah</h2><p class="redup">Sekarang: ' + aman(kosAktif().nama) + " · " + rupiah(data.budget) + " per makan</p></div>";
-  html += '<div class="baris"><a class="tombol utama" href="profil.html">Atur budget dan kos</a><button type="button" class="tombol" onclick="sudahPaham()">Sudah paham</button></div></div>';
-  html += '<ol class="deret-langkah">';
-  html += '<li class="langkah"><span class="nomor">1</span>Atur budget dan kos</li>';
-  html += '<li class="langkah"><span class="nomor">2</span>Pilih warung</li>';
-  html += '<li class="langkah"><span class="nomor">3</span>Catat makanmu</li>';
-  html += "</ol>";
+  var html = '<div class="kolom"><h2 id="judulPanduan">Sesuaikan rekomendasimu</h2><p class="kecil-teks">Sekarang: ' + aman(kosAktif().nama) + " · " + rupiah(data.budget) + " per makan</p></div>";
+  html += '<div class="baris"><a class="tombol" href="profil.html">Atur budget dan kos</a><button type="button" class="tombol-teks" onclick="sudahPaham()">Sudah paham</button></div>';
   kotak.innerHTML = html;
 }
 
@@ -71,19 +58,6 @@ function sudahPaham() {
   simpanData();
   tampilkanPanduan();
   document.getElementById("sapaan").focus();
-}
-
-function lencanaProgres() {
-  var streak = hitungStreakHemat();
-  if (streak >= 1) {
-    return '<a class="lencana-progres api" href="jurnal.html">' + ikon("flame", 18) + "<span><strong>Streak hemat " + streak + " hari</strong> · pengeluaran harian di bawah batas " + ribu(data.budget * 3) + "</span></a>";
-  }
-  var mingguan = hitungSeimbangMingguan();
-  if (mingguan.total >= 1) {
-    var persen = Math.round(mingguan.seimbang / mingguan.total * 100);
-    return '<a class="lencana-progres daun" href="jurnal.html">' + ikon("leaf", 18) + "<span><strong>Isi Piringku " + mingguan.seimbang + " dari " + mingguan.total + " makan</strong> minggu ini</span>" + '<span class="mini-bar" aria-hidden="true"><span style="width:' + persen + '%"></span></span></a>';
-  }
-  return '<a class="lencana-progres mulai" href="jurnal.html">' + ikon("sparkle", 18) + "<span><strong>Catat makan pertamamu</strong> untuk mulai streak hemat</span></a>";
 }
 
 function tampilkanKategori() {
@@ -95,7 +69,10 @@ function tampilkanKategori() {
     ["Martabak", "dome", "ungu"],
     ["Sayuran", "leaf", "hijau"],
     ["Rumahan", "home", "oranye"],
-    ["Sarapan", "coffee", "biru"]
+    ["Sarapan", "coffee", "biru"],
+    ["Ayam & Lele", "utensils", "merah"],
+    ["Soto & Bakso", "bowl", "kuning"],
+    ["Nasi Goreng & Bowl", "pot", "ungu"]
   ];
   var html = "<ul>";
   for (var i = 0; i < daftar.length; i++) {
@@ -111,44 +88,9 @@ function tampilkanKategori() {
     html += '<img src="' + berkas + '" alt="" onload="this.parentNode.classList.add(\'berfoto\')" onerror="this.remove()"></span>';
     html += '<span class="nama-ubin">' + aman(daftar[i][0]) + '</span><span class="jumlah-ubin">' + jumlah + " warung</span></a></li>";
   }
+  html += '<li><a class="ubin-kategori" href="warung.html?f="><span class="ikon-ubin" aria-hidden="true">' + ikon("compass", 28) + '</span><span class="nama-ubin">Semua</span><span class="jumlah-ubin">' + daftarWarung.length + " warung</span></a></li>";
   html += "</ul>";
   document.getElementById("kategori").innerHTML = html;
-}
-
-function tampilkanJatah() {
-  var kotakJatah = document.getElementById("kotakJatah");
-  kotakJatah.classList.toggle("ringkas", !sudahMasuk());
-  if (!sudahMasuk()) {
-    var ajak = '<div class="ajak-masuk"><div class="ikon-bulat" aria-hidden="true">' + ikon("wallet", 22) + '</div><div class="kolom" style="flex:1;gap:2px"><p class="tebal">Pantau sisa jatah makan mingguanmu</p><p class="kecil-teks">Masuk untuk mencatat makan dan melihat rekap 7 hari.</p></div>';
-    ajak += '<div class="baris"><a class="tombol utama" href="' + tautanMasuk("masuk") + '">Masuk</a><a class="tombol-teks" href="' + tautanMasuk("daftar") + '">Daftar gratis</a></div></div>';
-    kotakJatah.innerHTML = ajak;
-    return;
-  }
-  var sisa = sisaJatah();
-  var jatah = jatahMingguan();
-  var persenPakai = Math.min(100, Math.round((jatah - sisa) / jatah * 100));
-  var menipis = sisa / jatah < 0.25;
-  var html = '<div class="baris-antara"><div class="kolom">';
-  html += '<p class="baris"><span>Sisa jatah 7 hari</span><a href="jurnal.html">Buka jurnal</a></p>';
-  html += '<p class="baris"><span class="angka-besar' + (menipis ? " merah" : "") + '">' + rupiah(sisa) + '</span><span class="kecil-teks">Sesuai budget, cukup ' + teksHari(perkiraanHari()) + " lagi · ±" + Math.floor(sisa / data.budget) + "× makan</span></p>";
-  html += '</div><div class="baris">';
-  html += '<button type="button" class="tombol" onclick="bukaCatat()">' + ikon("plus", 18) + "Catat</button>";
-  html += '<button type="button" class="tombol" aria-pressed="' + data.tanggalTua + '" onclick="gantiTanggalTua()">' + (data.tanggalTua ? ikon("check", 18) : "") + "Tanggal Tua</button>";
-  html += "</div></div>";
-  html += '<div class="progress' + (menipis ? " merah" : "") + '" role="img" aria-label="Terpakai ' + persenPakai + ' persen dari jatah 7 hari"><span style="width:' + persenPakai + '%"></span></div>';
-  html += lencanaProgres();
-  if (data.tanggalTua) {
-    html += '<p class="kecil-teks">Mode Tanggal Tua aktif: rekomendasi dan daftar warung hanya menampilkan yang ≤ Rp 13.000.</p>';
-  }
-  kotakJatah.innerHTML = html;
-}
-
-function gantiTanggalTua() {
-  data.tanggalTua = !data.tanggalTua;
-  data.urutanRekomendasi = 0;
-  simpanData();
-  tampilkanHalaman();
-  tampilkanToast(data.tanggalTua ? "Mode Tanggal Tua aktif" : "Mode Tanggal Tua dimatikan");
 }
 
 function warungUntukRekomendasi() {
@@ -185,83 +127,98 @@ function pilihanTeratas() {
 
 function tampilkanRekomendasi() {
   var kotak = document.getElementById("kotakRekomendasi");
+  var lipatan = kotak.querySelector(".rek-atur");
+  var terbuka = !!(lipatan && lipatan.open);
+  var fokus = document.activeElement && kotak.contains(document.activeElement) ? document.activeElement.getAttribute("data-fokus") : null;
   var sekali = data.modeRekomendasi !== "paket";
-  var html = '<div class="segmen" role="group" aria-label="Jenis rekomendasi">';
-  html += '<button type="button" aria-pressed="' + sekali + '" onclick="gantiMode(\'sekali\')">Sekali makan</button>';
-  html += '<button type="button" aria-pressed="' + !sekali + '" onclick="gantiMode(\'paket\')">Paket seharian</button>';
+  var isi = sekali ? isiSekaliMakan() : isiPaket();
+  var html = "";
+  if (data.tanggalTua) {
+    html += '<p class="rek-catatan">Mode Tanggal Tua: hanya yang ≤ Rp 13.000. <button type="button" class="tombol-teks" onclick="gantiTanggalTua()">Matikan</button></p>';
+  }
+  if (data.diet.length > 0 && warungUntukRekomendasi().dietGagal) {
+    html += '<p class="rek-catatan">Belum ada warung yang cocok dengan semua preferensimu (' + teksDiet() + "), jadi ditampilkan semua.</p>";
+  }
+  html += isi.utama;
+  html += '<details class="rek-atur"' + (terbuka ? " open" : "") + '><summary data-fokus="atur">Atur rekomendasi</summary><div class="rek-atur-isi">';
+  html += '<div class="segmen" role="group" aria-label="Jenis rekomendasi">';
+  html += '<button type="button" data-fokus="sekali" aria-pressed="' + sekali + '" onclick="gantiMode(\'sekali\')">Sekali makan</button>';
+  html += '<button type="button" data-fokus="paket" aria-pressed="' + !sekali + '" onclick="gantiMode(\'paket\')">Paket seharian</button>';
   html += "</div>";
-  if (data.diet.length > 0) {
-    var gagal = warungUntukRekomendasi().dietGagal;
-    html += '<p class="tag ' + (gagal ? "oranye" : "hijau") + '">' + ikon("leaf", 14) + (gagal ? "Belum ada warung yang cocok dengan semua preferensimu (" + teksDiet() + "), jadi ditampilkan semua" : "Disesuaikan dengan preferensimu: " + teksDiet()) + "</p>";
+  if (data.diet.length > 0 && !warungUntukRekomendasi().dietGagal) {
+    html += '<p class="kecil-teks">Disesuaikan dengan preferensimu: ' + teksDiet() + "</p>";
   }
-  if (sekali) {
-    html += isiSekaliMakan();
-  } else {
-    html += isiPaket();
-  }
+  html += isi.atur + "</div></details>";
   kotak.innerHTML = html;
+  if (fokus) {
+    var tujuan = kotak.querySelector('[data-fokus="' + fokus + '"]');
+    if (tujuan) {
+      tujuan.focus({ preventScroll: true });
+    }
+  }
 }
 
 function isiSekaliMakan() {
   var hasil = pilihanTeratas();
   var teratas = hasil.teratas;
-  var html = "";
   var beruntun = teksBeruntun();
-  html += '<div class="kolom"><h2 id="judulRekomendasi" class="baris"><span style="color:var(--accent-ink)">' + ikon("sparkle", 18) + "</span>" + (hasil.hitung.belumCukup ? "Pilihan buat kamu sekarang" : "Rekomendasi dari kebiasaanmu") + "</h2>";
+  var judul = '<h2 id="judulRekomendasi">' + (hasil.hitung.belumCukup ? "Pilihan buat kamu" : "Rekomendasi buat kamu") + "</h2>";
+  var atur = "";
   if (!sudahMasuk()) {
-    html += '<p class="redup">Pilihan umum sesuai jam dan budget. <a href="' + tautanMasuk("masuk") + '">Masuk</a> lalu catat makanmu supaya rekomendasi belajar seleramu.</p>';
+    atur += '<p class="kecil-teks">Pilihan umum sesuai jam dan budget. <a href="' + tautanMasuk("masuk") + '">Masuk</a> lalu catat makanmu supaya rekomendasi belajar seleramu.</p>';
   } else if (hasil.hitung.belumCukup) {
-    html += '<p class="redup">Catat makan minimal 3 kali supaya rekomendasi belajar seleramu (sekarang ' + hasil.hitung.jumlahCatatan + ").</p>";
+    atur += '<p class="kecil-teks">Catat makan minimal 3 kali supaya rekomendasi belajar seleramu (sekarang ' + hasil.hitung.jumlahCatatan + ").</p>";
   } else {
-    html += '<p class="redup">' + (beruntun ? beruntun + ". " : "") + "Belajar dari " + hasil.hitung.jumlahCatatan + " catatan makan 30 hari terakhir, yang baru kamu makan sengaja dilewati.</p>";
+    atur += '<p class="kecil-teks">' + (beruntun ? beruntun + ". " : "") + "Belajar dari " + hasil.hitung.jumlahCatatan + " catatan makan 30 hari terakhir, yang baru kamu makan sengaja dilewati.</p>";
   }
-  html += "</div>";
   var variasi = [["aman", "Favorit", "Lebih sering yang sudah kamu suka"], ["seimbang", "Seimbang", "Campuran favorit dan yang baru"], ["baru", "Coba baru", "Lebih banyak warung yang belum pernah dicoba"]];
   var petunjuk = "";
-  html += '<div class="baris"><div class="segmen" role="group" aria-label="Variasi rekomendasi" aria-describedby="petunjukVariasi">';
+  atur += '<div class="baris"><div class="segmen" role="group" aria-label="Variasi rekomendasi" aria-describedby="petunjukVariasi">';
   for (var v = 0; v < variasi.length; v++) {
-    html += '<button type="button" aria-pressed="' + (data.variasi === variasi[v][0]) + '" onclick="gantiVariasi(\'' + variasi[v][0] + '\')">' + variasi[v][1] + "</button>";
+    atur += '<button type="button" data-fokus="' + variasi[v][0] + '" aria-pressed="' + (data.variasi === variasi[v][0]) + '" onclick="gantiVariasi(\'' + variasi[v][0] + '\')">' + variasi[v][1] + "</button>";
     if (data.variasi === variasi[v][0]) {
       petunjuk = variasi[v][2];
     }
   }
-  html += '</div><span id="petunjukVariasi" class="kecil-teks">' + petunjuk + "</span></div>";
+  atur += '</div><span id="petunjukVariasi" class="kecil-teks">' + petunjuk + "</span></div>";
   if (teratas.length === 0) {
-    html += '<p class="kotak-info">Belum ada warung yang cocok. Coba matikan mode Tanggal Tua atau tampilkan lagi warung yang disembunyikan.</p>';
-    html += tombolTampilkanLagi();
-    return html;
+    atur += tombolTampilkanLagi();
+    return { utama: judul + '<p class="kotak-info">Belum ada warung yang cocok. Coba matikan mode Tanggal Tua atau tampilkan lagi warung yang disembunyikan.</p>', atur: atur };
   }
   var nomor = data.urutanRekomendasi % teratas.length;
   var pilihan = teratas[nomor];
   var w = pilihan.warung;
-  html += '<div aria-live="polite" class="baris" style="align-items:flex-start;gap:16px">';
-  html += fotoWarung(w, "kotak sedang");
-  html += '<div class="kolom"><p id="namaRekomendasi" tabindex="-1" style="font-size:19px;font-weight:600">' + aman(w.nama) + "</p>";
-  html += '<p class="meta">' + w.kategori + " · ★ " + w.rating.toFixed(1).replace(".", ",") + "</p>";
-  html += '<p class="jalan-kaki">' + ikon("pin", 16) + "<span>±" + w.menit + " mnt jalan · ±" + w.jarakKos + " m ke " + namaArah(w.arah) + " (perkiraan)</span></p>";
-  html += '<p class="menu">' + aman(w.menuAndalan) + '</p><p class="harga">Mulai <strong style="font-size:15px">' + rupiah(w.harga) + "</strong></p></div></div>";
-  html += '<ul class="baris daftar-polos" style="flex-direction:row;gap:4px 16px" aria-label="Kenapa ini?">';
+  var html = judul + '<div class="rek-unggulan" aria-live="polite">';
+  html += '<div class="rek-foto">' + fotoWarung(w, "penuh") + "</div>";
+  html += '<div class="rek-isi"><p id="namaRekomendasi" tabindex="-1">' + aman(w.nama) + "</p>";
+  html += '<p class="meta">' + w.kategori + ' · <span class="meta-rating"><span class="bintang">' + ikon("star", 14) + "</span>" + w.rating.toFixed(1).replace(".", ",") + "</span></p>";
+  html += '<p class="rek-jarak">±' + w.menit + " mnt jalan · ±" + w.jarakKos + " m (perkiraan)</p>";
+  html += '<p class="harga">Mulai <strong>' + rupiah(w.harga) + "</strong> " + (w.harga <= data.budget ? '<span class="tag hijau">Sesuai budget</span>' : '<span class="tag oranye">Lebih ' + rupiah(w.harga - data.budget) + "</span>") + "</p>";
+  if (!w.bukaSekarang) {
+    html += '<p class="rek-tutup">Tutup, buka ' + jamTeks(w.buka) + "</p>";
+  }
+  html += '<div class="rek-aksi"><a class="tombol utama" href="detail.html?id=' + w.id + '">Lihat detail</a>';
+  if (teratas.length > 1) {
+    html += '<button type="button" class="tombol" data-fokus="lain" aria-label="Pilihan lain, sekarang pilihan ' + (nomor + 1) + " dari " + teratas.length + '" onclick="pilihanLain(' + teratas.length + ')">' + ikon("rotate", 18) + "Pilihan lain</button>";
+  }
+  html += "</div></div></div>";
+  atur += '<ul class="baris daftar-polos" style="flex-direction:row;gap:4px 16px" aria-label="Kenapa ini?">';
   if (w.bukaSekarang) {
-    html += '<li class="baris hijau-teks kecil-teks" style="color:var(--green)">' + ikon("check", 14) + "Buka sampai " + jamTeks(w.tutup) + "</li>";
+    atur += '<li class="baris hijau-teks kecil-teks" style="color:var(--green)">' + ikon("check", 14) + "Buka sampai " + jamTeks(w.tutup) + "</li>";
   } else {
-    html += '<li class="baris merah-teks kecil-teks" style="color:var(--red)">' + ikon("clock", 14) + "Tutup, buka " + jamTeks(w.buka) + "</li>";
+    atur += '<li class="baris merah-teks kecil-teks" style="color:var(--red)">' + ikon("clock", 14) + "Tutup, buka " + jamTeks(w.buka) + "</li>";
   }
   if (w.harga <= data.budget) {
-    html += '<li class="baris kecil-teks" style="color:var(--green)">' + ikon("check", 14) + "Sesuai budget</li>";
+    atur += '<li class="baris kecil-teks" style="color:var(--green)">' + ikon("check", 14) + "Sesuai budget</li>";
   } else {
-    html += '<li class="baris kecil-teks" style="color:var(--amber)">Lebih ' + rupiah(w.harga - data.budget) + " dari budget</li>";
+    atur += '<li class="baris kecil-teks" style="color:var(--amber)">Lebih ' + rupiah(w.harga - data.budget) + " dari budget</li>";
   }
   for (var a = 0; a < pilihan.alasan.length && a < 2; a++) {
-    html += '<li class="baris kecil-teks" style="color:var(--green)">' + ikon("check", 14) + aman(pilihan.alasan[a].t) + "</li>";
+    atur += '<li class="baris kecil-teks" style="color:var(--green)">' + ikon("check", 14) + aman(pilihan.alasan[a].t) + "</li>";
   }
-  html += "</ul>";
-  html += '<div class="baris"><a class="tombol utama" href="detail.html?id=' + w.id + '">Lihat detail</a>';
-  if (teratas.length > 1) {
-    html += '<button type="button" class="tombol" aria-label="Pilihan lain, sekarang pilihan ' + (nomor + 1) + " dari " + teratas.length + '" onclick="pilihanLain(' + teratas.length + ')">' + ikon("rotate", 18) + "Pilihan lain (" + (nomor + 1) + "/" + teratas.length + ")</button>";
-  }
-  html += "</div>";
-  html += '<div class="baris"><button type="button" class="tombol-teks abu" aria-label="Kurang cocok: sembunyikan ' + aman(w.nama) + ' selama 7 hari" onclick="kurangCocok(\'' + w.id + '\')">Kurang cocok</button>' + tombolTampilkanLagi() + "</div>";
-  return html;
+  atur += "</ul>";
+  atur += '<div class="baris"><button type="button" class="tombol-teks abu" aria-label="Kurang cocok: sembunyikan ' + aman(w.nama) + ' selama 7 hari" onclick="kurangCocok(\'' + w.id + '\')">Kurang cocok</button>' + tombolTampilkanLagi() + "</div>";
+  return { utama: html, atur: atur };
 }
 
 function jumlahDisembunyikan() {
@@ -374,7 +331,7 @@ function isiPaket() {
   var slot = [["Pagi", ambil(pagi, 0)], ["Siang", ambil(siang, 1)], ["Malam", ambil(malam, 2)]];
   var total = 0;
   var adaPiring = false;
-  var html = '<div class="kolom"><h2 id="judulRekomendasi">Paket makan seharian</h2><p class="redup">Pagi, siang, dan malam dari warung yang buka di jam itu</p></div>';
+  var html = '<div class="kolom"><h2 id="judulRekomendasi">Paket makan seharian</h2><p class="kecil-teks">Pagi, siang, dan malam dari warung yang buka di jam itu</p></div>';
   html += '<div class="grid-3" aria-live="polite">';
   for (var s = 0; s < slot.length; s++) {
     var w = slot[s][1];
@@ -400,7 +357,7 @@ function isiPaket() {
     html += '<p class="kecil-teks" style="color:var(--amber)">' + gagalDiet + " slot belum ada yang cocok dengan semua preferensimu, diisi pilihan terdekat</p>";
   }
   html += '</div><button type="button" class="tombol" onclick="gantiKombinasi()">' + ikon("rotate", 18) + "Ganti kombinasi</button></div>";
-  return html;
+  return { utama: html, atur: "" };
 }
 
 function gantiKombinasi() {
@@ -409,27 +366,44 @@ function gantiKombinasi() {
   tampilkanRekomendasi();
 }
 
-function buatRel(idRel, list, opsi) {
+function buatDaftar(idDaftar, list) {
   var html = "";
   for (var i = 0; i < list.length; i++) {
-    var pilihan = { tanpaBanding: true };
-    if (opsi.menit) {
-      pilihan.pilMenit = true;
-    }
-    if (opsi.peringkat) {
-      pilihan.peringkat = i + 1;
-    }
-    html += kartuWarung(list[i], pilihan);
+    html += kartuWarung(list[i], { tanpaBanding: true, pilMenit: true });
   }
-  document.getElementById(idRel).innerHTML = html;
+  document.getElementById(idDaftar).innerHTML = html;
 }
 
-function tampilkanRel() {
+function tampilkanPopuler() {
+  var populer = semuaWarung().sort(function (a, b) { return b.rating - a.rating || a.jarakKos - b.jarakKos; }).slice(0, 8);
+  var html = "";
+  for (var i = 0; i < populer.length; i++) {
+    html += kartuWarung(populer[i], { tanpaBanding: true, peringkat: i + 1 });
+  }
+  var rel = document.getElementById("relTeratas");
+  var posisi = rel.scrollLeft;
+  rel.innerHTML = html;
+  rel.scrollLeft = posisi;
+  tandaiPanah();
+}
+
+function tandaiPanah() {
+  var rel = document.getElementById("relTeratas");
+  document.getElementById("panahKiri").disabled = rel.scrollLeft <= 2;
+  document.getElementById("panahKanan").disabled = rel.scrollLeft + rel.clientWidth >= rel.scrollWidth - 2;
+}
+
+function geserRel(arah) {
+  var rel = document.getElementById("relTeratas");
+  var halus = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  rel.scrollBy({ left: arah * (rel.clientWidth + 14), behavior: halus });
+}
+
+document.getElementById("relTeratas").addEventListener("scroll", tandaiPanah);
+window.addEventListener("resize", tandaiPanah);
+
+function tampilkanDekat() {
   var semua = semuaWarung();
-  var teratas = semua.slice().sort(function (a, b) { return b.rating - a.rating || a.jarakKos - b.jarakKos; }).slice(0, 6);
-  buatRel("relTeratas", teratas, { peringkat: true });
-  var baru = semua.filter(function (w) { return w.baru; });
-  buatRel("relBaru", baru, {});
   var buka = semua.filter(function (w) { return w.bukaSekarang; });
   var catatan = document.getElementById("catatanDekat");
   if (buka.length === 0) {
@@ -441,13 +415,8 @@ function tampilkanRel() {
     catatan.textContent = buka.length + " warung buka, urut perkiraan jarak dari " + kosAktif().nama;
   }
   buka.sort(function (a, b) { return a.jarakKos - b.jarakKos; });
-  buatRel("daftarDekat", buka, { menit: true });
+  buatDaftar("daftarDekat", buka.slice(0, 3));
   document.getElementById("lihatSemua").innerHTML = "Lihat semua (" + semua.length + ")" + ikon("chevR", 18);
-}
-
-function geserRel(id, arah) {
-  var rel = document.getElementById(id);
-  rel.scrollBy({ left: arah * (rel.clientWidth - 40), behavior: "smooth" });
 }
 
 var posisiSponsor = 1;
@@ -459,7 +428,6 @@ function buatSlideSponsor(i, klon) {
   var s = daftarSponsor[i];
   var w = cariWarung(s.id);
   var html = '<div class="slide ' + s.tema + (klon ? " klon" : "") + '"' + (klon ? ' aria-hidden="true"' : ' role="group" aria-roledescription="slide" aria-label="' + (i + 1) + " dari " + daftarSponsor.length + '"') + ">";
-  html += '<span class="inisial-slide" aria-hidden="true">' + aman(inisialNama(w.nama)) + "</span>";
   html += '<img class="foto-slide" src="assets/img/sponsor/' + s.id + '.jpg" alt="" onload="this.parentNode.classList.add(\'berfoto\')" onerror="this.remove()">';
   html += '<div class="slide-isi">';
   html += '<span class="label-sponsor">Sponsor · contoh</span>';
@@ -468,7 +436,7 @@ function buatSlideSponsor(i, klon) {
   html += '<p class="slide-sub">' + aman(s.sub) + "</p>";
   html += '<a class="slide-tombol" href="detail.html?id=' + w.id + '"' + (klon ? ' tabindex="-1"' : "") + ">Lihat warung" + ikon("chevR", 18) + "</a>";
   html += "</div>";
-  html += '<span class="harga-bulat" aria-hidden="true">mulai<strong>' + ribu(w.harga) + "</strong></span>";
+  html += '<span class="harga-bulat">mulai <strong>' + ribu(w.harga) + "</strong></span>";
   html += "</div>";
   return html;
 }
@@ -601,9 +569,9 @@ function tampilkanHalaman() {
   tampilkanKategori();
   tampilkanSapaan();
   tampilkanPanduan();
-  tampilkanJatah();
   tampilkanRekomendasi();
-  tampilkanRel();
+  tampilkanDekat();
+  tampilkanPopuler();
 }
 
 mulaiHalaman("beranda");

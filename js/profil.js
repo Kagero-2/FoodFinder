@@ -91,6 +91,7 @@ function tampilkanDiet() {
 }
 
 function tampilkanIndikatorDiet() {
+  document.getElementById("ringkasDiet").textContent = data.diet.length ? teksDiet() : "Belum dipilih";
   var indikator = document.getElementById("indikatorDiet");
   if (data.diet.length === 0) {
     indikator.className = "kecil-teks tebal";
@@ -114,6 +115,7 @@ function gantiDiet(kotak) {
 }
 
 function tampilkanKos() {
+  document.getElementById("ringkasKos").textContent = kosAktif().nama;
   var list = semuaKos();
   var html = "";
   for (var i = 0; i < list.length; i++) {
@@ -296,6 +298,7 @@ function simpanKos() {
 
 function tampilkanRingkasanSaran() {
   var menunggu = data.saran.filter(function (s) { return s.status === "menunggu"; }).length;
+  document.getElementById("ringkasSaranJudul").textContent = data.saran.length ? data.saran.length + " saran" : "Belum ada";
   document.getElementById("ringkasanSaran").textContent = data.saran.length ? data.saran.length + " saran terkirim · " + menunggu + " menunggu ditinjau" : "Belum ada saran. Warung langgananmu belum ada di FoodFinder? Sarankan di sini";
 }
 
@@ -412,6 +415,13 @@ function hapusSemua() {
   });
 }
 
+document.addEventListener("click", function (e) {
+  var tautan = e.target.closest && e.target.closest('a[href="profil.html#kos"]');
+  if (tautan && location.hash === "#kos") {
+    bukaLipatanDariAlamat();
+  }
+});
+
 function tampilkanHalaman() {
   tampilkanIdentitas();
   tampilkanTema();
@@ -421,4 +431,20 @@ function tampilkanHalaman() {
   tampilkanRingkasanSaran();
 }
 
+// Tautan seperti profil.html#kos membuka bagian yang dituju.
+function bukaLipatanDariAlamat() {
+  var id = location.hash.slice(1).replace(/[^A-Za-z]/g, "");
+  var kartu = id && document.getElementById(id);
+  if (!kartu || !kartu.classList.contains("lipat-kartu")) {
+    return;
+  }
+  kartu.open = true;
+  requestAnimationFrame(function () {
+    kartu.scrollIntoView();
+  });
+}
+
+window.addEventListener("hashchange", bukaLipatanDariAlamat);
+
 mulaiHalaman("profil");
+bukaLipatanDariAlamat();

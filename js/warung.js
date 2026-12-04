@@ -186,7 +186,7 @@ function tampilkanFilter() {
   for (var u = 0; u < daftarFilter.length; u++) {
     var item = daftarFilter[u];
     var aktif = dipakai.indexOf(item.id) >= 0;
-    if (item.utama || (item.konteks && aktif)) {
+    if (item.utama || item.id === "baru" || (item.konteks && aktif)) {
       html += '<button type="button" class="chip" aria-pressed="' + aktif + '" onclick="gantiFilter(\'' + item.id + '\')">' + (aktif ? ikon("check", 18) : "") + namaFilter(item.id) + "</button>";
     }
   }

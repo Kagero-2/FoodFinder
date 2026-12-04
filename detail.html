@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-tema="otomatis">
+<html lang="id" data-tema="gelap">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -32,21 +32,21 @@
 <div class="kolom"><h1 id="namaWarung" tabindex="-1">Detail warung</h1><div id="metaDetail" class="kolom"></div></div>
 <div id="aksiDetail" class="kolom" style="gap:12px"></div>
 </section>
-<nav aria-label="Bagian halaman" class="baris-chip">
-<a class="chip" href="#bagianMenu">Menu</a>
-<a class="chip" href="#bagianInfo">Info</a>
-<a class="chip" href="#bagianCatatan">Catatan pribadi</a>
-<a class="chip" href="#bagianUlasan">Ulasan</a>
-</nav>
-<section id="bagianMenu" class="kotak" aria-labelledby="judulMenu">
+<div id="tabDetail" class="tab-detail" role="tablist" aria-label="Bagian halaman">
+<button type="button" role="tab" id="tabMenu" aria-controls="bagianMenu" aria-selected="true" tabindex="0">Menu</button>
+<button type="button" role="tab" id="tabInfo" aria-controls="bagianInfo" aria-selected="false" tabindex="-1">Info</button>
+<button type="button" role="tab" id="tabCatatan" aria-controls="bagianCatatan" aria-selected="false" tabindex="-1">Catatan pribadi</button>
+<button type="button" role="tab" id="tabUlasan" aria-controls="bagianUlasan" aria-selected="false" tabindex="-1">Ulasan</button>
+</div>
+<section id="bagianMenu" class="kotak" role="tabpanel" aria-labelledby="tabMenu" tabindex="0">
 <h2 id="judulMenu">Menu</h2>
 <ul id="daftarMenu" class="daftar-polos" style="gap:0"></ul>
 </section>
-<section id="bagianInfo" class="kotak" aria-labelledby="judulInfo">
+<section id="bagianInfo" class="kotak" role="tabpanel" aria-labelledby="tabInfo" tabindex="0" hidden>
 <h2 id="judulInfo">Info praktis</h2>
 <div id="isiInfo" class="kolom" style="gap:16px"></div>
 </section>
-<section id="bagianCatatan" class="kotak" aria-labelledby="judulCatatan">
+<section id="bagianCatatan" class="kotak" role="tabpanel" aria-labelledby="tabCatatan" tabindex="0" hidden>
 <h2 id="judulCatatan">Catatan pribadi</h2>
 <p id="infoTamuCatatan" class="kotak-info baris" style="flex-wrap:nowrap;align-items:flex-start" hidden></p>
 <div class="field">
@@ -56,7 +56,7 @@
 </div>
 <button type="button" class="tombol" style="align-self:flex-start" onclick="simpanCatatanPribadi()">Simpan catatan</button>
 </section>
-<section id="bagianUlasan" class="kolom" style="gap:12px" aria-labelledby="judulUlasan">
+<section id="bagianUlasan" class="kolom" style="gap:12px" role="tabpanel" aria-labelledby="tabUlasan" tabindex="0" hidden>
 <div class="kolom">
 <h2 id="judulUlasan">Ulasan mahasiswa</h2>
 <p id="ringkasanUlasan" class="redup"></p>

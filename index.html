@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-tema="otomatis">
+<html lang="id" data-tema="gelap">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -27,61 +27,44 @@
 <main id="konten" tabindex="-1">
 <div class="sambutan">
 <h1 id="sapaan" tabindex="-1">Mau makan apa hari ini?</h1>
-<div id="konteks" class="baris"></div>
+<p id="konteks"></p>
 <div id="aksiCepat" class="baris-chip" role="group" aria-label="Filter cepat"></div>
 </div>
+<section id="kotakRekomendasi" class="kotak" aria-labelledby="judulRekomendasi"></section>
 <section id="panduan" class="kotak" aria-labelledby="judulPanduan" hidden></section>
-<section id="kotakRekomendasi" class="kotak rekomendasi-utama" aria-labelledby="judulRekomendasi"></section>
-<section class="rel hijau" aria-labelledby="judulDekat">
-<div class="rel-kepala">
-<div class="kolom">
+<section class="bagian" aria-labelledby="judulDekat">
+<div class="bagian-kepala">
 <h2 id="judulDekat">Dekat dan buka sekarang</h2>
+<a class="tautan-semua" href="warung.html" id="lihatSemua">Lihat semua<svg class="ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
 <p class="kecil-teks" id="catatanDekat"></p>
 </div>
-<a class="lihat-semua" href="warung.html" id="lihatSemua">Lihat semua<svg class="ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<div id="daftarDekat" class="daftar-dekat"></div>
+</section>
+<section class="bagian" aria-labelledby="judulKategori">
+<div class="bagian-kepala">
+<h2 id="judulKategori">Kategori</h2>
+<a class="tautan-semua" href="warung.html?f=baru">Warung baru<svg class="ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
 </div>
-<div class="rel-badan">
-<button type="button" class="panah-rel kiri" aria-label="Geser dekat dan buka sekarang ke kiri" onclick="geserRel('daftarDekat', -1)"><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-<div id="daftarDekat" class="gulir-samping" tabindex="0" role="region" aria-label="Kartu dekat dan buka sekarang"></div>
-<button type="button" class="panah-rel kanan" aria-label="Geser dekat dan buka sekarang ke kanan" onclick="geserRel('daftarDekat', 1)"><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+<nav id="kategori" aria-label="Kategori makanan"></nav>
+</section>
+<section class="bagian" aria-labelledby="judulTeratas">
+<div class="bagian-kepala">
+<h2 id="judulTeratas">Populer di kalangan mahasiswa</h2>
+<a class="tautan-semua" href="warung.html?urut=rating&amp;f=">Lihat semua<svg class="ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+<p class="kecil-teks">Urut rating dari ulasan contoh prototipe</p>
+</div>
+<div class="wadah-gulir">
+<button type="button" id="panahKiri" class="panah-gulir kiri" aria-label="Geser warung populer ke kiri" onclick="geserRel(-1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+<div id="relTeratas" class="gulir-samping" tabindex="0" role="region" aria-label="Kartu warung populer"></div>
+<button type="button" id="panahKanan" class="panah-gulir kanan" aria-label="Geser warung populer ke kanan" onclick="geserRel(1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
 </div>
 </section>
-<section id="kotakJatah" class="kotak" aria-label="Ringkasan jatah 7 hari"></section>
 <section id="bannerSponsor" class="banner-sponsor" aria-roledescription="carousel" aria-label="Promo warung sponsor">
 <div id="slideSponsor" class="jalur-sponsor"></div>
 <button type="button" class="panah-sponsor kiri" aria-label="Sponsor sebelumnya" onclick="geserSponsor(-1)"><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
 <button type="button" class="panah-sponsor kanan" aria-label="Sponsor berikutnya" onclick="geserSponsor(1)"><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 <div class="kontrol-sponsor">
 <div id="titikSponsor" class="titik-sponsor"></div>
-</div>
-</section>
-<nav id="kategori" class="baris-kategori" aria-label="Kategori makanan"></nav>
-<section class="rel krem" aria-labelledby="judulTeratas">
-<div class="rel-kepala">
-<div class="kolom">
-<h2 id="judulTeratas">Pilihan teratas mahasiswa</h2>
-<p class="kecil-teks">Rating tertinggi dari data ulasan contoh prototipe</p>
-</div>
-<a class="lihat-semua" href="warung.html?urut=rating&amp;f=">Lihat semua<svg class="ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-</div>
-<div class="rel-badan">
-<button type="button" class="panah-rel kiri" aria-label="Geser pilihan teratas mahasiswa ke kiri" onclick="geserRel('relTeratas', -1)"><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-<div id="relTeratas" class="gulir-samping" tabindex="0" role="region" aria-label="Kartu pilihan teratas mahasiswa"></div>
-<button type="button" class="panah-rel kanan" aria-label="Geser pilihan teratas mahasiswa ke kanan" onclick="geserRel('relTeratas', 1)"><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-</div>
-</section>
-<section class="rel oranye" aria-labelledby="judulBaru">
-<div class="rel-kepala">
-<div class="kolom">
-<h2 id="judulBaru">Baru di FoodFinder, wajib coba</h2>
-<p class="kecil-teks">Warung yang baru bergabung bulan ini</p>
-</div>
-<a class="lihat-semua" href="warung.html?f=baru">Lihat semua<svg class="ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-</div>
-<div class="rel-badan">
-<button type="button" class="panah-rel kiri" aria-label="Geser baru di foodfinder, wajib coba ke kiri" onclick="geserRel('relBaru', -1)"><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-<div id="relBaru" class="gulir-samping" tabindex="0" role="region" aria-label="Kartu baru di foodfinder, wajib coba"></div>
-<button type="button" class="panah-rel kanan" aria-label="Geser baru di foodfinder, wajib coba ke kanan" onclick="geserRel('relBaru', 1)"><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
 </div>
 </section>
 </main>

@@ -42,6 +42,7 @@ function tampilkanBudget() {
   html += '<div class="segmen" role="group" aria-label="Rentang jurnal"><button type="button" aria-pressed="' + (rentang === 7) + '" onclick="gantiRentang(7)">7 hari</button><button type="button" aria-pressed="' + (rentang === 30) + '" onclick="gantiRentang(30)">30 hari</button></div>';
   html += '<p class="baris" style="align-items:baseline"><span class="redup">' + (lebih ? "Lebih" : "Sisa") + '</span><span class="angka-besar' + (lebih || sisa / jatah < 0.25 ? " merah" : "") + '">' + rupiah(lebih ? total - jatah : sisa) + '</span><span class="redup">dari ' + rupiah(jatah) + "</span></p>";
   html += '<div class="progress' + (lebih ? " merah" : "") + '" role="img" aria-label="Terpakai ' + persen + ' persen"><span style="width:' + persen + '%"></span></div>';
+  html += lencanaProgres();
   var sisa7 = sisaJatah();
   var hari = perkiraanHari();
   var hariDenganCatatan = [];
@@ -76,6 +77,7 @@ function tampilkanBudget() {
   html += '<div class="statistik"><span class="label">Dicatat</span><span class="nilai">' + list.length + '×</span><span class="kecil-teks">' + warungBeda.length + " tempat berbeda</span></div>";
   html += "</div>";
   html += buatGrafik(rentang);
+  html += '<button type="button" class="tombol" style="align-self:flex-start" aria-pressed="' + data.tanggalTua + '" onclick="gantiTanggalTua()">' + (data.tanggalTua ? ikon("check", 18) : "") + "Mode Tanggal Tua</button>";
   html += '<div class="baris-antara"><p class="redup">Catat setiap makan supaya perkiraan tetap akurat.</p><button type="button" class="tombol utama" onclick="bukaCatat()">' + ikon("plus", 18) + "Catat pengeluaran</button></div>";
   var persenSisa = Math.round(sisa7 / jatahMingguan() * 100);
   html += '<label class="saklar" style="border-top:1px solid var(--line);padding-top:14px"><span class="kolom" style="gap:2px"><span class="tebal">Tanggal Tua otomatis</span><span class="kecil-teks">Aktifkan mode Tanggal Tua otomatis jika sisa jatah &lt; 25% (sisa jatah 7 hari sekarang ' + persenSisa + "%)</span></span>";

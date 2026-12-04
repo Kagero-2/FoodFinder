@@ -110,6 +110,94 @@ var daftarWarung = [
       ["Arif M.", "Teknik Sipil · 2023", 4, "1 minggu lalu", "Agak jauh dan mahal, tapi worth it sesekali."],
       ["Lia N.", "Bahasa Inggris · 2024", 5, "3 minggu lalu", "Bisa bayar debit dan QRIS, tempatnya bersih."]
     ]
+  },
+  {
+    id: "lontong-sayur-uni-des", alamat: "Jl. Srijaya Negara, deretan gerobak pagi", nama: "Lontong Sayur & Nasi Uduk Uni Des", kategori: "Sarapan", menuAndalan: "Lontong sayur + telur",
+    harga: 10000, jarak: 340, arah: 85, rating: 4.4, buka: 5.5, tutup: 10.5, tag: [], ikon: "coffee",
+    bayar: ["tunai"], fasilitas: ["kursi"], jamRamai: "06.30-07.30",
+    pesan: ["bungkus", "wadah"], diet: ["halal", "tidakPedas"],
+    menu: [["Lontong sayur + telur", 10000], ["Nasi uduk + telur balado", 11000], ["Gorengan (per pcs)", 1500], ["Teh hangat", 3000]],
+    ulasan: []
+  },
+  {
+    id: "nasi-padang-uda-ril", alamat: "Jl. Bukit Lama, sebelah fotokopi", nama: "Nasi Padang Uda Ril", kategori: "Rumahan", menuAndalan: "Nasi + ayam gulai + sayur nangka",
+    harga: 15000, jarak: 580, arah: 285, rating: 4.5, buka: 9, tutup: 21, tag: ["protein", "berminyak"], ikon: "utensils",
+    bayar: ["tunai", "qris"], fasilitas: ["kursi"], jamRamai: "12.00-13.30",
+    pesan: ["bungkus", "gofood", "grabfood"], diet: ["halal", "protein"],
+    menu: [["Nasi + ayam gulai + sayur nangka", 15000], ["Nasi + rendang", 19000], ["Nasi + telur dadar", 12000], ["Es teh manis", 3000]],
+    ulasan: []
+  },
+  {
+    id: "warteg-bahari-mahasiswa", alamat: "Jl. Srijaya Negara, seberang gerbang kos putri", nama: "Warteg Bahari Prasmanan", kategori: "Rumahan", menuAndalan: "Nasi + 2 sayur + tempe",
+    harga: 12000, jarak: 290, arah: 275, rating: 4.2, buka: 6, tutup: 22, tag: ["isiPiringku"], ikon: "home",
+    bayar: ["tunai", "qris"], fasilitas: ["kursi", "colokan"], jamRamai: "12.00-13.00",
+    pesan: ["bungkus", "wadah"], diet: ["halal", "nabati", "protein", "tidakPedas"],
+    menu: [["Nasi + 2 sayur + tempe", 12000], ["Nasi + ayam + sayur", 15000], ["Nasi + telur + sayur", 13000], ["Es jeruk", 4000]],
+    ulasan: []
+  },
+  {
+    id: "ayam-geprek-bang-jo", alamat: "Jl. Inspektur Marzuki (Pakjo), samping minimarket", nama: "Ayam Geprek Bang Jo", kategori: "Ayam & Lele", menuAndalan: "Ayam geprek + nasi",
+    harga: 15000, jarak: 870, arah: 105, rating: 4.6, buka: 10, tutup: 22, tag: ["protein", "berminyak"], ikon: "utensils",
+    bayar: ["tunai", "qris"], fasilitas: ["kursi", "wifi"], jamRamai: "18.00-19.30",
+    pesan: ["bungkus", "gofood", "grabfood", "shopeefood"], diet: ["halal", "protein", "bebasAlergen"],
+    menu: [["Ayam geprek + nasi", 15000], ["Ayam penyet + nasi", 16000], ["Tahu tempe geprek + nasi", 11000], ["Es teh manis", 3000]],
+    ulasan: []
+  },
+  {
+    id: "soto-ayam-cak-har", alamat: "Jl. Bukit Lama, dekat pos ronda", nama: "Soto Ayam Cak Har", kategori: "Soto & Bakso", menuAndalan: "Soto ayam + nasi",
+    harga: 13000, jarak: 570, arah: 80, rating: 4.5, buka: 7, tutup: 15, tag: ["kuah", "protein"], ikon: "bowl", baru: true,
+    bayar: ["tunai", "qris"], fasilitas: ["kursi"], jamRamai: "11.30-13.00",
+    pesan: ["bungkus", "wadah"], diet: ["halal", "protein", "tidakPedas"],
+    menu: [["Soto ayam + nasi", 13000], ["Soto ayam + lontong", 13000], ["Sate usus (per tusuk)", 2000], ["Es jeruk", 4000]],
+    ulasan: []
+  },
+  {
+    id: "bakso-mie-ayam-pak-slamet", alamat: "Jl. Srijaya Negara, depan lapangan", nama: "Bakso & Mie Ayam Pak Slamet", kategori: "Soto & Bakso", menuAndalan: "Mie ayam bakso",
+    harga: 14000, jarak: 1050, arah: 275, rating: 4.4, buka: 11, tutup: 22, tag: ["kuah"], ikon: "bowl",
+    bayar: ["tunai", "qris"], fasilitas: ["kursi"], jamRamai: "18.30-20.00",
+    pesan: ["bungkus", "gofood", "shopeefood"], diet: ["halal", "tidakPedas", "bebasAlergen"],
+    menu: [["Mie ayam bakso", 14000], ["Bakso urat", 15000], ["Mie ayam biasa", 12000], ["Es teh manis", 3000]],
+    ulasan: []
+  },
+  {
+    id: "lotek-bik-sari", alamat: "Jl. Demang Lebar Daun, mulut gang", nama: "Lotek & Gado-Gado Bik Sari", kategori: "Sayuran", menuAndalan: "Lotek + lontong",
+    harga: 12000, jarak: 780, arah: 215, rating: 4.3, buka: 9, tutup: 17, tag: ["isiPiringku"], ikon: "leaf",
+    bayar: ["tunai"], fasilitas: ["kursi"], jamRamai: "12.00-13.00",
+    pesan: ["bungkus", "wadah", "wa"], diet: ["halal", "nabati", "tidakPedas"],
+    menu: [["Lotek + lontong", 12000], ["Gado-gado + lontong", 13000], ["Karedok", 11000], ["Es teh tawar", 2000]],
+    ulasan: []
+  },
+  {
+    id: "sup-sayur-dapur-ibu", alamat: "Jl. Demang Lebar Daun, rumah pagar hijau", nama: "Sup Sayur Dapur Ibu", kategori: "Sayuran", menuAndalan: "Sup sayur + tahu tempe + nasi",
+    harga: 13000, jarak: 1080, arah: 180, rating: 4.5, buka: 8, tutup: 20, tag: ["isiPiringku", "kuah"], ikon: "leaf", baru: true,
+    bayar: ["tunai", "qris"], fasilitas: ["kursi", "musala"], jamRamai: "12.00-13.00",
+    pesan: ["bungkus", "wadah", "wa"], diet: ["halal", "nabati", "tidakPedas", "bebasAlergen"],
+    menu: [["Sup sayur + tahu tempe + nasi", 13000], ["Capcay kuah + nasi", 15000], ["Sayur bening + tempe", 12000], ["Air jahe hangat", 4000]],
+    ulasan: []
+  },
+  {
+    id: "pecel-lele-mas-agus", alamat: "Jl. Srijaya Negara, tenda dekat halte", nama: "Pecel Lele Lamongan Mas Agus", kategori: "Ayam & Lele", menuAndalan: "Pecel lele + nasi",
+    harga: 14000, jarak: 520, arah: 310, rating: 4.6, buka: 17, tutup: 23.5, tag: ["protein", "berminyak"], ikon: "fish",
+    bayar: ["tunai", "qris"], fasilitas: ["kursi", "lesehan"], jamRamai: "18.30-20.30",
+    pesan: ["bungkus", "gofood", "grabfood"], diet: ["halal", "protein"],
+    menu: [["Pecel lele + nasi", 14000], ["Ayam goreng lamongan + nasi", 17000], ["Tahu tempe + nasi", 10000], ["Es teh manis", 3000]],
+    ulasan: []
+  },
+  {
+    id: "nasi-goreng-kang-dedi", alamat: "Jl. Inspektur Marzuki (Pakjo), pinggir jalan dekat ruko", nama: "Nasi Goreng Tek-Tek Kang Dedi", kategori: "Nasi Goreng & Bowl", menuAndalan: "Nasi goreng telur",
+    harga: 15000, jarak: 1100, arah: 220, rating: 4.5, buka: 18, tutup: 24, tag: ["berminyak"], ikon: "utensils",
+    bayar: ["tunai"], fasilitas: ["kursi"], jamRamai: "20.00-22.00",
+    pesan: ["bungkus", "wadah"], diet: ["halal", "tidakPedas"],
+    menu: [["Nasi goreng telur", 15000], ["Mie goreng telur", 15000], ["Nasi goreng ayam", 18000], ["Teh hangat", 3000]],
+    ulasan: []
+  },
+  {
+    id: "beef-bowl-corner", alamat: "Jl. Demang Lebar Daun, lantai dasar ruko", nama: "Beef Slice Rice Bowl Corner", kategori: "Nasi Goreng & Bowl", menuAndalan: "Beef slice rice bowl",
+    harga: 28000, jarak: 1100, arah: 135, rating: 4.6, buka: 11, tutup: 22, tag: ["protein"], ikon: "bowl", baru: true,
+    bayar: ["tunai", "qris", "debit"], fasilitas: ["kursi", "ac", "wifi", "colokan"], jamRamai: "18.00-19.30",
+    pesan: ["bungkus", "gofood", "grabfood", "shopeefood"], diet: ["halal", "protein", "tidakPedas", "bebasAlergen"],
+    menu: [["Beef slice rice bowl", 28000], ["Wagyu slice rice bowl", 32000], ["Beef bowl telur onsen", 30000], ["Es lemon tea", 8000]],
+    ulasan: []
   }
 ];
 
@@ -135,9 +223,9 @@ var kategoriManual = [
 var tagUlasan = ["Porsi Banyak", "Sayur Segar", "Ramah Kantong", "Pelayanan Ramah"];
 var kataBintang = ["", "Kurang", "Biasa saja", "Lumayan", "Enak", "Mantap"];
 
-var frasaKategori = { Rumahan: "warung nasi", Pempek: "pempek", Martabak: "martabak", "Lakso & Burgo": "lakso & burgo", Sayuran: "gado-gado", Pindang: "pindang", Bubur: "bubur", Sarapan: "nasi gemuk" };
+var frasaKategori = { Rumahan: "warung nasi", Pempek: "pempek", Martabak: "martabak", "Lakso & Burgo": "lakso & burgo", Sayuran: "gado-gado", Pindang: "pindang", Bubur: "bubur", Sarapan: "sarapan", "Ayam & Lele": "ayam dan lele", "Soto & Bakso": "soto dan bakso", "Nasi Goreng & Bowl": "nasi goreng dan rice bowl" };
 
-var kategoriSaran = ["Rumahan", "Pempek", "Pindang", "Martabak", "Lakso & Burgo", "Sayuran", "Bubur", "Sarapan", "Mi & bakso", "Minuman & jajanan", "Lainnya"];
+var kategoriSaran = ["Rumahan", "Pempek", "Pindang", "Martabak", "Lakso & Burgo", "Sayuran", "Bubur", "Sarapan", "Ayam & Lele", "Soto & Bakso", "Nasi Goreng & Bowl", "Mi & bakso", "Minuman & jajanan", "Lainnya"];
 
 var daftarFilter = [
   { id: "murah", nama: "Harga mahasiswa", utama: true },

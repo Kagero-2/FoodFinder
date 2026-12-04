@@ -54,6 +54,7 @@ function pulihDraf() {
     return;
   }
   var dipulihkan = false;
+  var adaUlasan = false;
   if (typeof draf.ulasan === "string" && draf.ulasan !== "") {
     document.getElementById("teksUlasan").value = draf.ulasan.slice(0, 200);
     hitungUlasan();
@@ -73,6 +74,7 @@ function pulihDraf() {
       }
     }
   }
+  adaUlasan = dipulihkan;
   if (typeof draf.catatan === "string" && draf.catatan !== "" && !data.catatanPribadi[idWarung]) {
     document.getElementById("catatanPribadi").value = draf.catatan.slice(0, 200);
     hitungCatatan();
@@ -80,6 +82,9 @@ function pulihDraf() {
   }
   if (dipulihkan) {
     tampilkanToast(sudahMasuk() ? "Tulisanmu sebelum masuk dipulihkan. Periksa lalu kirim." : "Tulisanmu yang belum terkirim dipulihkan.");
+  }
+  if (dipulihkan) {
+    return adaUlasan ? "bagianUlasan" : "bagianCatatan";
   }
 }
 
@@ -105,6 +110,13 @@ function ambilWarungIni() {
   }
   return null;
 }
+
+var layarSempit = window.matchMedia("(max-width: 767px)");
+layarSempit.addEventListener("change", function () {
+  if (warungIni) {
+    tampilkanAtas();
+  }
+});
 
 function tampilkanAtas() {
   var w = ambilWarungIni();
@@ -138,13 +150,14 @@ function tampilkanAtas() {
   }
   html += "</div>";
   html += '<p class="harga">Mulai <strong>' + rupiah(w.harga) + "</strong>" + (w.harga > data.budget ? ' <span class="tag oranye">Lebih ' + rupiah(w.harga - data.budget) + " dari budget</span>" : ' <span class="tag hijau">Sesuai budget</span>') + "</p>";
-  html += '<div class="baris">';
-  html += '<button type="button" class="tombol" aria-pressed="' + disimpan + '" onclick="toggleSimpan(\'' + w.id + '\')">' + ikon("heart", 18) + (disimpan ? "Tersimpan" : "Simpan") + "</button>";
-  html += '<button type="button" class="tombol" aria-pressed="' + dibanding + '" onclick="toggleBanding(\'' + w.id + '\')">' + ikon(dibanding ? "check" : "columns", 18) + (dibanding ? "Dibandingkan" : "Bandingkan") + "</button>";
-  html += '<a id="tombolMaps" class="tombol utama" href="' + tautanCariMaps(w) + '" target="_blank" rel="noopener" aria-describedby="catatanMaps">' + ikon("map", 18) + "Cari di Google Maps<span class=\"sr\"> (buka di tab baru)</span></a>";
-  html += '<button type="button" class="tombol" onclick="bukaCatat(\'' + w.id + '\')">' + ikon("plus", 18) + "Catat makan di sini</button>";
-  html += '<button type="button" class="tombol" onclick="bagikan()">' + ikon("share", 18) + "Bagikan</button>";
-  html += "</div>";
+  var tombolSimpan = '<button type="button" class="tombol" aria-pressed="' + disimpan + '" onclick="toggleSimpan(\'' + w.id + '\')">' + ikon("heart", 18) + (disimpan ? "Tersimpan" : "Simpan") + "</button>";
+  var tombolBanding = '<button type="button" class="tombol" aria-pressed="' + dibanding + '" onclick="toggleBanding(\'' + w.id + '\')">' + ikon(dibanding ? "check" : "columns", 18) + (dibanding ? "Dibandingkan" : "Bandingkan") + "</button>";
+  var tombolCari = '<a id="tombolMaps" class="tombol utama" href="' + tautanCariMaps(w) + '" target="_blank" rel="noopener" aria-describedby="catatanMaps">' + ikon("map", 18) + "Cari di Google Maps<span class=\"sr\"> (buka di tab baru)</span></a>";
+  var tombolCatat = '<button type="button" class="tombol" onclick="bukaCatat(\'' + w.id + '\')">' + ikon("plus", 18) + "Catat makan di sini</button>";
+  var tombolBagi = '<button type="button" class="tombol" onclick="bagikan()">' + ikon("share", 18) + "Bagikan</button>";
+  // Di HP aksi utama didahulukan; urutan DOM diubah supaya urutan fokus sama dengan tampilan.
+  var urutan = layarSempit.matches ? [tombolCari, tombolSimpan, tombolCatat, tombolBanding, tombolBagi] : [tombolSimpan, tombolBanding, tombolCari, tombolCatat, tombolBagi];
+  html += '<div class="baris aksi-detail">' + urutan.join("") + "</div>";
   html += '<p id="catatanMaps" class="kotak-info">Tombol Maps mencari nama warung dan jalannya, bukan menuju titik terverifikasi. Hasilnya bisa berbeda atau tidak ditemukan. Kalau tempatnya sudah benar, pilih Rute lalu Jalan kaki.</p>';
   document.getElementById("aksiDetail").innerHTML = html;
 }
@@ -234,7 +247,7 @@ function tampilkanUlasan() {
     total += list[i].bintang;
   }
   var rata = list.length ? total / list.length : 0;
-  document.getElementById("ringkasanUlasan").textContent = "★ " + rata.toFixed(1).replace(".", ",") + " dari " + list.length + " ulasan (termasuk contoh prototipe)";
+  document.getElementById("ringkasanUlasan").textContent = list.length ? "★ " + rata.toFixed(1).replace(".", ",") + " dari " + list.length + " ulasan (termasuk contoh prototipe)" : "Belum ada ulasan. Rating warung ini adalah data contoh prototipe.";
   var html = "";
   for (var j = 0; j < list.length; j++) {
     var u = list[j];
@@ -368,8 +381,68 @@ function tampilkanHalaman() {
   tampilkanUlasan();
 }
 
+function bukaTab(idPanel) {
+  var tab = document.querySelectorAll("#tabDetail [role=tab]");
+  for (var i = 0; i < tab.length; i++) {
+    var aktif = tab[i].getAttribute("aria-controls") === idPanel;
+    tab[i].setAttribute("aria-selected", aktif ? "true" : "false");
+    tab[i].tabIndex = aktif ? 0 : -1;
+    document.getElementById(tab[i].getAttribute("aria-controls")).hidden = !aktif;
+  }
+}
+
+function panelDariAlamat() {
+  var id = location.hash.slice(1);
+  return document.querySelector('#tabDetail [aria-controls="' + id.replace(/[^A-Za-z]/g, "") + '"]') ? id : "";
+}
+
+function pilihTab(tombol) {
+  var idPanel = tombol.getAttribute("aria-controls");
+  bukaTab(idPanel);
+  history.replaceState(history.state, "", location.pathname + location.search + "#" + idPanel);
+}
+
+function bukaDariAlamat() {
+  var idPanel = panelDariAlamat();
+  if (!idPanel) {
+    return;
+  }
+  bukaTab(idPanel);
+  requestAnimationFrame(function () {
+    document.getElementById("tabDetail").scrollIntoView();
+  });
+}
+
+function siapkanTab(idAwal) {
+  var daftar = document.getElementById("tabDetail");
+  daftar.addEventListener("click", function (e) {
+    var tombol = e.target.closest("[role=tab]");
+    if (tombol) {
+      pilihTab(tombol);
+    }
+  });
+  daftar.addEventListener("keydown", function (e) {
+    var tab = Array.prototype.slice.call(daftar.querySelectorAll("[role=tab]"));
+    var i = tab.indexOf(e.target);
+    var tujuan = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tab.length - 1 }[e.key];
+    if (i < 0 || tujuan === undefined) {
+      return;
+    }
+    e.preventDefault();
+    var tombol = tab[(tujuan + tab.length) % tab.length];
+    tombol.focus();
+    pilihTab(tombol);
+  });
+  window.addEventListener("hashchange", bukaDariAlamat);
+  if (panelDariAlamat()) {
+    bukaDariAlamat();
+  } else {
+    bukaTab(idAwal);
+  }
+}
+
 if (!warungIni) {
-  var bagianLain = document.querySelectorAll("#isiDetail > nav, #isiDetail > section:not(#atasDetail)");
+  var bagianLain = document.querySelectorAll("#tabDetail, #isiDetail > section:not(#atasDetail)");
   for (var b = 0; b < bagianLain.length; b++) {
     bagianLain[b].remove();
   }
@@ -390,6 +463,6 @@ if (!warungIni) {
   tampilkanCatatan();
   buatFormUlasan();
   tampilkanInfoTamu();
-  pulihDraf();
+  siapkanTab(pulihDraf() || "bagianMenu");
 }
 mulaiHalaman("warung");

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id" data-tema="otomatis">
+<html lang="id" data-tema="gelap">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -40,8 +40,9 @@
 </div>
 <div>
 <section id="kotakBudgetProfil" class="kotak" aria-labelledby="judulBudgetProfil"></section>
-<section class="kotak" aria-labelledby="judulDiet">
-<h2 id="judulDiet">Preferensi makan</h2>
+<details id="diet" class="lipat-kartu">
+<summary><h2 id="judulDiet" tabindex="-1">Preferensi makan</h2><span id="ringkasDiet" class="lipat-ringkas"></span></summary>
+<div class="lipat-isi">
 <p class="kecil-teks">Rekomendasi "Sekali makan" dan "Paket seharian" di Beranda menyesuaikan pilihanmu</p>
 <fieldset class="grup">
 <legend class="sr">Preferensi makan</legend>
@@ -49,11 +50,13 @@
 </fieldset>
 <p id="indikatorDiet" aria-live="polite"></p>
 <p class="kecil-teks">Untuk alergi, selalu tanyakan langsung ke penjual.</p>
-</section>
-<section id="kos" class="kotak" aria-labelledby="judulKos">
+</div>
+</details>
+<details id="kos" class="lipat-kartu">
+<summary><h2 id="judulKos" tabindex="-1">Lokasi kos</h2><span id="ringkasKos" class="lipat-ringkas"></span></summary>
+<div class="lipat-isi">
 <div class="baris-antara" style="align-items:flex-start">
 <div class="kolom">
-<h2 id="judulKos" tabindex="-1">Lokasi kos</h2>
 <p class="kecil-teks">Posisi perkiraan warung di peta disusun mengelilingi titik pilihanmu. Data prototipe belum punya koordinat warung, jadi jarak dan menit jalan sama untuk semua lokasi</p>
 </div>
 <button type="button" class="tombol" onclick="bukaTambahKos()" aria-haspopup="dialog">Tambah lokasi</button>
@@ -62,14 +65,18 @@
 <legend class="sr">Pilih lokasi kos aktif</legend>
 <div id="pilihanKos" class="grid-2 lipat"></div>
 </fieldset>
-</section>
-<section class="kotak" aria-labelledby="judulSaranProfil">
-<h2 id="judulSaranProfil">Saran warung baru</h2>
+</div>
+</details>
+<details id="saranku" class="lipat-kartu">
+<summary><h2 id="judulSaranProfil" tabindex="-1">Saran warung baru</h2><span id="ringkasSaranJudul" class="lipat-ringkas"></span></summary>
+<div class="lipat-isi">
 <p id="ringkasanSaran" class="redup" aria-live="polite"></p>
 <a class="tombol" style="align-self:flex-start" href="saran.html">Sarankan atau lihat saranku</a>
-</section>
-<section id="data" class="kotak" aria-labelledby="judulData">
-<h2 id="judulData">Data di perangkat ini</h2>
+</div>
+</details>
+<details id="data" class="lipat-kartu">
+<summary><h2 id="judulData" tabindex="-1">Data di perangkat ini</h2><span id="ringkasData" class="lipat-ringkas">Ekspor, impor, hapus</span></summary>
+<div class="lipat-isi">
 <p class="redup">Profil, budget, catatan makan, ulasan, dan saran warung hanya disimpan di browser ini, tidak dikirim ke server mana pun.</p>
 <div class="baris">
 <button type="button" class="tombol" onclick="eksporData()">Ekspor data (.json)</button>
@@ -95,7 +102,8 @@
 <button type="button" id="tombolYaHapusSemua" class="tombol bahaya" onclick="hapusSemua()">Ya, hapus semua</button>
 </div>
 </div>
-</section>
+</div>
+</details>
 </div>
 </div>
 <dialog id="dialogProfil" class="dialog" aria-labelledby="judulDialogProfil">
