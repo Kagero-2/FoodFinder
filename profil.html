@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="id" data-tema="otomatis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Atur profil, budget makan, lokasi kos, dan preferensi FoodFinder.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FoodFinder">
+<title>Profil & pengaturan · FoodFinder</title>
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.className="js";setTimeout(function(){document.documentElement.className="js tampil"},1500)}catch(e){}</script>
+<link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/PlusJakartaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-halaman="profil">
+<header id="header"></header>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>siapkanKerangka()</script>
+<main id="konten" tabindex="-1">
+<div class="kolom">
+<h1>Profil & pengaturan</h1>
+<p class="redup">Atur identitas, titik kos, budget makan, dan preferensi tampilanmu</p>
+</div>
+<div class="kolom-dua">
+<div>
+<section id="kotakIdentitas" class="kotak" aria-labelledby="judulIdentitas"></section>
+<section class="kotak" aria-labelledby="judulTema">
+<h2 id="judulTema">Tampilan</h2>
+<p class="redup">Mode gelap lebih nyaman di mata saat malam atau kamar redup.</p>
+<div id="pilihanTema" class="baris" role="group" aria-label="Pilih tema"></div>
+</section>
+</div>
+<div>
+<section id="kotakBudgetProfil" class="kotak" aria-labelledby="judulBudgetProfil"></section>
+<section class="kotak" aria-labelledby="judulDiet">
+<h2 id="judulDiet">Preferensi makan</h2>
+<p class="kecil-teks">Rekomendasi "Sekali makan" dan "Paket seharian" di Beranda menyesuaikan pilihanmu</p>
+<fieldset class="grup">
+<legend class="sr">Preferensi makan</legend>
+<div id="pilihanDiet" class="grid-2 lipat"></div>
+</fieldset>
+<p id="indikatorDiet" aria-live="polite"></p>
+<p class="kecil-teks">Untuk alergi, selalu tanyakan langsung ke penjual.</p>
+</section>
+<section id="kos" class="kotak" aria-labelledby="judulKos">
+<div class="baris-antara" style="align-items:flex-start">
+<div class="kolom">
+<h2 id="judulKos" tabindex="-1">Lokasi kos</h2>
+<p class="kecil-teks">Posisi perkiraan warung di peta disusun mengelilingi titik pilihanmu. Data prototipe belum punya koordinat warung, jadi jarak dan menit jalan sama untuk semua lokasi</p>
+</div>
+<button type="button" class="tombol" onclick="bukaTambahKos()" aria-haspopup="dialog">Tambah lokasi</button>
+</div>
+<fieldset class="grup">
+<legend class="sr">Pilih lokasi kos aktif</legend>
+<div id="pilihanKos" class="grid-2 lipat"></div>
+</fieldset>
+</section>
+<section class="kotak" aria-labelledby="judulSaranProfil">
+<h2 id="judulSaranProfil">Saran warung baru</h2>
+<p id="ringkasanSaran" class="redup" aria-live="polite"></p>
+<a class="tombol" style="align-self:flex-start" href="saran.html">Sarankan atau lihat saranku</a>
+</section>
+<section id="data" class="kotak" aria-labelledby="judulData">
+<h2 id="judulData">Data di perangkat ini</h2>
+<p class="redup">Profil, budget, catatan makan, ulasan, dan saran warung hanya disimpan di browser ini, tidak dikirim ke server mana pun.</p>
+<div class="baris">
+<button type="button" class="tombol" onclick="eksporData()">Ekspor data (.json)</button>
+<button type="button" id="tombolImpor" class="tombol" onclick="pilihImpor()">Impor data (.json)</button>
+<button type="button" class="tombol-teks" onclick="salinData()">Salin data</button>
+<input id="berkasImpor" type="file" accept=".json,application/json" class="sr" tabindex="-1" aria-hidden="true" onchange="bacaImpor(this)">
+</div>
+<p class="kecil-teks">Impor akan meminta konfirmasi sebelum menimpa data di perangkat ini</p>
+<p id="pesanImpor" class="error" role="alert" hidden></p>
+<div id="konfirmasiImpor" class="konfirmasi" role="alertdialog" aria-labelledby="judulImpor" aria-describedby="ringkasanImpor" hidden>
+<p id="judulImpor" class="tebal">Timpa data dengan isi file?</p>
+<p id="ringkasanImpor"></p>
+<div class="baris">
+<button type="button" class="tombol" onclick="batalImpor()">Batal</button>
+<button type="button" id="tombolTimpa" class="tombol bahaya" onclick="timpaData()">Ya, timpa data</button>
+</div>
+</div>
+<button type="button" id="tombolHapusSemua" class="tombol bahaya" style="align-self:flex-start" onclick="tanyaHapusSemua()">Hapus semua data</button>
+<div id="konfirmasiHapusSemua" class="konfirmasi" role="alertdialog" aria-labelledby="judulHapusSemua" hidden>
+<p id="judulHapusSemua" class="tebal">Hapus semua data di perangkat ini? Bisa dibatalkan lewat tombol Batalkan sesaat setelahnya.</p>
+<div class="baris">
+<button type="button" class="tombol" onclick="batalHapusSemua()">Batal</button>
+<button type="button" id="tombolYaHapusSemua" class="tombol bahaya" onclick="hapusSemua()">Ya, hapus semua</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+<dialog id="dialogProfil" class="dialog" aria-labelledby="judulDialogProfil">
+<div class="dialog-kepala">
+<h2 id="judulDialogProfil">Edit profil</h2>
+<button type="button" class="tombol-ikon" aria-label="Tutup" onclick="document.getElementById('dialogProfil').close()"><svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+</div>
+<div class="form" onkeydown="enterSimpan(event, simpanProfil)">
+<div class="field">
+<label for="profilNama">Nama panggilan <span class="wajib" aria-hidden="true">*</span></label>
+<input id="profilNama" type="text" maxlength="40" autocomplete="nickname" required>
+<p id="errorNama" class="error" hidden>Isi nama, minimal 2 huruf</p>
+</div>
+<div class="field">
+<label for="profilKampus">Kampus</label>
+<input id="profilKampus" type="text" maxlength="60">
+</div>
+<div class="field">
+<label for="profilProdi">Program studi</label>
+<input id="profilProdi" type="text" maxlength="60">
+</div>
+<div class="field">
+<label for="profilAngkatan">Angkatan</label>
+<select id="profilAngkatan"><option value="2019">2019</option><option value="2020">2020</option><option value="2021">2021</option><option value="2022">2022</option><option value="2023">2023</option><option value="2024">2024</option><option value="2025">2025</option><option value="2026">2026</option></select>
+</div>
+<div class="dialog-kaki">
+<span class="isi-kosong"></span>
+<button type="button" class="tombol" onclick="document.getElementById('dialogProfil').close()">Batal</button>
+<button type="button" class="tombol utama" onclick="simpanProfil()">Simpan profil</button>
+</div>
+</div>
+</dialog>
+<dialog id="dialogKos" class="dialog" aria-labelledby="judulDialogKos">
+<div class="dialog-kepala">
+<h2 id="judulDialogKos">Tambah lokasi kos</h2>
+<button type="button" class="tombol-ikon" aria-label="Tutup" onclick="document.getElementById('dialogKos').close()"><svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+</div>
+<div class="form" onkeydown="enterSimpan(event, simpanKos)">
+<div class="field">
+<label for="kosNama">Nama lokasi <span class="wajib" aria-hidden="true">*</span></label>
+<input id="kosNama" type="text" maxlength="40" placeholder="Mis. Kos Melati" required>
+<p id="errorKosNama" class="error" hidden></p>
+</div>
+<div class="field">
+<label for="kosAlamat">Alamat atau patokan <span class="redup">(opsional)</span></label>
+<input id="kosAlamat" type="text" maxlength="80" placeholder="Mis. Lorong Damai, Bukit Besar">
+</div>
+<button type="button" id="tombolGps" class="tombol" onclick="pakaiLokasiSaatIni()"><span id="teksGps">Gunakan lokasi saat ini</span></button>
+<p id="statusLokasi" class="kecil-teks" role="status"></p>
+<details id="detailKoordinat">
+<summary class="tombol-teks" style="display:flex;align-items:center;cursor:pointer">Atur koordinat manual (opsional)</summary>
+<div class="grid-2" style="margin-top:8px">
+<div class="field">
+<label for="kosLat">Lintang (lat)</label>
+<input id="kosLat" type="text" inputmode="decimal" placeholder="-2.986">
+</div>
+<div class="field">
+<label for="kosLng">Bujur (lng)</label>
+<input id="kosLng" type="text" inputmode="decimal" placeholder="104.7315">
+</div>
+</div>
+<p id="errorKosLat" class="error" hidden></p>
+<p class="kecil-teks">Salin dari Google Maps: tekan lama titik kos, lalu salin dua angka koordinatnya.</p>
+</details>
+<div class="dialog-kaki">
+<span class="isi-kosong"></span>
+<button type="button" class="tombol" onclick="document.getElementById('dialogKos').close()">Batal</button>
+<button type="button" class="tombol utama" onclick="simpanKos()">Simpan lokasi</button>
+</div>
+</div>
+</dialog>
+</main>
+<aside id="barBanding" class="bar-banding" aria-label="Warung yang dibandingkan" hidden></aside>
+<footer id="footer"></footer>
+<script>siapkanFooter()</script>
+<script src="js/profil.js"></script>
+</body>
+</html>
