@@ -1,0 +1,31 @@
+Taruh foto di sini. Kalau file belum ada, aplikasi otomatis menampilkan kotak dengan inisial warung.
+
+assets/img/warung/<id>.jpg      kartu warung, halaman detail, rekomendasi, pencarian, jurnal
+  ukuran saran 800x500 (rasio 16:10), objek utama di tengah
+
+assets/img/sponsor/<id>.jpg     banner sponsor di Beranda
+  ukuran saran 1600x700, objek utama di tengah (di HP gambar terpotong menjadi hampir persegi)
+
+Nama file sama persis dengan id warung:
+  warung-nasi-bu-yanti
+  pempek-cek-wan
+  martabak-har-kak-rudi
+  lakso-burgo-wak-yan
+  gado-gado-bu-ros
+  pindang-meranjat-cek-nur
+  bubur-ayam-mang-udin
+  nasi-gemuk-wak-inah
+  pindang-tulang-yai-bakri
+
+Foto banner hanya dipakai untuk 4 warung sponsor:
+  pempek-cek-wan
+  pindang-meranjat-cek-nur
+  martabak-har-kak-rudi
+  bubur-ayam-mang-udin
+
+Format harus .jpg (huruf kecil). Disarankan di bawah 300 KB per foto agar halaman tetap ringan.
+
+assets/img/kategori/<nama>.jpg  kotak kategori di Beranda (tampil bulat)
+  ukuran saran 400x400 (persegi), objek utama di tengah
+  nama file: pempek, pindang, bubur, lakso-burgo, martabak, sayuran, rumahan, sarapan
+  kalau file belum ada, yang tampil ikon bawaan

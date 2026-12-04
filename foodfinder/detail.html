@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="id" data-tema="otomatis">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Detail warung: menu, harga, jam buka, dan ulasan mahasiswa.">
+<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FoodFinder">
+<title>Detail warung · FoodFinder</title>
+<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.className="js";setTimeout(function(){document.documentElement.className="js tampil"},1500)}catch(e){}</script>
+<link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/PlusJakartaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-halaman="warung">
+<header id="header"></header>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>siapkanKerangka()</script>
+<main id="konten" tabindex="-1">
+<div id="isiDetail" class="kolom" style="gap:20px">
+<a href="warung.html" class="baris" style="min-height:44px;align-self:flex-start"><svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>Kembali ke daftar warung</a>
+<section id="atasDetail" class="kolom" style="gap:12px" aria-label="Ringkasan warung">
+<div id="fotoDetail"></div>
+<div class="kolom"><h1 id="namaWarung" tabindex="-1">Detail warung</h1><div id="metaDetail" class="kolom"></div></div>
+<div id="aksiDetail" class="kolom" style="gap:12px"></div>
+</section>
+<nav aria-label="Bagian halaman" class="baris-chip">
+<a class="chip" href="#bagianMenu">Menu</a>
+<a class="chip" href="#bagianInfo">Info</a>
+<a class="chip" href="#bagianCatatan">Catatan pribadi</a>
+<a class="chip" href="#bagianUlasan">Ulasan</a>
+</nav>
+<section id="bagianMenu" class="kotak" aria-labelledby="judulMenu">
+<h2 id="judulMenu">Menu</h2>
+<ul id="daftarMenu" class="daftar-polos" style="gap:0"></ul>
+</section>
+<section id="bagianInfo" class="kotak" aria-labelledby="judulInfo">
+<h2 id="judulInfo">Info praktis</h2>
+<div id="isiInfo" class="kolom" style="gap:16px"></div>
+</section>
+<section id="bagianCatatan" class="kotak" aria-labelledby="judulCatatan">
+<h2 id="judulCatatan">Catatan pribadi</h2>
+<p id="infoTamuCatatan" class="kotak-info baris" style="flex-wrap:nowrap;align-items:flex-start" hidden></p>
+<div class="field">
+<label for="catatanPribadi">Hanya terlihat olehmu, misalnya menu favorit atau pesan ke penjual</label>
+<textarea id="catatanPribadi" rows="3" maxlength="200" aria-describedby="jumlahCatatan" oninput="hitungCatatan(); simpanDraf()"></textarea>
+<p id="jumlahCatatan" class="kecil-teks" style="text-align:right">0/200</p>
+</div>
+<button type="button" class="tombol" style="align-self:flex-start" onclick="simpanCatatanPribadi()">Simpan catatan</button>
+</section>
+<section id="bagianUlasan" class="kolom" style="gap:12px" aria-labelledby="judulUlasan">
+<div class="kolom">
+<h2 id="judulUlasan">Ulasan mahasiswa</h2>
+<p id="ringkasanUlasan" class="redup"></p>
+</div>
+<div class="kotak">
+<h3>Tulis ulasan</h3>
+<p id="infoTamuUlasan" class="kotak-info baris" style="flex-wrap:nowrap;align-items:flex-start" hidden></p>
+<fieldset class="grup">
+<legend>Beri bintang <span class="wajib" aria-hidden="true">*</span></legend>
+<div class="baris">
+<div id="pilihBintang" class="bintang-pilih"></div>
+<span id="kataBintang" class="tebal" aria-live="polite"></span>
+</div>
+<p id="errorBintang" class="error" hidden>Pilih jumlah bintang dulu</p>
+</fieldset>
+<fieldset class="grup">
+<legend>Yang kamu suka <span class="redup">(opsional)</span></legend>
+<div id="pilihTag" class="baris-chip"></div>
+</fieldset>
+<div class="field">
+<label for="teksUlasan">Ceritakan pengalamanmu</label>
+<textarea id="teksUlasan" rows="3" maxlength="200" aria-describedby="jumlahUlasan" oninput="hitungUlasan(); simpanDraf()"></textarea>
+<p id="jumlahUlasan" class="kecil-teks" style="text-align:right">0/200</p>
+<p id="errorUlasan" class="error" hidden>Tulis ulasan singkat atau pilih minimal satu hal yang kamu suka</p>
+</div>
+<button type="button" class="tombol utama" style="align-self:flex-start" onclick="kirimUlasan()">Kirim ulasan</button>
+</div>
+<ul id="daftarUlasan" class="daftar-polos"></ul>
+</section>
+</div>
+</main>
+<aside id="barBanding" class="bar-banding" aria-label="Warung yang dibandingkan" hidden></aside>
+<footer id="footer"></footer>
+<script>siapkanFooter()</script>
+<script src="js/detail.js"></script>
+</body>
+</html>
