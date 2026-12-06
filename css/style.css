@@ -5503,3 +5503,69 @@ body[data-halaman="beranda"] #panduan h2 {
     font-size: 13px;
   }
 }
+
+/* Penjelasan Isi Piringku */
+.tombol-piring {
+  align-self: flex-start;
+  min-height: 44px;
+}
+
+button.tag-info {
+  min-height: 44px;
+  padding: 3px 10px;
+  border: 1px solid currentColor;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.isi-piring {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.isi-piring p {
+  margin: 0;
+}
+
+.gambar-piring {
+  flex-shrink: 0;
+  align-self: center;
+  width: 150px;
+  height: 150px;
+  border: 6px solid var(--surface-2);
+  border-radius: 50%;
+  background: conic-gradient(#2E9E5B 0 120deg, #E5484D 120deg 180deg, #E8742C 180deg 240deg, #F2C14E 240deg 360deg);
+  box-shadow: 0 0 0 1px var(--line-strong);
+}
+
+.daftar-porsi {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.daftar-porsi li {
+  display: flex;
+  gap: 10px;
+}
+
+.warna-porsi {
+  flex: 0 0 14px;
+  height: 14px;
+  margin-top: 4px;
+  border-radius: 4px;
+}
+
+.warna-porsi.sayur { background: #2E9E5B; }
+.warna-porsi.buah { background: #E5484D; }
+.warna-porsi.lauk { background: #E8742C; }
+.warna-porsi.pokok { background: #F2C14E; }
+
+.akordeon details .tombol-piring {
+  display: block;
+}

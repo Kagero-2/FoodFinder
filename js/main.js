@@ -2519,3 +2519,26 @@ function mulaiHalaman(halamanAktif) {
     document.getElementById("cari").focus();
   }
 }
+
+// Penjelasan "Isi Piringku", dipakai di halaman Warung, Detail, Jurnal, dan Bantuan.
+function bukaInfoPiring() {
+  var dialog = document.getElementById("dialogPiring");
+  if (!dialog) {
+    dialog = document.createElement("dialog");
+    dialog.id = "dialogPiring";
+    dialog.className = "dialog";
+    dialog.setAttribute("aria-labelledby", "judulPiring");
+    var porsi = [["sayur", "Sayuran", "2/3 dari setengah piring", "sumber vitamin dan mineral"], ["buah", "Buah", "1/3 dari setengah piring", "sumber vitamin dan mineral"], ["pokok", "Makanan pokok", "2/3 dari setengah piring", "nasi, lontong, mi, atau ubi"], ["lauk", "Lauk-pauk", "1/3 dari setengah piring", "ikan, ayam, telur, tahu, atau tempe"]];
+    var daftar = "";
+    for (var i = 0; i < porsi.length; i++) {
+      daftar += '<li><span class="warna-porsi ' + porsi[i][0] + '" aria-hidden="true"></span><span><strong>' + porsi[i][1] + "</strong> · " + porsi[i][2] + '<br><span class="kecil-teks">' + porsi[i][3] + "</span></span></li>";
+    }
+    dialog.innerHTML = '<div class="dialog-kepala"><h2 id="judulPiring">Apa itu Isi Piringku?</h2><button type="button" class="tombol-ikon" aria-label="Tutup" onclick="document.getElementById(\'dialogPiring\').close()"><svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>' +
+      '<div class="dialog-isi isi-piring"><p>Panduan porsi sekali makan dari Kementerian Kesehatan: setengah piring untuk sayur dan buah, setengahnya lagi untuk makanan pokok dan lauk.</p>' +
+      '<div class="gambar-piring" aria-hidden="true"></div><ul class="daftar-porsi">' + daftar + "</ul>" +
+      '<p class="kotak-info">Di FoodFinder, tanda <strong>Isi Piringku</strong> adalah data contoh untuk warung yang punya pilihan menu bersayur dan berlauk. Tanda ini belum diverifikasi ahli gizi, dan porsi serta buahnya tetap perlu kamu atur sendiri.</p>' +
+      '<p><a href="https://kemkes.go.id/id/kemenkes-pecahkan-rekor-dunia-isi-piringku" target="_blank" rel="noopener">Sumber: Kementerian Kesehatan RI</a></p></div>';
+    document.body.appendChild(dialog);
+  }
+  dialog.showModal();
+}

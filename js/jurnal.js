@@ -300,6 +300,8 @@ function tampilkanRekap() {
   }
   html += "</div>";
 
+  html += '<button type="button" class="tombol-teks tombol-piring" aria-haspopup="dialog" onclick="bukaInfoPiring()">Apa itu Isi Piringku?</button>';
+
   html += '<ul class="daftar-polos" style="gap:0">';
   html += barisRekap("Pola makan", makanPerHari.toLocaleString("id-ID", { maximumFractionDigits: 1 }) + "× per hari", "dari " + hari.length + " hari yang tercatat · sarapan di " + hariSarapan.length + " hari", null, okMakan, "Teratur", "Sering terlewat?");
   html += barisRekap("Ada sayur/buah", persenSayur + "%", sayur + " dari " + diketahui + " makan · Isi Piringku menyarankan setengah piring sayur dan buah", persenSayur, okSayur, "Sudah bagus", "Bisa ditambah");

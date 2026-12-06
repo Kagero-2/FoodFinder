@@ -139,7 +139,7 @@ function tampilkanAtas() {
     html += '<span class="tag"><span class="titik ' + langsung.warna + '"></span>' + langsung.teks + " · " + langsung.ket + "</span>";
   }
   if (w.tag.indexOf("isiPiringku") >= 0) {
-    html += '<span class="tag hijau">' + ikon("leaf", 14) + "Isi Piringku</span>";
+    html += '<button type="button" class="tag hijau tag-info" aria-haspopup="dialog" onclick="bukaInfoPiring()">' + ikon("leaf", 14) + "Isi Piringku" + ikon("info", 14) + "</button>";
   }
   var terakhir = catatanTerakhir(w.id);
   if (terakhir === null) {

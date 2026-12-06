@@ -5,9 +5,10 @@ var halaman = 1;
 var PER_HALAMAN = 8;
 var pilihanUrut = [
   { id: "dekat", nama: "Terdekat" },
-  { id: "murah", nama: "Termurah" },
-  { id: "mahal", nama: "Termahal" },
-  { id: "rating", nama: "Rating tertinggi" }
+  { id: "murah", nama: "Harga terendah" },
+  { id: "mahal", nama: "Harga tertinggi" },
+  { id: "rating", nama: "Rating tertinggi" },
+  { id: "rating-rendah", nama: "Rating terendah" }
 ];
 
 function bacaAlamat() {
@@ -18,7 +19,7 @@ function bacaAlamat() {
     filterAktif = ["murah"];
   }
   kataCari = param.get("q") || "";
-  if (["dekat", "murah", "mahal", "rating"].indexOf(param.get("urut")) >= 0) {
+  if (pilihanUrut.some(function (p) { return p.id === param.get("urut"); })) {
     urutan = param.get("urut");
   }
   if (Number(param.get("hal")) >= 1) {
@@ -151,22 +152,24 @@ function hasilWarung() {
     }
     return true;
   });
-  hasil.sort(function (a, b) {
-    if (a.bukaSekarang !== b.bukaSekarang) {
-      return a.bukaSekarang ? -1 : 1;
-    }
-    if (urutan === "murah") {
-      return a.harga - b.harga;
-    }
-    if (urutan === "mahal") {
-      return b.harga - a.harga;
-    }
-    if (urutan === "rating") {
-      return b.rating - a.rating;
-    }
-    return a.jarakKos - b.jarakKos;
-  });
+  hasil.sort(bandingkanWarung);
   return hasil;
+}
+
+// Urutan harga dan rating berlaku untuk semua warung; status buka hanya pemecah nilai yang sama.
+// Hanya "Terdekat" yang mendahulukan warung yang sedang buka.
+function bandingkanWarung(a, b) {
+  var selisih = 0;
+  if (urutan === "murah") {
+    selisih = a.harga - b.harga;
+  } else if (urutan === "mahal") {
+    selisih = b.harga - a.harga;
+  } else if (urutan === "rating") {
+    selisih = b.rating - a.rating;
+  } else if (urutan === "rating-rendah") {
+    selisih = a.rating - b.rating;
+  }
+  return selisih || Number(b.bukaSekarang) - Number(a.bukaSekarang) || a.jarakKos - b.jarakKos;
 }
 
 function tampilkanFilter() {
@@ -245,6 +248,9 @@ function tampilkanDaftar() {
   var info = '<p class="tebal" id="jumlahHasil" tabindex="-1">' + hasil.length + " tempat ditemukan" + (kataCari ? ' untuk "' + aman(kataCari) + '"' : "") + "</p>";
   if (jumlahFilter > 0 || kataCari) {
     info += '<button type="button" class="tombol-teks" onclick="resetFilter()">Reset filter</button>';
+  }
+  if (semuaFilterDipakai().indexOf("piring") >= 0) {
+    info += '<button type="button" class="tombol-teks tombol-piring" aria-haspopup="dialog" onclick="bukaInfoPiring()">Apa itu Isi Piringku?</button>';
   }
   document.getElementById("infoHasil").innerHTML = info;
   var grid = document.getElementById("gridWarung");
