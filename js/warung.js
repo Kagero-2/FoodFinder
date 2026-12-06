@@ -164,6 +164,9 @@ function hasilWarung() {
 
 function bandingkanWarung(a, b) {
   var selisih = 0;
+  if (urutan === "dekat") {
+    return Number(b.bukaSekarang) - Number(a.bukaSekarang) || a.jarakKos - b.jarakKos;
+  }
   if (urutan === "murah") {
     selisih = a.harga - b.harga;
   } else if (urutan === "mahal") {
@@ -173,7 +176,7 @@ function bandingkanWarung(a, b) {
   } else if (urutan === "rating-rendah") {
     selisih = a.rating - b.rating;
   }
-  return selisih || Number(b.bukaSekarang) - Number(a.bukaSekarang) || a.jarakKos - b.jarakKos;
+  return selisih || a.jarakKos - b.jarakKos;
 }
 
 function tampilkanFilter() {
