@@ -163,10 +163,11 @@ function hasilWarung() {
 }
 
 function bandingkanWarung(a, b) {
-  var selisih = 0;
-  if (urutan === "dekat") {
-    return Number(b.bukaSekarang) - Number(a.bukaSekarang) || a.jarakKos - b.jarakKos;
+  var kelompok = Number(b.bukaSekarang) - Number(a.bukaSekarang);
+  if (kelompok) {
+    return kelompok;
   }
+  var selisih = 0;
   if (urutan === "murah") {
     selisih = a.harga - b.harga;
   } else if (urutan === "mahal") {
