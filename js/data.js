@@ -5,8 +5,6 @@ var daftarKos = [
   { id: "kos-demang", nama: "Kos Demang Lebar Daun", alamat: "Jl. Demang Lebar Daun, Ilir Barat I, Palembang", lat: -2.9901, lng: 104.7282 }
 ];
 
-// jarak (meter) dan arah (derajat dari utara, searah jarum jam) adalah offset ilustratif
-// terhadap lokasi kos aktif, bukan koordinat GPS warung yang terverifikasi.
 var daftarWarung = [
   {
     id: "warung-nasi-bu-yanti", alamat: "Jl. Srijaya Negara, dekat gerbang kampus Bukit Besar", nama: "Warung Nasi Bu Yanti", kategori: "Rumahan", menuAndalan: "Nasi, sayur lodeh, tempe & telur",

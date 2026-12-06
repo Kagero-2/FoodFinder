@@ -1,76 +1,80 @@
 <!DOCTYPE html>
 <html lang="id" data-tema="gelap">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Daftar warung sehat dan hemat di sekitar kos, Palembang.">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="FoodFinder">
-<title>Daftar warung · FoodFinder</title>
-<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.className="js";setTimeout(function(){document.documentElement.className="js tampil"},1500)}catch(e){}</script>
-<link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/PlusJakartaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body data-halaman="warung">
-<header id="header"></header>
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
-<script>siapkanKerangka()</script>
-<main id="konten" tabindex="-1">
-<div class="kolom">
-<h1>Daftar warung</h1>
-<p class="redup">Cari lewat kotak di atas, lalu saring dan bandingkan pilihan makan di sekitar kos</p>
-</div>
-<div id="cariCepat" class="baris-chip" role="group" aria-label="Pencarian cepat"></div>
-<div id="daftarFilter" class="baris-chip" role="group" aria-label="Filter"></div>
-<div class="baris-antara baris-hasil">
-<div id="infoHasil" class="baris" aria-live="polite"></div>
-<div class="urut-wadah">
-<span id="labelUrut" class="redup">Urutkan</span>
-<button type="button" id="tombolUrut" class="tombol-urut" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="labelUrut tombolUrut" onclick="bukaUrut()" onkeydown="tombolUrutKey(event)"><span id="teksUrut">Terdekat</span><svg class="ikon panah" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
-<ul id="daftarUrut" class="daftar-urut" role="listbox" aria-labelledby="labelUrut" tabindex="-1" onkeydown="daftarUrutKey(event)" hidden></ul>
-</div>
-</div>
-<h2 class="sr">Hasil pencarian</h2>
-<div id="gridWarung" class="grid-kartu"></div>
-<nav id="halamanWarung" class="halaman" aria-label="Halaman daftar warung"></nav>
-<div class="kotak baris-antara" style="flex-direction:row;border-style:dashed">
-<div class="kolom">
-<p class="tebal">Warung langgananmu belum ada?</p>
-<p class="kecil-teks">Sarankan ke kami. Tim meninjau dulu sebelum warung tampil di daftar</p>
-</div>
-<a class="tombol" href="saran.html">Sarankan warung baru</a>
-</div>
-<dialog id="dialogFilter" class="dialog" aria-labelledby="judulFilter">
-<div class="dialog-kepala">
-<h2 id="judulFilter">Filter lainnya</h2>
-<button type="button" class="tombol-ikon" aria-label="Tutup" onclick="document.getElementById('dialogFilter').close()"><svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
-</div>
-<div class="form">
-<fieldset class="grup">
-<legend>Tampilkan warung yang</legend>
-<div id="isiFilterLain" class="daftar-polos"></div>
-</fieldset>
-<button type="button" class="tombol-teks tombol-piring" aria-haspopup="dialog" onclick="bukaInfoPiring()">Apa itu Isi Piringku?</button>
-<div class="dialog-kaki">
-<button type="button" class="tombol" onclick="hapusFilterLain()">Hapus pilihan</button>
-<span class="isi-kosong"></span>
-<button type="button" class="tombol utama" onclick="terapkanFilterLain()">Terapkan</button>
-</div>
-</div>
-</dialog>
-</main>
-<aside id="barBanding" class="bar-banding" aria-label="Warung yang dibandingkan" hidden></aside>
-<footer id="footer"></footer>
-<script>siapkanFooter()</script>
-<script src="js/warung.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Daftar warung sehat dan hemat di sekitar kos, Palembang.">
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FoodFinder">
+    <title>Daftar warung · FoodFinder</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.className="js";setTimeout(function(){document.documentElement.className="js tampil"},1500)}catch(e){}</script>
+    <link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/PlusJakartaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body data-halaman="warung">
+    <header id="header"></header>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>siapkanKerangka()</script>
+    <main id="konten" tabindex="-1">
+      <div class="kolom">
+        <h1>Daftar warung</h1>
+        <p class="redup">Cari lewat kotak di atas, lalu saring dan bandingkan pilihan makan di sekitar kos</p>
+      </div>
+      <div id="cariCepat" class="baris-chip" role="group" aria-label="Pencarian cepat"></div>
+      <div id="daftarFilter" class="baris-chip" role="group" aria-label="Filter"></div>
+      <div class="baris">
+        <button type="button" id="tombolAcak" class="tombol kecil" onclick="pilihAcak()">Acak warung</button>
+        <span class="redup kecil-teks">Bingung makan apa? Pilih satu yang buka sekarang sesuai filter</span>
+      </div>
+      <div class="baris-antara baris-hasil">
+        <div id="infoHasil" class="baris" aria-live="polite"></div>
+        <div class="urut-wadah">
+          <span id="labelUrut" class="redup">Urutkan</span>
+          <button type="button" id="tombolUrut" class="tombol-urut" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="labelUrut tombolUrut" onclick="bukaUrut()" onkeydown="tombolUrutKey(event)"><span id="teksUrut">Terdekat</span><svg class="ikon panah" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <ul id="daftarUrut" class="daftar-urut" role="listbox" aria-labelledby="labelUrut" tabindex="-1" onkeydown="daftarUrutKey(event)" hidden></ul>
+        </div>
+      </div>
+      <h2 class="sr">Hasil pencarian</h2>
+      <div id="gridWarung" class="grid-kartu"></div>
+      <nav id="halamanWarung" class="halaman" aria-label="Halaman daftar warung"></nav>
+      <div class="kotak baris-antara" style="flex-direction:row;border-style:dashed">
+        <div class="kolom">
+          <p class="tebal">Warung langgananmu belum ada?</p>
+          <p class="kecil-teks">Sarankan ke kami. Tim meninjau dulu sebelum warung tampil di daftar</p>
+        </div>
+        <a class="tombol" href="saran.html">Sarankan warung baru</a>
+      </div>
+      <dialog id="dialogFilter" class="dialog" aria-labelledby="judulFilter">
+        <div class="dialog-kepala">
+          <h2 id="judulFilter">Filter lainnya</h2>
+          <button type="button" class="tombol-ikon" aria-label="Tutup" onclick="document.getElementById('dialogFilter').close()"><svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></button>
+        </div>
+        <div class="form">
+          <fieldset class="grup">
+            <legend>Tampilkan warung yang</legend>
+            <div id="isiFilterLain" class="daftar-polos"></div>
+          </fieldset>
+          <button type="button" class="tombol-teks tombol-piring" aria-haspopup="dialog" onclick="bukaInfoPiring()">Apa itu Isi Piringku?</button>
+          <div class="dialog-kaki">
+            <button type="button" class="tombol" onclick="hapusFilterLain()">Hapus pilihan</button>
+            <span class="isi-kosong"></span>
+            <button type="button" class="tombol utama" onclick="terapkanFilterLain()">Terapkan</button>
+          </div>
+        </div>
+      </dialog>
+    </main>
+    <aside id="barBanding" class="bar-banding" aria-label="Warung yang dibandingkan" hidden></aside>
+    <footer id="footer"></footer>
+    <script>siapkanFooter()</script>
+    <script src="js/warung.js"></script>
+  </body>
 </html>

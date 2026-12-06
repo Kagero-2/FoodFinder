@@ -3,6 +3,12 @@ var kataCari = "";
 var urutan = "dekat";
 var halaman = 1;
 var PER_HALAMAN = 8;
+var tandaTerakhir = "";
+var sorotId = null;
+var sorotBaru = false;
+var terakhirAcak = "";
+var timerSorot = null;
+var timerMuat = null;
 var pilihanUrut = [
   { id: "dekat", nama: "Terdekat" },
   { id: "murah", nama: "Harga terendah" },
@@ -156,8 +162,6 @@ function hasilWarung() {
   return hasil;
 }
 
-// Urutan harga dan rating berlaku untuk semua warung; status buka hanya pemecah nilai yang sama.
-// Hanya "Terdekat" yang mendahulukan warung yang sedang buka.
 function bandingkanWarung(a, b) {
   var selisih = 0;
   if (urutan === "murah") {
@@ -238,7 +242,71 @@ function resetFilter() {
   document.getElementById("cari").focus();
 }
 
+function terapkanSorot() {
+  if (!sorotId) {
+    return;
+  }
+  var tautan = document.querySelector('#gridWarung a[href="detail.html?id=' + sorotId + '"]');
+  if (!tautan) {
+    return;
+  }
+  sorotId = null;
+  var kartu = tautan.closest(".kartu-warung");
+  var lama = document.querySelectorAll("#gridWarung .kartu-warung.sorot");
+  for (var i = 0; i < lama.length; i++) {
+    lama[i].classList.remove("sorot");
+  }
+  var halus = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+  kartu.classList.add("sorot");
+  kartu.scrollIntoView({ block: "center", behavior: halus });
+  tautan.focus({ preventScroll: true });
+  clearTimeout(timerSorot);
+  timerSorot = setTimeout(function () {
+    kartu.classList.remove("sorot");
+  }, 3200);
+}
+
+function pilihAcak() {
+  var semua = hasilWarung();
+  var kandidat = semua.filter(function (w) {
+    return w.bukaSekarang;
+  });
+  if (kandidat.length === 0) {
+    tampilkanToast(semua.length === 0 ? "Belum ada warung yang cocok. Reset filter dulu" : "Belum ada warung buka yang cocok dengan filter ini");
+    return;
+  }
+  if (kandidat.length > 1) {
+    kandidat = kandidat.filter(function (w) {
+      return w.id !== terakhirAcak;
+    });
+  }
+  var pilihan = kandidat[Math.floor(Math.random() * kandidat.length)];
+  terakhirAcak = pilihan.id;
+  var indeks = 0;
+  for (var i = 0; i < semua.length; i++) {
+    if (semua[i].id === pilihan.id) {
+      indeks = i;
+    }
+  }
+  sorotId = pilihan.id;
+  sorotBaru = true;
+  var tujuan = Math.floor(indeks / PER_HALAMAN) + 1;
+  if (tujuan !== halaman) {
+    halaman = tujuan;
+    tulisAlamat();
+    tampilkanDaftar();
+  } else {
+    sorotBaru = false;
+    terapkanSorot();
+  }
+  tampilkanToast("Coba makan di " + pilihan.nama + " hari ini");
+}
+
 function tampilkanDaftar() {
+  if (!sorotBaru) {
+    sorotId = null;
+  }
+  sorotBaru = false;
   var hasil = hasilWarung();
   var jumlahFilter = semuaFilterDipakai().length;
   var jumlahHalaman = Math.max(1, Math.ceil(hasil.length / PER_HALAMAN));
@@ -256,7 +324,7 @@ function tampilkanDaftar() {
   var grid = document.getElementById("gridWarung");
   if (hasil.length === 0) {
     grid.className = "";
-    grid.innerHTML = '<div class="kotak kosong"><p class="tebal">Tidak ada warung yang cocok</p><p class="redup">Coba kurangi filter atau ganti kata pencarian.</p><div class="baris"><button type="button" class="tombol utama" onclick="resetFilter()">Reset filter</button><a class="tombol" href="saran.html">Sarankan warung baru</a></div></div>';
+    grid.innerHTML = '<div class="kotak kosong"><span class="ikon-kosong" aria-hidden="true">' + ikon("search", 36) + '</span><p class="tebal">Tidak ada warung yang cocok</p><p class="redup">Coba kurangi filter atau ganti kata pencarian.</p><div class="baris"><button type="button" class="tombol utama" onclick="resetFilter()">Reset semua filter</button><a class="tombol" href="saran.html">Sarankan warung baru</a></div></div>';
     document.getElementById("halamanWarung").innerHTML = "";
     return;
   }
@@ -266,7 +334,24 @@ function tampilkanDaftar() {
   for (var i = mulai; i < hasil.length && i < mulai + PER_HALAMAN; i++) {
     html += kartuWarung(hasil[i]);
   }
-  grid.innerHTML = html;
+  var tanda = JSON.stringify([semuaFilterDipakai(), kataCari, urutan, halaman, data.kosId]);
+  var baru = tanda !== tandaTerakhir;
+  tandaTerakhir = tanda;
+  clearTimeout(timerMuat);
+  if (baru) {
+    grid.setAttribute("aria-busy", "true");
+    grid.innerHTML = kerangkaKartu(Math.min(hasil.length - mulai, PER_HALAMAN));
+    timerMuat = setTimeout(function () {
+      grid.innerHTML = html;
+      grid.removeAttribute("aria-busy");
+      animasiMasuk(grid);
+      terapkanSorot();
+    }, JEDA_MUAT);
+  } else {
+    grid.removeAttribute("aria-busy");
+    grid.innerHTML = html;
+    terapkanSorot();
+  }
   tampilkanNomorHalaman(jumlahHalaman, hasil.length);
 }
 
@@ -459,6 +544,7 @@ function hapusFilterLain() {
 }
 
 function tampilkanHalaman() {
+  document.getElementById("tombolAcak").innerHTML = ikon("shuffle", 18) + "Acak warung";
   tampilkanFilter();
   tampilkanCariCepat();
   tampilkanUrut();

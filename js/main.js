@@ -484,7 +484,6 @@ var METER_PER_DERAJAT_LNG = 111320 * Math.cos(daftarKos[0].lat * Math.PI / 180);
 
 var CATATAN_ESTIMASI = "Jarak, menit jalan, arah, dan posisi warung adalah perkiraan ilustratif untuk prototipe, bukan lokasi GPS terverifikasi.";
 
-// Posisi perkiraan untuk gambar peta. Tanpa argumen kos, dipakai lokasi kos aktif.
 function posisiWarung(w, kos) {
   var pusat = kos || kosAktif();
   var sudut = w.arah * Math.PI / 180;
@@ -499,7 +498,6 @@ function namaArah(derajat) {
   return mataAngin[Math.round(((derajat % 360) + 360) % 360 / 45) % 8];
 }
 
-// Pencarian berdasarkan nama dan jalan. Koordinat perkiraan sengaja tidak dikirim ke Google Maps.
 function tautanCariMaps(w) {
   var jalan = w.alamat.split(",")[0].trim();
   return "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(w.nama + ", " + jalan + ", Palembang");
@@ -1163,6 +1161,7 @@ function tampilkanPeringatanPenyimpanan() {
 }
 
 var waktuToast = null;
+var DURASI_TOAST = 3000;
 var fungsiBatal = null;
 
 function tampilkanToast(pesan, batal) {
@@ -1173,18 +1172,32 @@ function tampilkanToast(pesan, batal) {
     toast.className = "toast";
     toast.setAttribute("role", "status");
     toast.setAttribute("aria-live", "polite");
+    toast.addEventListener("mouseenter", function () {
+      clearTimeout(waktuToast);
+    });
+    toast.addEventListener("focusin", function () {
+      clearTimeout(waktuToast);
+    });
+    toast.addEventListener("mouseleave", function () {
+      clearTimeout(waktuToast);
+      waktuToast = setTimeout(tutupToast, DURASI_TOAST);
+    });
+    toast.addEventListener("focusout", function () {
+      clearTimeout(waktuToast);
+      waktuToast = setTimeout(tutupToast, DURASI_TOAST);
+    });
     document.body.appendChild(toast);
   }
   fungsiBatal = batal || null;
   var html = "<span>" + aman(pesan) + "</span>";
   if (batal) {
-    html += '<button type="button" onclick="jalankanBatal()">Batalkan</button>';
+    html += '<button type="button" onclick="jalankanBatal()">Batal</button>';
   }
   html += '<button type="button" class="tombol-ikon kecil" aria-label="Tutup pesan" onclick="tutupToast()">' + ikon("x", 18) + "</button>";
   toast.innerHTML = html;
   toast.classList.add("muncul");
   clearTimeout(waktuToast);
-  waktuToast = setTimeout(tutupToast, 6000);
+  waktuToast = setTimeout(tutupToast, DURASI_TOAST);
 }
 
 function jalankanBatal() {
@@ -1223,6 +1236,12 @@ function toggleSimpan(id) {
     tampilkanToast(w.nama + " disimpan");
   }
   gambarUlang();
+  if (posisi < 0) {
+    var tombol = document.querySelectorAll('.tombol-hati[onclick="toggleSimpan(\'' + id + '\')"]');
+    for (var i = 0; i < tombol.length; i++) {
+      tombol[i].classList.add("pop");
+    }
+  }
 }
 
 function toggleBanding(id) {
@@ -1260,10 +1279,48 @@ function warnaFoto(nama) {
   return jumlah % 4;
 }
 
+var JEDA_MUAT = 260;
+
+function animasiMasuk(el) {
+  el.classList.remove("masuk");
+  void el.offsetWidth;
+  el.classList.add("masuk");
+  el.addEventListener("animationend", function selesai(e) {
+    if (e.target === el) {
+      el.classList.remove("masuk");
+      el.removeEventListener("animationend", selesai);
+    }
+  });
+}
+
+function fotoMuat(img) {
+  var bingkai = img.parentNode;
+  if (bingkai) {
+    bingkai.classList.remove("memuat");
+    bingkai.classList.add("siap");
+  }
+}
+
+function fotoGagal(img) {
+  var bingkai = img.parentNode;
+  if (bingkai) {
+    bingkai.classList.remove("memuat");
+  }
+  img.remove();
+}
+
+function kerangkaKartu(jumlah) {
+  var html = "";
+  for (var i = 0; i < jumlah; i++) {
+    html += '<article class="kartu-warung kartu-skeleton" aria-hidden="true"><div class="foto skeleton"></div><div class="isi"><span class="baris-skel judul skeleton"></span><span class="baris-skel sedang skeleton"></span><span class="baris-skel pendek skeleton"></span></div></article>';
+  }
+  return html;
+}
+
 function fotoTile(nama, berkas, kelas) {
-  var html = '<span class="bingkai-foto warna-' + warnaFoto(nama) + " " + kelas + '"><span class="inisial" aria-hidden="true">' + aman(inisialNama(nama)) + "</span>";
+  var html = '<span class="bingkai-foto warna-' + warnaFoto(nama) + " " + kelas + (berkas ? " memuat" : "") + '"><span class="inisial" aria-hidden="true">' + ikon("utensils", 28) + "</span>";
   if (berkas) {
-    html += '<img src="' + berkas + '" alt="" loading="lazy" onerror="this.remove()">';
+    html += '<img src="' + berkas + '" alt="" loading="lazy" onload="fotoMuat(this)" onerror="fotoGagal(this)">';
   }
   return html + "</span>";
 }
@@ -1282,7 +1339,6 @@ function gantiTanggalTua() {
 
 function lencanaProgres() {
   var html = isiLencanaProgres();
-  // Di halaman Jurnal lencana tidak perlu menautkan ke halaman itu sendiri.
   if (document.body.getAttribute("data-halaman") === "jurnal") {
     html = html.replace(/^<a ([^>]*) href="jurnal.html">/, "<p $1>").replace(/<\/a>$/, "</p>");
   }
@@ -1997,7 +2053,19 @@ function simpanCatat() {
   }
   simpanData();
   tutupCatat();
-  tampilkanToast(catatEdit ? "Catatan diperbarui" : "Tercatat " + rupiah(harga) + ". Sisa jatah 7 hari " + rupiah(sisaJatah()));
+  if (catatEdit) {
+    tampilkanToast("Catatan diperbarui");
+  } else {
+    var kunciBaru = catatan.kunci;
+    tampilkanToast("Tercatat " + rupiah(harga) + ". Sisa jatah 7 hari " + rupiah(sisaJatah()), function () {
+      data.riwayat = data.riwayat.filter(function (r) {
+        return r.kunci !== kunciBaru;
+      });
+      simpanData();
+      cekTanggalTuaOtomatis();
+      gambarUlang();
+    });
+  }
   cekTanggalTuaOtomatis();
   gambarUlang();
 }
@@ -2495,6 +2563,124 @@ function siapkanFooter() {
   buatFooter();
 }
 
+var timerProgres = null;
+var timerCadangan = null;
+
+function barProgres() {
+  var bar = document.getElementById("barProgres");
+  if (!bar) {
+    bar = document.createElement("div");
+    bar.id = "barProgres";
+    bar.className = "bar-progres";
+    bar.setAttribute("aria-hidden", "true");
+    document.body.appendChild(bar);
+  }
+  return bar;
+}
+
+function setelahProgres(ms, fungsi) {
+  clearTimeout(timerProgres);
+  timerProgres = setTimeout(fungsi, ms);
+}
+
+function mulaiProgres() {
+  var bar = barProgres();
+  clearTimeout(timerProgres);
+  bar.className = "bar-progres";
+  void bar.offsetWidth;
+  bar.classList.add("jalan");
+}
+
+function resetProgres() {
+  clearTimeout(timerProgres);
+  clearTimeout(timerCadangan);
+  barProgres().className = "bar-progres";
+  var utama = document.querySelector("main");
+  if (utama) {
+    utama.classList.remove("keluar");
+  }
+}
+
+function akhiriProgres() {
+  var bar = barProgres();
+  if (!bar.classList.contains("jalan") && !bar.classList.contains("lanjut")) {
+    return;
+  }
+  bar.className = "bar-progres selesai";
+  setelahProgres(220, function () {
+    bar.classList.add("sembunyi");
+    setelahProgres(260, function () {
+      bar.className = "bar-progres";
+    });
+  });
+}
+
+function tautanInternal(a, e) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+    return false;
+  }
+  var href = a.getAttribute("href");
+  if (!href || href.charAt(0) === "#" || a.hasAttribute("download")) {
+    return false;
+  }
+  if (a.target && a.target !== "_self") {
+    return false;
+  }
+  if ((a.protocol !== "http:" && a.protocol !== "https:" && a.protocol !== "file:") || a.protocol !== location.protocol || a.host !== location.host) {
+    return false;
+  }
+  if (a.hash && a.pathname === location.pathname && a.search === location.search) {
+    return false;
+  }
+  return true;
+}
+
+function pasangProgresHalaman() {
+  var bar = barProgres();
+  var lanjut = false;
+  try {
+    lanjut = sessionStorage.getItem("foodfinder-pindah") === "1";
+    sessionStorage.removeItem("foodfinder-pindah");
+  } catch (err) {
+    lanjut = false;
+  }
+  if (lanjut) {
+    bar.className = "bar-progres lanjut";
+  }
+  window.addEventListener("pageshow", function (e) {
+    if (e.persisted) {
+      resetProgres();
+    } else {
+      akhiriProgres();
+    }
+  });
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a[href]") : null;
+    if (!a || !tautanInternal(a, e)) {
+      return;
+    }
+    try {
+      sessionStorage.setItem("foodfinder-pindah", "1");
+    } catch (err) {
+      lanjut = false;
+    }
+    mulaiProgres();
+    var utama = document.querySelector("main");
+    if (utama) {
+      utama.classList.add("keluar");
+    }
+    clearTimeout(timerCadangan);
+    timerCadangan = setTimeout(function () {
+      resetProgres();
+      try {
+        sessionStorage.removeItem("foodfinder-pindah");
+      } catch (err) {
+        lanjut = false;
+      }
+    }, 8000);
+  });
+}
+
 function mulaiHalaman(halamanAktif) {
   if (!kerangkaSiap) {
     terapkanTema();
@@ -2514,13 +2700,13 @@ function mulaiHalaman(halamanAktif) {
   cekTanggalTuaOtomatis();
   tampilkanPesanSesi();
   document.getElementById("konten").classList.add("siap");
+  pasangProgresHalaman();
   gulirKeAnchor();
   if (new URLSearchParams(location.search).get("cari") && document.getElementById("cari")) {
     document.getElementById("cari").focus();
   }
 }
 
-// Penjelasan "Isi Piringku", dipakai di halaman Warung, Detail, Jurnal, dan Bantuan.
 function bukaInfoPiring() {
   var dialog = document.getElementById("dialogPiring");
   if (!dialog) {

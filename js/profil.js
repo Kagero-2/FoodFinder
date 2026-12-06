@@ -431,7 +431,6 @@ function tampilkanHalaman() {
   tampilkanRingkasanSaran();
 }
 
-// Tautan seperti profil.html#kos membuka bagian yang dituju.
 function bukaLipatanDariAlamat() {
   var id = location.hash.slice(1).replace(/[^A-Za-z]/g, "");
   var kartu = id && document.getElementById(id);

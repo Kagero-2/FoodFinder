@@ -1,56 +1,56 @@
 <!DOCTYPE html>
 <html lang="id" data-tema="gelap">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Diagram posisi perkiraan warung di sekitar kos dengan perkiraan waktu jalan kaki.">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="FoodFinder">
-<title>Peta perkiraan sekitar kos · FoodFinder</title>
-<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.className="js";setTimeout(function(){document.documentElement.className="js tampil"},1500)}catch(e){}</script>
-<link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/PlusJakartaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body data-halaman="peta">
-<header id="header"></header>
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
-<script>siapkanKerangka()</script>
-<main id="konten" tabindex="-1">
-<h1>Peta perkiraan sekitar kos</h1>
-<div class="peta-wadah">
-<p class="kotak-info">Ini diagram ilustratif, bukan peta jalan. Posisi, arah, dan jarak warung adalah perkiraan prototipe, bukan lokasi GPS terverifikasi.</p>
-<div id="filterPeta" class="baris-chip" role="group" aria-label="Filter peta"></div>
-<p id="infoPeta" class="redup" aria-live="polite"></p>
-<div class="legenda" aria-label="Keterangan peta">
-<span><span class="simbol" style="width:22px;height:22px;display:inline-grid;place-items:center;font-size:13px;font-weight:600">7</span>Angka = perkiraan menit jalan</span>
-<span><span class="simbol"></span>Buka</span>
-<span><span class="simbol tutup"></span>Tutup (abu-abu)</span>
-<span><span style="color:var(--green);font-weight:700" aria-hidden="true">- -</span>Radius 500 m (±7 mnt)</span>
-<span>Atas = utara</span>
-</div>
-<div id="petaGeser" class="peta-geser">
-<div id="peta" class="peta" role="group" aria-label="Diagram posisi perkiraan warung di sekitar kos"></div>
-</div>
-<p class="kecil-teks petunjuk-geser">Geser peta ke samping untuk melihat semua pin. Daftar lengkap ada di bawah.</p>
-<p class="redup" style="text-align:center">Arahkan atau fokuskan pin untuk melihat ringkasan, klik untuk membuka detail. Tekan Esc untuk menutup ringkasan.</p>
-<section class="kotak" aria-labelledby="judulDaftarPeta">
-<h2 id="judulDaftarPeta">Daftar dari perkiraan terdekat</h2>
-<ul id="daftarPeta" class="daftar-polos" style="gap:0"></ul>
-</section>
-</div>
-</main>
-<aside id="barBanding" class="bar-banding" aria-label="Warung yang dibandingkan" hidden></aside>
-<footer id="footer"></footer>
-<script>siapkanFooter()</script>
-<script src="js/peta.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Diagram posisi perkiraan warung di sekitar kos dengan perkiraan waktu jalan kaki.">
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FoodFinder">
+    <title>Peta perkiraan sekitar kos · FoodFinder</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.className="js";setTimeout(function(){document.documentElement.className="js tampil"},1500)}catch(e){}</script>
+    <link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/PlusJakartaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body data-halaman="peta">
+    <header id="header"></header>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>siapkanKerangka()</script>
+    <main id="konten" tabindex="-1">
+      <h1>Peta perkiraan sekitar kos</h1>
+      <div class="peta-wadah">
+        <p class="kotak-info">Ini diagram ilustratif, bukan peta jalan. Posisi, arah, dan jarak warung adalah perkiraan prototipe, bukan lokasi GPS terverifikasi.</p>
+        <div id="filterPeta" class="baris-chip" role="group" aria-label="Filter peta"></div>
+        <p id="infoPeta" class="redup" aria-live="polite"></p>
+        <div class="legenda" aria-label="Keterangan peta">
+          <span><span class="simbol" style="width:22px;height:22px;display:inline-grid;place-items:center;font-size:13px;font-weight:600">7</span>Angka = perkiraan menit jalan</span>
+          <span><span class="simbol"></span>Buka</span>
+          <span><span class="simbol tutup"></span>Tutup (abu-abu)</span>
+          <span><span style="color:var(--green);font-weight:700" aria-hidden="true">- -</span>Radius 500 m (±7 mnt)</span>
+          <span>Atas = utara</span>
+        </div>
+        <div id="petaGeser" class="peta-geser">
+          <div id="peta" class="peta" role="group" aria-label="Diagram posisi perkiraan warung di sekitar kos"></div>
+        </div>
+        <p class="kecil-teks petunjuk-geser">Geser peta ke samping untuk melihat semua pin. Daftar lengkap ada di bawah.</p>
+        <p class="redup" style="text-align:center">Arahkan atau fokuskan pin untuk melihat ringkasan, klik untuk membuka detail. Tekan Esc untuk menutup ringkasan.</p>
+        <section class="kotak" aria-labelledby="judulDaftarPeta">
+          <h2 id="judulDaftarPeta">Daftar dari perkiraan terdekat</h2>
+          <ul id="daftarPeta" class="daftar-polos" style="gap:0"></ul>
+        </section>
+      </div>
+    </main>
+    <aside id="barBanding" class="bar-banding" aria-label="Warung yang dibandingkan" hidden></aside>
+    <footer id="footer"></footer>
+    <script>siapkanFooter()</script>
+    <script src="js/peta.js"></script>
+  </body>
 </html>

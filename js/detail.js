@@ -155,7 +155,6 @@ function tampilkanAtas() {
   var tombolCari = '<a id="tombolMaps" class="tombol utama" href="' + tautanCariMaps(w) + '" target="_blank" rel="noopener" aria-describedby="catatanMaps">' + ikon("map", 18) + "Cari di Google Maps<span class=\"sr\"> (buka di tab baru)</span></a>";
   var tombolCatat = '<button type="button" class="tombol" onclick="bukaCatat(\'' + w.id + '\')">' + ikon("plus", 18) + "Catat makan di sini</button>";
   var tombolBagi = '<button type="button" class="tombol" onclick="bagikan()">' + ikon("share", 18) + "Bagikan</button>";
-  // Di HP aksi utama didahulukan; urutan DOM diubah supaya urutan fokus sama dengan tampilan.
   var urutan = layarSempit.matches ? [tombolCari, tombolSimpan, tombolCatat, tombolBanding, tombolBagi] : [tombolSimpan, tombolBanding, tombolCari, tombolCatat, tombolBagi];
   html += '<div class="baris aksi-detail">' + urutan.join("") + "</div>";
   html += '<p id="catatanMaps" class="kotak-info">Tombol Maps mencari nama warung dan jalannya, bukan menuju titik terverifikasi. Hasilnya bisa berbeda atau tidak ditemukan. Kalau tempatnya sudah benar, pilih Rute lalu Jalan kaki.</p>';

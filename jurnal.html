@@ -1,66 +1,66 @@
 <!DOCTYPE html>
 <html lang="id" data-tema="gelap">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Jurnal budget makan dan warung tersimpan.">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="FoodFinder">
-<title>Jurnal & tersimpan · FoodFinder</title>
-<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.className="js";setTimeout(function(){document.documentElement.className="js tampil"},1500)}catch(e){}</script>
-<link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/PlusJakartaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body data-halaman="jurnal">
-<header id="header"></header>
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
-<script>siapkanKerangka()</script>
-<main id="konten" tabindex="-1">
-<h1>Jurnal & tersimpan</h1>
-<div id="tabJurnal" class="segmen" role="group" aria-label="Pilih bagian"></div>
-<div id="panelJurnal" class="kolom" style="gap:16px">
-<p class="redup">Pantau pengeluaran, pola makan, riwayat, dan progres makanmu</p>
-<div class="tata-jurnal">
-<div class="jurnal-utama">
-<section id="kotakBudget" class="kotak" style="gap:14px" aria-labelledby="judulBudget2"></section>
-<p id="tips" class="kotak-info" hidden></p>
-<section class="kolom" style="gap:10px" aria-labelledby="judulRiwayat">
-<div class="baris-antara">
-<h2 id="judulRiwayat" tabindex="-1">Riwayat makan</h2>
-<p class="kecil-teks">Klik catatan untuk ubah atau hapus</p>
-</div>
-<div id="daftarRiwayat" class="kolom" style="gap:14px"></div>
-</section>
-</div>
-<div class="jurnal-samping">
-<section id="kotakRekap" class="kotak" aria-labelledby="judulRekap"></section>
-<section class="kolom" style="gap:10px" aria-labelledby="judulProgres">
-<h2 id="judulProgres">Progres</h2>
-<div id="kotakProgres" class="kotak"></div>
-<h3>Pencapaian</h3>
-<ul id="daftarLencana" class="daftar-lencana"></ul>
-</section>
-</div>
-</div>
-</div>
-<div id="panelTersimpan" class="kolom" style="gap:16px" hidden>
-<p class="redup">Warung yang kamu simpan. Pilih maksimal 3 untuk dibandingkan.</p>
-<h2 class="sr">Warung tersimpan</h2>
-<div id="gridTersimpan" class="grid-kartu"></div>
-</div>
-</main>
-<aside id="barBanding" class="bar-banding" aria-label="Warung yang dibandingkan" hidden></aside>
-<footer id="footer"></footer>
-<script>siapkanFooter()</script>
-<script src="js/jurnal.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="Jurnal budget makan dan warung tersimpan.">
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FoodFinder">
+    <title>Jurnal & tersimpan · FoodFinder</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.className="js";setTimeout(function(){document.documentElement.className="js tampil"},1500)}catch(e){}</script>
+    <link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/PlusJakartaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body data-halaman="jurnal">
+    <header id="header"></header>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>siapkanKerangka()</script>
+    <main id="konten" tabindex="-1">
+      <h1>Jurnal & tersimpan</h1>
+      <div id="tabJurnal" class="segmen" role="group" aria-label="Pilih bagian"></div>
+      <div id="panelJurnal" class="kolom" style="gap:16px">
+        <p class="redup">Pantau pengeluaran, pola makan, riwayat, dan progres makanmu</p>
+        <div class="tata-jurnal">
+          <div class="jurnal-utama">
+            <section id="kotakBudget" class="kotak" style="gap:14px" aria-labelledby="judulBudget2"></section>
+            <p id="tips" class="kotak-info" hidden></p>
+            <section class="kolom" style="gap:10px" aria-labelledby="judulRiwayat">
+              <div class="baris-antara">
+                <h2 id="judulRiwayat" tabindex="-1">Riwayat makan</h2>
+                <p class="kecil-teks">Klik catatan untuk ubah atau hapus</p>
+              </div>
+              <div id="daftarRiwayat" class="kolom" style="gap:14px"></div>
+            </section>
+          </div>
+          <div class="jurnal-samping">
+            <section id="kotakRekap" class="kotak" aria-labelledby="judulRekap"></section>
+            <section class="kolom" style="gap:10px" aria-labelledby="judulProgres">
+              <h2 id="judulProgres">Progres</h2>
+              <div id="kotakProgres" class="kotak"></div>
+              <h3>Pencapaian</h3>
+              <ul id="daftarLencana" class="daftar-lencana"></ul>
+            </section>
+          </div>
+        </div>
+      </div>
+      <div id="panelTersimpan" class="kolom" style="gap:16px" hidden>
+        <p class="redup">Warung yang kamu simpan. Pilih maksimal 3 untuk dibandingkan.</p>
+        <h2 class="sr">Warung tersimpan</h2>
+        <div id="gridTersimpan" class="grid-kartu"></div>
+      </div>
+    </main>
+    <aside id="barBanding" class="bar-banding" aria-label="Warung yang dibandingkan" hidden></aside>
+    <footer id="footer"></footer>
+    <script>siapkanFooter()</script>
+    <script src="js/jurnal.js"></script>
+  </body>
 </html>

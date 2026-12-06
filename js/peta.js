@@ -4,7 +4,6 @@ var hanyaBuka = false;
 var hanyaMurah = false;
 var petaTerpusat = false;
 
-// Di layar sempit peta lebih lebar dari layar, jadi mulai dari tengah (posisi kos).
 function pusatkanPeta() {
   var geser = document.getElementById("petaGeser");
   geser.scrollLeft = (geser.scrollWidth - geser.clientWidth) / 2;
@@ -15,7 +14,6 @@ function posisiPersen(meter) {
   return Math.max(7, Math.min(93, persen));
 }
 
-// Posisi warung hanya ilustratif, jadi pin boleh digeser sedikit agar tidak saling menutup.
 function renggangkanPin() {
   var peta = document.getElementById("peta");
   var pin = Array.prototype.slice.call(peta.querySelectorAll(".pin"));
@@ -76,7 +74,6 @@ function renggangkanPin() {
       }
       var t = titik[i];
       if (kotakNama && t.x > kotakNama.x1 && t.x < kotakNama.x2 && t.y > kotakNama.y1 && t.y < kotakNama.y2) {
-        // keluar lewat sisi terdekat agar nama kos tetap terbaca
         var sisi = [[t.x - kotakNama.x1, -1, 0], [kotakNama.x2 - t.x, 1, 0], [kotakNama.y2 - t.y, 0, 1]].sort(function (a, b) { return a[0] - b[0]; })[0];
         t.x += sisi[1] * sisi[0];
         t.y += sisi[2] * sisi[0];

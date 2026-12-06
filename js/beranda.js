@@ -252,11 +252,53 @@ function gantiVariasi(v) {
   tampilkanRekomendasi();
 }
 
+var sedangGantiRek = false;
+var JEDA_GANTI_REK = 170;
+
 function pilihanLain(jumlah) {
-  data.urutanRekomendasi = (data.urutanRekomendasi + 1) % jumlah;
-  simpanData();
-  tampilkanRekomendasi();
-  document.getElementById("namaRekomendasi").focus();
+  if (sedangGantiRek) {
+    return;
+  }
+  sedangGantiRek = true;
+  var kurang = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var tombol = document.querySelector('#kotakRekomendasi [data-fokus="lain"]');
+  var kartu = document.querySelector("#kotakRekomendasi .rek-unggulan");
+  if (tombol) {
+    tombol.setAttribute("aria-disabled", "true");
+    if (!kurang) {
+      tombol.classList.add("memutar");
+    }
+  }
+  if (kartu && !kurang) {
+    kartu.classList.add("keluar");
+  }
+  setTimeout(function () {
+    data.urutanRekomendasi = (data.urutanRekomendasi + 1) % jumlah;
+    simpanData();
+    tampilkanRekomendasi();
+    var baru = document.querySelector('#kotakRekomendasi [data-fokus="lain"]');
+    var kartuBaru = document.querySelector("#kotakRekomendasi .rek-unggulan");
+    if (baru) {
+      baru.setAttribute("aria-disabled", "true");
+      if (!kurang) {
+        baru.classList.add("memutar", "lanjut-putar");
+      }
+    }
+    if (kartuBaru && !kurang) {
+      kartuBaru.classList.add("masuk-rek");
+    }
+    document.getElementById("namaRekomendasi").focus();
+    setTimeout(function () {
+      sedangGantiRek = false;
+      if (baru) {
+        baru.removeAttribute("aria-disabled");
+        baru.classList.remove("memutar", "lanjut-putar");
+      }
+      if (kartuBaru) {
+        kartuBaru.classList.remove("masuk-rek");
+      }
+    }, kurang ? 0 : JEDA_GANTI_REK + 30);
+  }, kurang ? 0 : JEDA_GANTI_REK);
 }
 
 function kurangCocok(id) {
@@ -564,14 +606,49 @@ function tandaiSponsor() {
   }
 }
 
+var kerangkaAwal = true;
+var kerangkaSelesai = false;
+var timerKartu = null;
+
+function tampilkanKerangka() {
+  var dekat = document.getElementById("daftarDekat");
+  var rel = document.getElementById("relTeratas");
+  dekat.setAttribute("aria-busy", "true");
+  rel.setAttribute("aria-busy", "true");
+  dekat.innerHTML = kerangkaKartu(3);
+  rel.innerHTML = kerangkaKartu(4);
+  tandaiPanah();
+}
+
+function tampilkanKartu() {
+  document.getElementById("daftarDekat").removeAttribute("aria-busy");
+  document.getElementById("relTeratas").removeAttribute("aria-busy");
+  tampilkanDekat();
+  tampilkanPopuler();
+  if (kerangkaSelesai) {
+    animasiMasuk(document.getElementById("daftarDekat"));
+    animasiMasuk(document.getElementById("relTeratas"));
+  }
+}
+
 function tampilkanHalaman() {
   tampilkanSponsor();
   tampilkanKategori();
   tampilkanSapaan();
   tampilkanPanduan();
   tampilkanRekomendasi();
-  tampilkanDekat();
-  tampilkanPopuler();
+  clearTimeout(timerKartu);
+  if (kerangkaAwal) {
+    kerangkaAwal = false;
+    tampilkanKerangka();
+    timerKartu = setTimeout(function () {
+      kerangkaSelesai = true;
+      tampilkanKartu();
+      kerangkaSelesai = false;
+    }, JEDA_MUAT);
+  } else {
+    tampilkanKartu();
+  }
 }
 
 mulaiHalaman("beranda");

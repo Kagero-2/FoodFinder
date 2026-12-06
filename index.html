@@ -1,76 +1,76 @@
 <!DOCTYPE html>
 <html lang="id" data-tema="gelap">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="FoodFinder: cari warung sehat dan hemat dekat kos di Bukit Besar, Palembang, lengkap dengan jurnal budget makan.">
-<meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="FoodFinder">
-<title>FoodFinder · Cari makan sehat & hemat dekat kos</title>
-<link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
-<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-<script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.className="js";setTimeout(function(){document.documentElement.className="js tampil"},1500)}catch(e){}</script>
-<link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/PlusJakartaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
-</head>
-<body data-halaman="beranda">
-<header id="header"></header>
-<script src="js/data.js"></script>
-<script src="js/main.js"></script>
-<script>siapkanKerangka()</script>
-<main id="konten" tabindex="-1">
-<div class="sambutan">
-<h1 id="sapaan" tabindex="-1">Mau makan apa hari ini?</h1>
-<p id="konteks"></p>
-<div id="aksiCepat" class="baris-chip" role="group" aria-label="Filter cepat"></div>
-</div>
-<section id="kotakRekomendasi" class="kotak" aria-labelledby="judulRekomendasi"></section>
-<section id="panduan" class="kotak" aria-labelledby="judulPanduan" hidden></section>
-<section class="bagian" aria-labelledby="judulDekat">
-<div class="bagian-kepala">
-<h2 id="judulDekat">Dekat dan buka sekarang</h2>
-<a class="tautan-semua" href="warung.html" id="lihatSemua">Lihat semua<svg class="ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-<p class="kecil-teks" id="catatanDekat"></p>
-</div>
-<div id="daftarDekat" class="daftar-dekat"></div>
-</section>
-<section class="bagian" aria-labelledby="judulKategori">
-<div class="bagian-kepala">
-<h2 id="judulKategori">Kategori</h2>
-<a class="tautan-semua" href="warung.html?f=baru">Warung baru<svg class="ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-</div>
-<nav id="kategori" aria-label="Kategori makanan"></nav>
-</section>
-<section class="bagian" aria-labelledby="judulTeratas">
-<div class="bagian-kepala">
-<h2 id="judulTeratas">Populer di kalangan mahasiswa</h2>
-<a class="tautan-semua" href="warung.html?urut=rating&amp;f=">Lihat semua<svg class="ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
-<p class="kecil-teks">Urut rating dari ulasan contoh prototipe</p>
-</div>
-<div class="wadah-gulir">
-<button type="button" id="panahKiri" class="panah-gulir kiri" aria-label="Geser warung populer ke kiri" onclick="geserRel(-1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-<div id="relTeratas" class="gulir-samping" tabindex="0" role="region" aria-label="Kartu warung populer"></div>
-<button type="button" id="panahKanan" class="panah-gulir kanan" aria-label="Geser warung populer ke kanan" onclick="geserRel(1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
-</div>
-</section>
-<section id="bannerSponsor" class="banner-sponsor" aria-roledescription="carousel" aria-label="Promo warung sponsor">
-<div id="slideSponsor" class="jalur-sponsor"></div>
-<button type="button" class="panah-sponsor kiri" aria-label="Sponsor sebelumnya" onclick="geserSponsor(-1)"><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
-<button type="button" class="panah-sponsor kanan" aria-label="Sponsor berikutnya" onclick="geserSponsor(1)"><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
-<div class="kontrol-sponsor">
-<div id="titikSponsor" class="titik-sponsor"></div>
-</div>
-</section>
-</main>
-<aside id="barBanding" class="bar-banding" aria-label="Warung yang dibandingkan" hidden></aside>
-<footer id="footer"></footer>
-<script>siapkanFooter()</script>
-<script src="js/beranda.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="description" content="FoodFinder: cari warung sehat dan hemat dekat kos di Bukit Besar, Palembang, lengkap dengan jurnal budget makan.">
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="FoodFinder">
+    <title>FoodFinder · Cari makan sehat & hemat dekat kos</title>
+    <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+    <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+    <script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.className="js";setTimeout(function(){document.documentElement.className="js tampil"},1500)}catch(e){}</script>
+    <link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/PlusJakartaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css">
+  </head>
+  <body data-halaman="beranda">
+    <header id="header"></header>
+    <script src="js/data.js"></script>
+    <script src="js/main.js"></script>
+    <script>siapkanKerangka()</script>
+    <main id="konten" tabindex="-1">
+      <div class="sambutan">
+        <h1 id="sapaan" tabindex="-1">Mau makan apa hari ini?</h1>
+        <p id="konteks"></p>
+        <div id="aksiCepat" class="baris-chip" role="group" aria-label="Filter cepat"></div>
+      </div>
+      <section id="kotakRekomendasi" class="kotak" aria-labelledby="judulRekomendasi"></section>
+      <section id="panduan" class="kotak" aria-labelledby="judulPanduan" hidden></section>
+      <section class="bagian" aria-labelledby="judulDekat">
+        <div class="bagian-kepala">
+          <h2 id="judulDekat">Dekat dan buka sekarang</h2>
+          <a class="tautan-semua" href="warung.html" id="lihatSemua">Lihat semua<svg class="ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <p class="kecil-teks" id="catatanDekat"></p>
+        </div>
+        <div id="daftarDekat" class="daftar-dekat"></div>
+      </section>
+      <section class="bagian" aria-labelledby="judulKategori">
+        <div class="bagian-kepala">
+          <h2 id="judulKategori">Kategori</h2>
+          <a class="tautan-semua" href="warung.html?f=baru">Warung baru<svg class="ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+        </div>
+        <nav id="kategori" aria-label="Kategori makanan"></nav>
+      </section>
+      <section class="bagian" aria-labelledby="judulTeratas">
+        <div class="bagian-kepala">
+          <h2 id="judulTeratas">Populer di kalangan mahasiswa</h2>
+          <a class="tautan-semua" href="warung.html?urut=rating&amp;f=">Lihat semua<svg class="ikon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+          <p class="kecil-teks">Urut rating dari ulasan contoh prototipe</p>
+        </div>
+        <div class="wadah-gulir">
+          <button type="button" id="panahKiri" class="panah-gulir kiri" aria-label="Geser warung populer ke kiri" onclick="geserRel(-1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <div id="relTeratas" class="gulir-samping" tabindex="0" role="region" aria-label="Kartu warung populer"></div>
+          <button type="button" id="panahKanan" class="panah-gulir kanan" aria-label="Geser warung populer ke kanan" onclick="geserRel(1)"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+      </section>
+      <section id="bannerSponsor" class="banner-sponsor" aria-roledescription="carousel" aria-label="Promo warung sponsor">
+        <div id="slideSponsor" class="jalur-sponsor"></div>
+        <button type="button" class="panah-sponsor kiri" aria-label="Sponsor sebelumnya" onclick="geserSponsor(-1)"><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <button type="button" class="panah-sponsor kanan" aria-label="Sponsor berikutnya" onclick="geserSponsor(1)"><svg class="ikon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+        <div class="kontrol-sponsor">
+          <div id="titikSponsor" class="titik-sponsor"></div>
+        </div>
+      </section>
+    </main>
+    <aside id="barBanding" class="bar-banding" aria-label="Warung yang dibandingkan" hidden></aside>
+    <footer id="footer"></footer>
+    <script>siapkanFooter()</script>
+    <script src="js/beranda.js"></script>
+  </body>
 </html>
