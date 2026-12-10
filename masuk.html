@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="id" data-tema="gelap">
+<html lang="id" data-tema="terang">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Masuk atau daftar akun FoodFinder untuk mencatat makan dan melihat rekap pola makan.">
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#1A1B1E" media="(prefers-color-scheme: dark)">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,7 +13,7 @@
     <title>Masuk atau daftar · FoodFinder</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-    <script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.className="js";setTimeout(function(){document.documentElement.className="js tampil"},1500)}catch(e){}</script>
+    <script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("tampil")},1500)}catch(e){}</script>
     <link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/PlusJakartaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,16 +23,21 @@
     <header id="header"></header>
     <script src="js/data.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/ilustrasi.js"></script>
+    <script src="js/animasi.js"></script>
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+    <script src="js/gerak.js"></script>
     <script>siapkanKerangka()</script>
     <main id="konten" tabindex="-1">
       <div class="tata-masuk">
         <section class="panel-sambut" aria-labelledby="judulSambut">
-          <div class="hias-melayang" aria-hidden="true">
-            <span class="gelembung g1" data-ikon="fish"></span>
-            <span class="gelembung g2" data-ikon="bowl"></span>
-            <span class="gelembung g3" data-ikon="utensils"></span>
-            <span class="gelembung g4" data-ikon="coffee"></span>
-            <span class="gelembung g5" data-ikon="pot"></span>
+          <div class="sajian-sambut" aria-hidden="true">
+            <span class="piring-sambut" data-ilus="Pempek"></span>
+            <span class="lauk-sambut s1" data-ilus="Bubur"></span>
+            <span class="lauk-sambut s2" data-ilus="Soto &amp; Bakso"></span>
+            <span class="lauk-sambut s3" data-ilus="Martabak"></span>
+            <span class="lauk-sambut s4" data-ilus="Ayam &amp; Lele"></span>
           </div>
           <p class="label-sambut">FoodFinder</p>
           <h2 id="judulSambut">Makan enak, hemat, dan tercatat rapi</h2>
@@ -48,7 +53,7 @@
           <div id="isiForm">
             <h1 id="judulMasuk" tabindex="-1">Selamat datang kembali</h1>
             <p id="subMasuk" class="redup">Masuk untuk lanjut mencatat makan dan melihat rekapmu.</p>
-            <p id="infoSimulasi" class="kotak-info"><strong>Login simulasi.</strong> Akun hanya tersimpan di browser ini, tanpa server, dan kata sandi tidak dienkripsi. Jangan pakai kata sandi asli.</p>
+            <p id="infoSimulasi" class="kotak-info"><strong>Login simulasi.</strong> Akun hanya tersimpan di browser ini, tanpa server. Kata sandi disimpan sebagai hash, tetapi tetap jangan pakai kata sandi asli.</p>
             <div class="tab-masuk" role="tablist" aria-label="Pilih masuk atau daftar">
               <button type="button" role="tab" id="tabMasuk" aria-selected="true" aria-controls="panelMasuk" onclick="gantiMode('masuk')">Masuk</button>
               <button type="button" role="tab" id="tabDaftar" aria-selected="false" aria-controls="panelMasuk" tabindex="-1" onclick="gantiMode('daftar')">Daftar</button>

@@ -20,8 +20,11 @@ function alamatKembali() {
 function isiIkonHalaman() {
   var tempat = document.querySelectorAll("[data-ikon]");
   for (var i = 0; i < tempat.length; i++) {
-    var ukuran = tempat[i].classList.contains("gelembung") ? 30 : 20;
-    tempat[i].innerHTML = ikon(tempat[i].getAttribute("data-ikon"), ukuran);
+    tempat[i].innerHTML = ikon(tempat[i].getAttribute("data-ikon"), 20);
+  }
+  var sajian = document.querySelectorAll(".sajian-sambut [data-ilus]");
+  for (var k = 0; k < sajian.length; k++) {
+    sajian[k].innerHTML = ilustrasiMakanan(sajian[k].getAttribute("data-ilus"));
   }
 }
 
@@ -29,9 +32,9 @@ function tampilkanKutipan() {
   var k = daftarKutipan[nomorKutipan];
   var kotak = document.getElementById("kutipan");
   kotak.innerHTML = "<p>&ldquo;" + aman(k[0]) + "&rdquo;</p><span>" + aman(k[1]) + " · contoh ilustratif</span>";
-  kotak.classList.remove("muncul");
+  kotak.classList.remove("ganti-kutipan");
   void kotak.offsetWidth;
-  kotak.classList.add("muncul");
+  kotak.classList.add("ganti-kutipan");
 }
 
 function gantiMode(mode) {
@@ -240,7 +243,7 @@ function kirimMasuk(event) {
       tandaiError("emailAkun", "Email ini belum terdaftar.");
       tampilkanPesanUmum('Belum punya akun? <button type="button" class="tombol-teks" onclick="gantiMode(\'daftar\')">Daftar dengan email ini</button>');
       pertamaSalah = "emailAkun";
-    } else if (!daftar && akun.sandi !== sandi) {
+    } else if (!daftar && !cocokSandi(akun, sandi)) {
       salahSandi++;
       tandaiError("sandiAkun", salahSandi >= 3 ? "Kata sandi masih salah. Cek Caps Lock atau tekan Lupa kata sandi." : "Kata sandi salah, coba lagi.");
       pertamaSalah = "sandiAkun";
@@ -268,8 +271,12 @@ function selesaiMasuk(daftar, nama, email) {
       if (!Array.isArray(simpan)) {
         simpan = [];
       }
-      simpan.push({ nama: nama, email: email, sandi: document.getElementById("sandiAkun").value });
+      var garam = buatGaram();
+      simpan.push({ nama: nama, email: email, garam: garam, hash: hashSandi(garam, document.getElementById("sandiAkun").value) });
       localStorage.setItem(KUNCI_AKUN, JSON.stringify(simpan));
+    }
+    if (!daftar) {
+      upgradeSandiLama(email, document.getElementById("sandiAkun").value);
     }
     var ingat = daftar || document.getElementById("ingatSaya").checked;
     if (ingat) {

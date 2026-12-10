@@ -61,32 +61,15 @@ function sudahPaham() {
 }
 
 function tampilkanKategori() {
-  var daftar = [
-    ["Pempek", "fish", "oranye"],
-    ["Pindang", "pot", "biru"],
-    ["Bubur", "bowl", "kuning"],
-    ["Lakso & Burgo", "utensils", "merah"],
-    ["Martabak", "dome", "ungu"],
-    ["Sayuran", "leaf", "hijau"],
-    ["Rumahan", "home", "oranye"],
-    ["Sarapan", "coffee", "biru"],
-    ["Ayam & Lele", "utensils", "merah"],
-    ["Soto & Bakso", "bowl", "kuning"],
-    ["Nasi Goreng & Bowl", "pot", "ungu"]
-  ];
+  var warna = ["oranye", "merah", "kuning", "hijau", "biru", "ungu"];
   var html = "<ul>";
-  for (var i = 0; i < daftar.length; i++) {
-    var jumlah = 0;
-    for (var j = 0; j < daftarWarung.length; j++) {
-      if (daftarWarung[j].kategori === daftar[i][0]) {
-        jumlah++;
-      }
-    }
-    html += '<li><a class="ubin-kategori ' + daftar[i][2] + '" href="warung.html?q=' + encodeURIComponent(daftar[i][0]) + '&f=">';
-    var berkas = "assets/img/kategori/" + daftar[i][0].toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".jpg";
-    html += '<span class="ikon-ubin" aria-hidden="true">' + ikon(daftar[i][1], 28);
-    html += '<img src="' + berkas + '" alt="" onload="this.parentNode.classList.add(\'berfoto\')" onerror="this.remove()"></span>';
-    html += '<span class="nama-ubin">' + aman(daftar[i][0]) + '</span><span class="jumlah-ubin">' + jumlah + " warung</span></a></li>";
+  for (var i = 0; i < daftarDaerah.length; i++) {
+    var d = daftarDaerah[i];
+    var jumlah = daftarWarung.filter(function (w) { return w.daerah === d.id; }).length;
+    html += '<li><a class="ubin-kategori ' + warna[i % warna.length] + '" href="warung.html?daerah=' + d.id + '&f=" title="' + aman(d.ket) + '">';
+    html += '<span class="ikon-ubin berilustrasi" aria-hidden="true">' + ilustrasiMakanan(d.ilus);
+    html += '<img src="assets/img/kategori/' + d.id + "." + EKSTENSI_FOTO[0] + '" data-dasar="assets/img/kategori/' + d.id + '" data-cadangan="assets/img/kategori/' + d.foto + '" alt="" loading="lazy" decoding="async" onload="this.parentNode.classList.add(\'berfoto\')" onerror="fotoCadangan(this)"></span>';
+    html += '<span class="nama-ubin">' + aman(d.nama) + '</span><span class="jumlah-ubin">' + jumlah + " warung</span></a></li>";
   }
   html += '<li><a class="ubin-kategori" href="warung.html?f="><span class="ikon-ubin" aria-hidden="true">' + ikon("compass", 28) + '</span><span class="nama-ubin">Semua</span><span class="jumlah-ubin">' + daftarWarung.length + " warung</span></a></li>";
   html += "</ul>";
@@ -150,6 +133,7 @@ function tampilkanRekomendasi() {
   }
   html += isi.atur + "</div></details>";
   kotak.innerHTML = html;
+  bukaTudung();
   if (fokus) {
     var tujuan = kotak.querySelector('[data-fokus="' + fokus + '"]');
     if (tujuan) {
@@ -189,8 +173,9 @@ function isiSekaliMakan() {
   var pilihan = teratas[nomor];
   var w = pilihan.warung;
   var html = judul + '<div class="rek-unggulan" aria-live="polite">';
-  html += '<div class="rek-foto">' + fotoWarung(w, "penuh") + "</div>";
-  html += '<div class="rek-isi"><p id="namaRekomendasi" tabindex="-1">' + aman(w.nama) + "</p>";
+  html += '<div class="rek-foto">' + fotoWarung(w, "penuh") + svgTudung() + svgUap() + "</div>";
+  html += '<div class="rek-isi"><div class="rek-teka" aria-hidden="true"><p class="judul-teka">Ada hidangan di balik tudung…</p><p class="kecil-teks">Tunggu sebentar, sedang dibuka</p><span class="garis-teka"></span><span class="garis-teka pendek"></span></div>';
+  html += '<p id="namaRekomendasi" tabindex="-1">' + aman(w.nama) + "</p>";
   html += '<p class="meta">' + w.kategori + ' · <span class="meta-rating"><span class="bintang">' + ikon("star", 14) + "</span>" + w.rating.toFixed(1).replace(".", ",") + "</span></p>";
   html += '<p class="rek-jarak">±' + w.menit + " mnt jalan · ±" + w.jarakKos + " m (perkiraan)</p>";
   html += '<p class="harga">Mulai <strong>' + rupiah(w.harga) + "</strong> " + (w.harga <= data.budget ? '<span class="tag hijau">Sesuai budget</span>' : '<span class="tag oranye">Lebih ' + rupiah(w.harga - data.budget) + "</span>") + "</p>";
@@ -250,6 +235,80 @@ function gantiVariasi(v) {
   data.urutanRekomendasi = 0;
   simpanData();
   tampilkanRekomendasi();
+}
+
+function svgTudung() {
+  return '<span class="tudung" aria-hidden="true"><svg viewBox="0 0 220 150" preserveAspectRatio="xMidYMax meet" focusable="false">' +
+    '<defs>' +
+    '<linearGradient id="gTudung" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F4CD7A"/><stop offset=".5" stop-color="#D99A35"/><stop offset="1" stop-color="#9A5F18"/></linearGradient>' +
+    '<pattern id="pAnyam" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="10" height="10" fill="none"/><path d="M0 5h10M5 0v10" stroke="#6E420F" stroke-opacity=".32" stroke-width="1.6"/><path d="M0 2h5M5 7h5" stroke="#FFF1CF" stroke-opacity=".35" stroke-width="1"/></pattern>' +
+    '<clipPath id="cKubah"><path d="M18 136 C18 48 60 20 110 20 C160 20 202 48 202 136 Z"/></clipPath>' +
+    '</defs>' +
+    '<ellipse cx="110" cy="140" rx="100" ry="8" fill="#3B2208" opacity=".18"/>' +
+    '<path d="M18 136 C18 48 60 20 110 20 C160 20 202 48 202 136 Z" fill="url(#gTudung)"/>' +
+    '<g clip-path="url(#cKubah)"><rect x="0" y="0" width="220" height="150" fill="url(#pAnyam)"/>' +
+    '<path d="M44 118 C46 70 70 44 104 36" stroke="#FFF6DC" stroke-opacity=".45" stroke-width="7" fill="none" stroke-linecap="round"/></g>' +
+    '<path d="M30 100 C70 88 150 88 190 100" stroke="#7A3E1D" stroke-width="5" fill="none"/>' +
+    '<path d="M30 100 C70 88 150 88 190 100" stroke="#F2A516" stroke-width="1.5" stroke-dasharray="4 4" fill="none"/>' +
+    '<rect x="10" y="130" width="200" height="12" rx="6" fill="#7A4A12"/>' +
+    '<rect x="10" y="130" width="200" height="5" rx="2.5" fill="#E8B054" opacity=".8"/>' +
+    '<rect x="103" y="8" width="14" height="14" rx="4" fill="#7A4A12"/>' +
+    '<circle cx="110" cy="8" r="8" fill="#7A3E1D"/><circle cx="107" cy="5" r="2.5" fill="#FFFFFF" opacity=".6"/>' +
+    '</svg><span class="teks-tudung">Buka hidangan…</span></span>';
+}
+
+function svgUap() {
+  return '<span class="uap" aria-hidden="true"><svg viewBox="0 0 120 60" focusable="false"><path d="M30 58 C20 46 40 38 30 24 C22 14 34 8 30 2"/><path d="M60 58 C50 46 70 38 60 24 C52 14 64 8 60 2"/><path d="M90 58 C80 46 100 38 90 24 C82 14 94 8 90 2"/></svg></span>';
+}
+
+var pengamatTudung = null;
+
+function bukaTudung() {
+  var tudung = document.querySelector("#kotakRekomendasi .tudung");
+  if (!tudung) {
+    return;
+  }
+  var bingkai = tudung.parentNode;
+  var kurang = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (kurang) {
+    bingkai.classList.add("tudung-terbuka", "tanpa-animasi");
+    if (bingkai.closest(".rek-unggulan")) {
+      bingkai.closest(".rek-unggulan").classList.add("terungkap");
+    }
+    return;
+  }
+  var waktuMulai = Date.now();
+  function angkat() {
+    var foto = bingkai.querySelector(".bingkai-foto");
+    var siap = !foto || !foto.classList.contains("memuat");
+    if (!siap && Date.now() - waktuMulai < 3000) {
+      setTimeout(angkat, 100);
+      return;
+    }
+    setTimeout(function () {
+      if (bingkai.isConnected) {
+        bingkai.classList.add("tudung-terbuka");
+        var kartu = bingkai.closest(".rek-unggulan");
+        if (kartu) {
+          kartu.classList.add("terungkap");
+        }
+      }
+    }, 650);
+  }
+  if (!("IntersectionObserver" in window)) {
+    angkat();
+    return;
+  }
+  if (pengamatTudung) {
+    pengamatTudung.disconnect();
+  }
+  pengamatTudung = new IntersectionObserver(function (entri) {
+    if (entri[0].isIntersecting) {
+      pengamatTudung.disconnect();
+      angkat();
+    }
+  }, { threshold: 0.5 });
+  pengamatTudung.observe(bingkai);
 }
 
 var sedangGantiRek = false;
@@ -470,7 +529,7 @@ function buatSlideSponsor(i, klon) {
   var s = daftarSponsor[i];
   var w = cariWarung(s.id);
   var html = '<div class="slide ' + s.tema + (klon ? " klon" : "") + '"' + (klon ? ' aria-hidden="true"' : ' role="group" aria-roledescription="slide" aria-label="' + (i + 1) + " dari " + daftarSponsor.length + '"') + ">";
-  html += '<img class="foto-slide" src="assets/img/sponsor/' + s.id + '.jpg" alt="" onload="this.parentNode.classList.add(\'berfoto\')" onerror="this.remove()">';
+  html += imgFoto("assets/img/sponsor/" + s.id, "foto-slide", "this.parentNode.classList.add('berfoto')", "this.remove()");
   html += '<div class="slide-isi">';
   html += '<span class="label-sponsor">Sponsor · contoh</span>';
   html += '<p class="slide-kategori">' + aman(w.nama) + " · " + aman(w.kategori) + "</p>";

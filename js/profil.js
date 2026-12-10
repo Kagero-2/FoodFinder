@@ -124,7 +124,7 @@ function tampilkanKos() {
     var terdekat = null;
     var jumlahDekat = 0;
     for (var j = 0; j < daftarWarung.length; j++) {
-      var jarak = jarakMeter(k, posisiWarung(daftarWarung[j], k));
+      var jarak = jarakMeter(k, posisiWarung(daftarWarung[j]));
       if (jarak < 500) {
         jumlahDekat++;
       }
@@ -225,7 +225,7 @@ function pakaiLokasiSaatIni() {
     aturGps(false);
     var titik = { lat: posisi.coords.latitude, lng: posisi.coords.longitude };
     if (jarakMeter(daftarKos[0], titik) > 3000) {
-      tulisStatusLokasi("Lokasimu di luar area FoodFinder (lebih dari 3 km dari Bukit Besar). Isi koordinat manual atau pilih kos yang ada.", false);
+      tulisStatusLokasi("Lokasimu di luar area FoodFinder (lebih dari 3 km dari titik acuan). Isi koordinat manual atau pilih kos yang ada.", false);
       document.getElementById("detailKoordinat").open = true;
       return;
     }
@@ -279,7 +279,7 @@ function simpanKos() {
     document.getElementById("detailKoordinat").open = true;
     pertama = pertama || "kosLat";
   } else if (jarakMeter(daftarKos[0], { lat: lat, lng: lng }) > 3000) {
-    tandaiError("kosLat", "errorKosLat", "Titik ini lebih dari 3 km dari Bukit Besar. FoodFinder baru mencakup sekitar Polsri dan Unsri Bukit");
+    tandaiError("kosLat", "errorKosLat", "Titik ini lebih dari 3 km dari area yang dicakup FoodFinder. Pilih titik yang lebih dekat dengan kampus");
     document.getElementById("detailKoordinat").open = true;
     pertama = pertama || "kosLat";
   }

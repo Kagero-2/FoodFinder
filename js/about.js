@@ -18,7 +18,7 @@ function kirimMasukan() {
     area.focus();
     return;
   }
-  var jenis = document.getElementById("jenisMasukan").value;
+  var jenis = document.querySelector('input[name="jenisMasukan"]:checked').value;
   var lama = data.masukan.slice();
   data.masukan.unshift({ kunci: buatKunci("masukan"), jenis: jenis, isi: isi.slice(0, MAKS_MASUKAN), waktu: Date.now() });
   data.masukan = data.masukan.slice(0, 50);
@@ -51,18 +51,65 @@ function teksMasukan(m) {
 function tampilkanMasukanTersimpan() {
   var kotak = document.getElementById("masukanTersimpan");
   var jumlah = data.masukan.length;
-  kotak.hidden = jumlah === 0;
   if (jumlah === 0) {
+    kotak.innerHTML = '<h3 id="judulMasukanTersimpan">Masukan tersimpan</h3>' +
+      '<div class="kosong-masukan">' + ilustrasiMakanan("Bubur", 64) + "<p>Belum ada masukan di perangkat ini.</p></div>" +
+      '<p class="kecil-teks tebal">Masukan yang paling membantu:</p>' +
+      '<ul class="contoh-masukan"><li>Sebut halamannya, mis. "Peta" atau "Jurnal".</li><li>Ceritakan apa yang terjadi.</li><li>Tulis apa yang kamu harapkan.</li></ul>';
     return;
   }
-  var html = '<div class="baris-antara"><h3 id="judulMasukanTersimpan">Masukan tersimpan di perangkat ini (' + jumlah + ')</h3><button type="button" class="tombol" onclick="salinSemuaMasukan()">' + ikon("copy", 18) + "Salin semua</button></div>";
-  html += '<p class="kecil-teks">Belum terkirim ke tim. Simpan atau salin untuk dikirim sendiri.</p><ul class="daftar-polos" style="gap:10px">';
+  var html = '<div class="baris-antara"><h3 id="judulMasukanTersimpan">Masukan tersimpan (' + jumlah + ')</h3><button type="button" class="tombol" onclick="salinSemuaMasukan()">' + ikon("copy", 18) + "Salin semua</button></div>";
+  html += '<p class="kecil-teks">Belum terkirim ke tim. Salin untuk dikirim sendiri.</p><ul class="daftar-polos daftar-masukan">';
   for (var i = 0; i < data.masukan.length; i++) {
     var m = data.masukan[i];
     html += '<li class="kotak-isi kolom" style="gap:6px"><div class="baris-antara"><p class="kecil-teks tebal">' + aman(m.jenis) + " · " + tanggalPendek(m.waktu) + '</p><button type="button" class="tombol-teks" onclick="hapusMasukan(\'' + m.kunci + '\')">Hapus<span class="sr"> masukan ' + aman(m.jenis) + "</span></button></div><p>" + aman(m.isi) + "</p></li>";
   }
   html += "</ul>";
   kotak.innerHTML = html;
+}
+
+function pasangIkonData() {
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ikon]"), function (el) {
+    el.innerHTML = ikon(el.getAttribute("data-ikon"), 20);
+    el.classList.add("wadah-ikon");
+  });
+}
+
+function tampilkanAngka() {
+  var semua = semuaWarung();
+  var termurah = Math.min.apply(null, semua.map(function (w) { return w.harga; }));
+  var buka = semua.filter(function (w) { return w.bukaSekarang; }).length;
+  var isi = [[semua.length, "warung terdata"], [daftarDaerah.length, "masakan daerah"], [buka, "buka sekarang"], [ribu(termurah), "harga termurah"]];
+  document.getElementById("angkaFoodfinder").innerHTML = isi.map(function (x) {
+    return "<div><dt>" + x[1] + "</dt><dd>" + x[0] + "</dd></div>";
+  }).join("");
+}
+
+function pasangDaftarIsi() {
+  var tautan = document.querySelectorAll(".daftar-isi-bantuan a");
+  if (!("IntersectionObserver" in window)) {
+    return;
+  }
+  var terlihat = {};
+  var pengamat = new IntersectionObserver(function (entri) {
+    entri.forEach(function (e) {
+      terlihat[e.target.id] = e.isIntersecting;
+    });
+    var aktif = ["bantuan", "tentang", "masukan"].filter(function (id) { return terlihat[id]; })[0];
+    if (!aktif) {
+      return;
+    }
+    Array.prototype.forEach.call(tautan, function (a) {
+      if (a.getAttribute("data-bagian") === aktif) {
+        a.setAttribute("aria-current", "true");
+      } else {
+        a.removeAttribute("aria-current");
+      }
+    });
+  }, { rootMargin: "-30% 0px -55% 0px" });
+  ["bantuan", "tentang", "masukan"].forEach(function (id) {
+    pengamat.observe(document.getElementById(id));
+  });
 }
 
 function salinSemuaMasukan() {
@@ -98,7 +145,7 @@ function isiDariLaporan() {
   if (!w) {
     return;
   }
-  document.getElementById("jenisMasukan").value = "Info warung berubah";
+  document.querySelector('input[name="jenisMasukan"][value="Info warung berubah"]').checked = true;
   document.getElementById("isiMasukan").value = "Info " + w.nama + " berubah: ";
   hitungMasukan();
   setTimeout(function () {
@@ -108,6 +155,9 @@ function isiDariLaporan() {
   }, 100);
 }
 
+pasangIkonData();
 mulaiHalaman("");
 tampilkanMasukanTersimpan();
+tampilkanAngka();
+pasangDaftarIsi();
 isiDariLaporan();

@@ -1,6 +1,6 @@
 var KUNCI_SESI = "foodfinder-sesi";
 var KUNCI_AKUN = "foodfinder-akun";
-var AKUN_DEMO = { nama: "Budi Santoso", email: "budi@polsri.ac.id", sandi: "foodfinder123" };
+var AKUN_DEMO = { nama: "Budi Santoso", email: "budi@kampus.ac.id", sandi: "foodfinder123" };
 
 function ambilSesi() {
   try {
@@ -46,6 +46,94 @@ function cariAkun(email) {
     }
   }
   return null;
+}
+
+function sha256(teks) {
+  var K = [0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174, 0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da, 0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967, 0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85, 0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070, 0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3, 0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2];
+  var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a, 0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
+  var bita = unescape(encodeURIComponent(String(teks)));
+  var bytes = [];
+  for (var i = 0; i < bita.length; i++) {
+    bytes.push(bita.charCodeAt(i));
+  }
+  var panjangBit = bytes.length * 8;
+  bytes.push(0x80);
+  while (bytes.length % 64 !== 56) {
+    bytes.push(0);
+  }
+  for (var g = 7; g >= 0; g--) {
+    bytes.push(g >= 4 ? 0 : (panjangBit >>> (g * 8)) & 0xff);
+  }
+  function putar(x, n) {
+    return (x >>> n) | (x << (32 - n));
+  }
+  for (var blok = 0; blok < bytes.length; blok += 64) {
+    var w = [];
+    for (var t = 0; t < 64; t++) {
+      if (t < 16) {
+        w[t] = (bytes[blok + t * 4] << 24) | (bytes[blok + t * 4 + 1] << 16) | (bytes[blok + t * 4 + 2] << 8) | bytes[blok + t * 4 + 3];
+      } else {
+        var s0 = putar(w[t - 15], 7) ^ putar(w[t - 15], 18) ^ (w[t - 15] >>> 3);
+        var s1 = putar(w[t - 2], 17) ^ putar(w[t - 2], 19) ^ (w[t - 2] >>> 10);
+        w[t] = (w[t - 16] + s0 + w[t - 7] + s1) | 0;
+      }
+    }
+    var a = H[0], b = H[1], c = H[2], d = H[3], e = H[4], f = H[5], h0 = H[6], h = H[7];
+    for (var r = 0; r < 64; r++) {
+      var S1 = putar(e, 6) ^ putar(e, 11) ^ putar(e, 25);
+      var ch = (e & f) ^ (~e & h0);
+      var t1 = (h + S1 + ch + K[r] + w[r]) | 0;
+      var S0 = putar(a, 2) ^ putar(a, 13) ^ putar(a, 22);
+      var maj = (a & b) ^ (a & c) ^ (b & c);
+      var t2 = (S0 + maj) | 0;
+      h = h0; h0 = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
+    H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + h0) | 0; H[7] = (H[7] + h) | 0;
+  }
+  var hasil = "";
+  for (var k = 0; k < 8; k++) {
+    hasil += ("00000000" + (H[k] >>> 0).toString(16)).slice(-8);
+  }
+  return hasil;
+}
+
+function buatGaram() {
+  var huruf = "";
+  for (var i = 0; i < 16; i++) {
+    huruf += Math.floor(Math.random() * 16).toString(16);
+  }
+  return huruf;
+}
+
+function hashSandi(garam, sandi) {
+  return sha256(garam + ":" + sandi);
+}
+
+function cocokSandi(akun, sandi) {
+  if (akun.hash && akun.garam) {
+    return hashSandi(akun.garam, sandi) === akun.hash;
+  }
+  return akun.sandi === sandi;
+}
+
+function upgradeSandiLama(email, sandi) {
+  try {
+    var simpan = JSON.parse(localStorage.getItem(KUNCI_AKUN) || "[]");
+    var berubah = false;
+    for (var i = 0; i < simpan.length; i++) {
+      if (simpan[i] && simpan[i].email && simpan[i].email.toLowerCase() === email.toLowerCase() && simpan[i].sandi !== undefined) {
+        simpan[i].garam = buatGaram();
+        simpan[i].hash = hashSandi(simpan[i].garam, sandi);
+        delete simpan[i].sandi;
+        berubah = true;
+      }
+    }
+    if (berubah) {
+      localStorage.setItem(KUNCI_AKUN, JSON.stringify(simpan));
+    }
+  } catch (e) {
+  }
 }
 
 function akunAktif() {
@@ -121,6 +209,19 @@ var daftarIkon = {
   flame: "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\"/>",
   chevD: "<path d=\"m6 9 6 6 6-6\"/>"
 };
+
+function ikonLogo(ukuran) {
+  return '<svg class="ikon-logo" width="' + ukuran + '" height="' + ukuran + '" viewBox="0 0 32 32" aria-hidden="true" focusable="false">' +
+    '<g transform="rotate(-8 16 16)">' +
+    '<path d="M16 30.6c-1.2 0-10.8-8.7-10.8-16.8C5.2 7.7 10 2.6 16 2.6s10.8 5.1 10.8 11.2c0 8.1-9.6 16.8-10.8 16.8Z" fill="#7A3E1D"/>' +
+    '<path d="M19.4 13.4l4.6-7M21.1 13.4l4.4-6" stroke="#FFD27A" stroke-width="1.5" stroke-linecap="round"/>' +
+    '<path d="M9.4 13.4h13.2a6.6 6.6 0 0 1-13.2 0Z" fill="#FFFFFF"/>' +
+    '<circle cx="13.6" cy="15.3" r="0.95" fill="#2B1A10"/><circle cx="18.4" cy="15.3" r="0.95" fill="#2B1A10"/>' +
+    '<path d="M14 17.4q2 1.6 4 0" fill="none" stroke="#2B1A10" stroke-width="1.1" stroke-linecap="round"/>' +
+    '<circle cx="12.2" cy="17" r="0.9" fill="#F7A9A0"/><circle cx="19.8" cy="17" r="0.9" fill="#F7A9A0"/>' +
+    '<g class="uap-logo" fill="none" stroke="#F2A516" stroke-width="1.7" stroke-linecap="round"><path d="M12.4 11c0-1.3 1.2-1.3 1.2-2.6s-1.2-1.3-1.2-2.6"/><path d="M16.2 11c0-1.3 1.2-1.3 1.2-2.6s-1.2-1.3-1.2-2.6"/></g>' +
+    "</g></svg>";
+}
 
 function ikon(nama, ukuran) {
   if (!ukuran) {
@@ -250,7 +351,7 @@ function dataAwal() {
     variasi: "seimbang",
     disembunyikan: {},
     bandingkan: [],
-    tema: "gelap",
+    tema: "terang",
     sudahPaham: false,
     terakhirDilihat: [],
     modeRekomendasi: "sekali",
@@ -484,13 +585,20 @@ var METER_PER_DERAJAT_LNG = 111320 * Math.cos(daftarKos[0].lat * Math.PI / 180);
 
 var CATATAN_ESTIMASI = "Jarak, menit jalan, arah, dan posisi warung adalah perkiraan ilustratif untuk prototipe, bukan lokasi GPS terverifikasi.";
 
-function posisiWarung(w, kos) {
-  var pusat = kos || kosAktif();
-  var sudut = w.arah * Math.PI / 180;
-  return {
-    lat: pusat.lat + (w.jarak * Math.cos(sudut)) / METER_PER_DERAJAT_LAT,
-    lng: pusat.lng + (w.jarak * Math.sin(sudut)) / METER_PER_DERAJAT_LNG
-  };
+function posisiWarung(w) {
+  if (!Number.isFinite(w.lat) || !Number.isFinite(w.lng)) {
+    var acuan = daftarKos[0];
+    var sudut = w.arah * Math.PI / 180;
+    w.lat = acuan.lat + (w.jarak * Math.cos(sudut)) / METER_PER_DERAJAT_LAT;
+    w.lng = acuan.lng + (w.jarak * Math.sin(sudut)) / METER_PER_DERAJAT_LNG;
+  }
+  return { lat: w.lat, lng: w.lng };
+}
+
+function arahDari(dari, ke) {
+  var s = selisihMeter(dari, ke);
+  var derajat = Math.atan2(s.x, s.y) * 180 / Math.PI;
+  return Math.round((derajat + 360) % 360);
 }
 
 function namaArah(derajat) {
@@ -517,7 +625,11 @@ function jarakMeter(dari, ke) {
 
 function sedangBuka(w, sekarang) {
   var jam = sekarang.getHours() + sekarang.getMinutes() / 60;
-  return jam >= w.buka && jam < w.tutup;
+  var tutup = w.tutup % 24;
+  if (tutup <= w.buka) {
+    return jam >= w.buka || jam < tutup;
+  }
+  return jam >= w.buka && jam < tutup;
 }
 
 function jamDesimal(teks) {
@@ -537,10 +649,11 @@ function semuaWarung() {
   for (var i = 0; i < daftarWarung.length; i++) {
     var w = daftarWarung[i];
     var salinan = Object.assign({}, w);
-    var pos = posisiWarung(w, kos);
+    var pos = posisiWarung(w);
     salinan.lat = pos.lat;
     salinan.lng = pos.lng;
     salinan.jarakKos = jarakMeter(kos, pos);
+    salinan.arah = arahDari(kos, pos);
     salinan.menit = Math.max(1, Math.ceil(salinan.jarakKos / 80));
     salinan.bukaSekarang = sedangBuka(w, sekarang);
     hasil.push(salinan);
@@ -653,7 +766,9 @@ function cekTanggalTuaOtomatis() {
     return;
   }
   var persen = sisaJatah() / jatahMingguan();
-  var minggu = awalHari(Date.now() - 6 * SATU_HARI);
+  var senin = new Date(awalHari(Date.now()));
+  senin.setDate(senin.getDate() - ((senin.getDay() + 6) % 7));
+  var minggu = senin.getTime();
   if (persen < 0.25 && data.ttSudahOtomatis !== minggu) {
     data.tanggalTua = true;
     data.ttSudahOtomatis = minggu;
@@ -711,7 +826,7 @@ function gantiTema() {
 
 function buatHeader(halamanAktif) {
   var menu = [
-    { id: "beranda", nama: "Beranda", link: "index.html", ikon: "home", mobile: true },
+    { id: "beranda", nama: "Beranda", link: "index.html", ikon: "home" },
     { id: "warung", nama: "Warung", link: "warung.html", ikon: "utensils" },
     { id: "jurnal", nama: "Jurnal", link: "jurnal.html", ikon: "bookmark" },
     { id: "peta", nama: "Peta", link: "peta.html", ikon: "map" },
@@ -720,7 +835,7 @@ function buatHeader(halamanAktif) {
   var html = '<a class="lewati" href="#konten">Lewati ke konten</a>';
   if (halamanAktif === "masuk") {
     html += '<div class="header-isi header-minimal">';
-    html += '<a class="logo" href="index.html"><span class="logo-ikon">' + ikon("bowl", 22) + "</span><span>Food<span style=\"color:var(--accent-ink)\">Finder</span></span></a>";
+    html += '<a class="logo" href="index.html"><span class="logo-ikon">' + ikonLogo(34) + "</span><span>Food<span style=\"color:var(--accent-ink)\">Finder</span><small class=\"tagline-logo\">Makan enak, kantong aman</small></span></a>";
     html += '<div class="header-aksi"><button type="button" id="tombolTema" class="tombol-ikon" onclick="gantiTema()"></button></div>';
     html += "</div>";
     document.getElementById("header").innerHTML = html;
@@ -734,7 +849,7 @@ function buatHeader(halamanAktif) {
   html += '<span class="isi-kosong"></span><a href="saran.html">Sarankan warung</a><a href="about.html">Bantuan</a>';
   html += "</div></div>";
   html += '<div class="header-isi">';
-  html += '<a class="logo" href="index.html"><span class="logo-ikon">' + ikon("bowl", 22) + "</span><span>Food<span style=\"color:var(--accent-ink)\">Finder</span></span></a>";
+  html += '<a class="logo" href="index.html"><span class="logo-ikon">' + ikonLogo(34) + "</span><span>Food<span style=\"color:var(--accent-ink)\">Finder</span><small class=\"tagline-logo\">Makan enak, kantong aman</small></span></a>";
   html += '<a class="lokasi-ringkas" href="profil.html#kos">' + ikon("pin", 16) + '<span class="sr">Lokasi: </span><span class="nama-kos">' + aman(kosAktif().nama) + '</span><span class="sr">, ubah</span></a>';
   html += '<form class="cari-wadah" role="search" onsubmit="kirimCari(event)">';
   html += '<label for="cari" class="sr">Cari warung, menu, atau jenis makanan</label>';
@@ -769,8 +884,16 @@ function buatHeader(halamanAktif) {
     var aktif = menu[i].id === halamanAktif;
     html += "<li" + (menu[i].mobile ? ' class="hanya-mobile"' : "") + '><a href="' + menu[i].link + '" class="nav-link' + (aktif ? " aktif" : "") + '"' + (aktif ? ' aria-current="page"' : "") + ">" + ikon(menu[i].ikon, 22) + "<span>" + menu[i].nama + "</span></a></li>";
   }
-  html += "</ul></div></nav>";
+  html += "</ul>" + infoLapar() + "</div></nav>";
   document.getElementById("header").innerHTML = html;
+}
+
+function infoLapar() {
+  if (typeof ilustrasiMakanan !== "function") {
+    return "";
+  }
+  var buka = semuaWarung().filter(function (w) { return w.bukaSekarang; }).length;
+  return '<a class="info-lapar" href="warung.html?f=buka"><span class="tumpuk-hidangan" aria-hidden="true">' + ilustrasiMakanan("Pempek", 30) + ilustrasiMakanan("Bubur", 30) + ilustrasiMakanan("Nasi Goreng & Bowl", 30) + "</span><span>Lagi lapar? <strong>" + buka + " warung buka</strong> sekarang</span></a>";
 }
 
 function tautanMasuk(mode) {
@@ -1131,16 +1254,43 @@ document.addEventListener("keydown", function (e) {
   }
 });
 
+function tautanKaki(link, nama, ikonNama) {
+  return '<li><a href="' + link + '">' + ikon(ikonNama, 18) + "<span>" + nama + "</span></a></li>";
+}
+
+function kembaliKeAtas() {
+  var halus = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  window.scrollTo({ top: 0, behavior: halus ? "smooth" : "auto" });
+  var konten = document.getElementById("konten");
+  if (konten) {
+    konten.focus({ preventScroll: true });
+  }
+}
+
+function kakiAtas(masuk) {
+  var html = '<div class="kaki-atas"><div class="kaki-grid">';
+  html += '<div class="kaki-merek"><a class="kaki-logo" href="index.html" aria-label="FoodFinder, ke Beranda"><span class="kaki-logo-ikon">' + ikonLogo(34) + "</span>";
+  html += "<span><strong>FoodFinder</strong><small>Makan enak, kantong aman</small></span></a>";
+  html += "<p>Membantu mahasiswa menemukan warung yang sehat, hemat, dan dekat kos.</p></div>";
+  html += '<nav class="kaki-kolom kaki-jelajah" aria-labelledby="judulKakiJelajah"><h2 id="judulKakiJelajah">Jelajahi</h2><ul>';
+  html += tautanKaki("index.html", "Beranda", "home") + tautanKaki("warung.html", "Warung", "utensils") + tautanKaki("peta.html", "Peta", "map") + tautanKaki("jurnal.html", "Jurnal", "bookmark");
+  html += "</ul></nav>";
+  html += '<nav class="kaki-kolom" aria-labelledby="judulKakiBantuan"><h2 id="judulKakiBantuan">Bantuan</h2><ul>';
+  html += tautanKaki("about.html#bantuan", "Cara pakai", "help") + tautanKaki("about.html#tentang", "Tentang", "info") + tautanKaki("about.html#masukan", "Kirim masukan", "message") + tautanKaki("saran.html", "Sarankan warung", "plus");
+  html += "</ul></nav>";
+  html += '<div class="kaki-ajak"><h2>Lagi lapar?</h2><p>Lihat warung yang buka sekarang, dekat kosmu.</p>';
+  html += '<a class="kaki-tombol" href="warung.html?f=buka">' + ikon("utensils", 18) + "<span>Cari yang buka</span></a>";
+  html += masuk ? '<a class="kaki-tautan" href="jurnal.html">Lihat jurnal makanmu</a>' : '<a class="kaki-tautan" href="masuk.html">Masuk atau daftar untuk menyimpan favorit</a>';
+  html += "</div></div></div>";
+  return html;
+}
+
 function buatFooter() {
-  var html = '<div class="footer-isi">';
-  html += "<p><strong>FoodFinder</strong> · Makan sehat & hemat dekat kos</p>";
-  html += '<ul class="footer-link">';
-  html += '<li><a href="about.html#bantuan">' + ikon("help", 18) + '<span>Bantuan<span class="panjang"> & cara pakai</span></span></a></li>';
-  html += '<li><a href="about.html#tentang">' + ikon("info", 18) + '<span>Tentang<span class="panjang"> FoodFinder</span></span></a></li>';
-  html += '<li><a href="saran.html">' + ikon("plus", 18) + "<span>Sarankan warung</span></a></li>";
-  html += '<li><a href="about.html#masukan">' + ikon("message", 18) + "<span>Kirim masukan</span></a></li>";
-  html += "</ul>";
-  html += '<p class="kecil-teks" style="flex-basis:100%">' + CATATAN_ESTIMASI + "</p></div>";
+  var ringkas = document.body.getAttribute("data-halaman") === "masuk";
+  var html = ringkas ? "" : kakiAtas(sudahMasuk());
+  html += '<div class="kaki-bawah"><div class="kaki-bawah-isi"><p>&copy; ' + new Date().getFullYear() + " FoodFinder. Prototipe untuk membantu mahasiswa.</p>";
+  html += '<button type="button" class="kaki-naik" aria-label="Kembali ke atas" onclick="kembaliKeAtas()"><span>Kembali ke atas</span>' + ikon("chevD", 16) + "</button>";
+  html += '<p class="kecil-teks">' + CATATAN_ESTIMASI + "</p></div></div>";
   document.getElementById("footer").innerHTML = html;
 }
 
@@ -1240,6 +1390,9 @@ function toggleSimpan(id) {
     var tombol = document.querySelectorAll('.tombol-hati[onclick="toggleSimpan(\'' + id + '\')"]');
     for (var i = 0; i < tombol.length; i++) {
       tombol[i].classList.add("pop");
+      if (typeof ledakanHati === "function") {
+        ledakanHati(tombol[i]);
+      }
     }
   }
 }
@@ -1282,6 +1435,9 @@ function warnaFoto(nama) {
 var JEDA_MUAT = 260;
 
 function animasiMasuk(el) {
+  if (typeof gerakKartu === "function" && gerakKartu(el)) {
+    return;
+  }
   el.classList.remove("masuk");
   void el.offsetWidth;
   el.classList.add("masuk");
@@ -1301,12 +1457,51 @@ function fotoMuat(img) {
   }
 }
 
+var EKSTENSI_FOTO = ["jpg", "jpeg", "png", "webp", "JPG", "JPEG", "PNG"];
+
+function cobaFotoLain(img) {
+  var dasar = img.getAttribute("data-dasar");
+  if (!dasar) {
+    return false;
+  }
+  var ke = Number(img.getAttribute("data-ke") || 0) + 1;
+  if (ke >= EKSTENSI_FOTO.length) {
+    return false;
+  }
+  img.setAttribute("data-ke", ke);
+  img.src = dasar + "." + EKSTENSI_FOTO[ke];
+  return true;
+}
+
+function fotoCadangan(img) {
+  if (cobaFotoLain(img)) {
+    return;
+  }
+  var cadangan = img.getAttribute("data-cadangan");
+  if (cadangan) {
+    img.removeAttribute("data-cadangan");
+    img.setAttribute("data-dasar", cadangan);
+    img.setAttribute("data-ke", "0");
+    img.src = cadangan + "." + EKSTENSI_FOTO[0];
+    return;
+  }
+  img.remove();
+}
+
 function fotoGagal(img) {
+  if (cobaFotoLain(img)) {
+    return;
+  }
   var bingkai = img.parentNode;
   if (bingkai) {
     bingkai.classList.remove("memuat");
+    bingkai.classList.add("tanpa-foto");
   }
   img.remove();
+}
+
+function imgFoto(dasar, kelas, onload, onerrorAkhir) {
+  return '<img' + (kelas ? ' class="' + kelas + '"' : "") + ' src="' + dasar + "." + EKSTENSI_FOTO[0] + '" data-dasar="' + dasar + '" alt="" loading="lazy" decoding="async" onload="' + onload + '" onerror="if(!cobaFotoLain(this)){' + onerrorAkhir + '}">';
 }
 
 function kerangkaKartu(jumlah) {
@@ -1317,16 +1512,76 @@ function kerangkaKartu(jumlah) {
   return html;
 }
 
-function fotoTile(nama, berkas, kelas) {
-  var html = '<span class="bingkai-foto warna-' + warnaFoto(nama) + " " + kelas + (berkas ? " memuat" : "") + '"><span class="inisial" aria-hidden="true">' + ikon("utensils", 28) + "</span>";
+var IKON_KATEGORI = { Pempek: "fish", Pindang: "pot", Bubur: "bowl", "Lakso & Burgo": "bowl", Martabak: "dome", Sayuran: "leaf", Rumahan: "utensils", Sarapan: "coffee", "Ayam & Lele": "utensils", "Soto & Bakso": "bowl", "Nasi Goreng & Bowl": "pot" };
+
+function fotoTile(nama, berkas, kelas, ikonNama, kategori) {
+  var dasar = berkas ? berkas.replace(/\.(jpe?g|png|webp)$/i, "") : "";
+  var pengganti = kategori && typeof ilustrasiMakanan === "function" ? ilustrasiMakanan(kategori) : ikon(ikonNama || "utensils", 30);
+  var html = '<span class="bingkai-foto warna-' + warnaFoto(nama) + " " + kelas + (berkas ? " memuat" : " tanpa-foto") + '"><span class="inisial' + (kategori ? " berilustrasi" : "") + '" aria-hidden="true">' + pengganti + "</span>";
   if (berkas) {
-    html += '<img src="' + berkas + '" alt="" loading="lazy" onload="fotoMuat(this)" onerror="fotoGagal(this)">';
+    html += '<img src="' + dasar + "." + EKSTENSI_FOTO[0] + '" data-dasar="' + dasar + '" alt="" loading="lazy" decoding="async" onload="fotoMuat(this)" onerror="fotoGagal(this)">';
   }
   return html + "</span>";
 }
 
 function fotoWarung(w, kelas) {
-  return fotoTile(w.nama, "assets/img/warung/" + w.id + ".jpg", kelas);
+  return fotoTile(w.nama, "assets/img/warung/" + w.id + ".jpg", kelas, IKON_KATEGORI[w.kategori], w.kategori);
+}
+
+var PEMILIH_MUNCUL = "main > .bagian, main > .kotak, main > section, .kartu-warung:not(.kartu-skeleton), .ubin-kategori, .sesi-filter, .kartu-dekat, .baris-riwayat";
+var pengamatMuncul = null;
+
+function siapkanMuncul() {
+  if (!("IntersectionObserver" in window) || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
+    return;
+  }
+  document.documentElement.classList.add("animasi-gulir");
+  pengamatMuncul = new IntersectionObserver(function (entri) {
+    for (var i = 0; i < entri.length; i++) {
+      if (entri[i].isIntersecting) {
+        selesaiMuncul(entri[i].target);
+        pengamatMuncul.unobserve(entri[i].target);
+      }
+    }
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+  daftarkanMuncul(document);
+  var konten = document.getElementById("konten");
+  if (konten && "MutationObserver" in window) {
+    new MutationObserver(function () {
+      daftarkanMuncul(konten);
+    }).observe(konten, { childList: true, subtree: true });
+  }
+}
+
+function selesaiMuncul(el) {
+  el.classList.add("terlihat");
+  var jeda = parseInt(el.style.getPropertyValue("--jeda"), 10) || 0;
+  setTimeout(function () {
+    el.removeAttribute("data-muncul");
+    el.classList.remove("terlihat");
+    el.style.removeProperty("--jeda");
+  }, 600 + jeda);
+}
+
+function daftarkanMuncul(akar) {
+  if (!pengamatMuncul) {
+    return;
+  }
+  var el = akar.querySelectorAll(PEMILIH_MUNCUL);
+  var urutan = 0;
+  for (var i = 0; i < el.length; i++) {
+    if (el[i].sudahMuncul) {
+      continue;
+    }
+    el[i].sudahMuncul = true;
+    if (el[i].closest(".gulir-samping")) {
+      continue;
+    }
+    el[i].setAttribute("data-muncul", "");
+    el[i].style.setProperty("--jeda", Math.min(urutan, 6) * 60 + "ms");
+    urutan++;
+    pengamatMuncul.observe(el[i]);
+  }
 }
 
 function gantiTanggalTua() {
@@ -1689,6 +1944,13 @@ function jadikanDropdown(select) {
   new MutationObserver(function () {
     salinAtributPilih(select);
   }).observe(select, { attributes: true, attributeFilter: ["aria-invalid", "aria-describedby", "disabled"] });
+  if (select.form) {
+    select.form.addEventListener("reset", function () {
+      setTimeout(function () {
+        segarkanPilih(select);
+      }, 0);
+    });
+  }
   segarkanPilih(select);
   salinAtributPilih(select);
 }
@@ -2700,6 +2962,10 @@ function mulaiHalaman(halamanAktif) {
   cekTanggalTuaOtomatis();
   tampilkanPesanSesi();
   document.getElementById("konten").classList.add("siap");
+  if (typeof mulaiAnimasi === "function") {
+    mulaiAnimasi(halamanAktif);
+  }
+  siapkanMuncul();
   pasangProgresHalaman();
   gulirKeAnchor();
   if (new URLSearchParams(location.search).get("cari") && document.getElementById("cari")) {

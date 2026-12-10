@@ -157,7 +157,7 @@ function tampilkanAtas() {
   var tombolBagi = '<button type="button" class="tombol" onclick="bagikan()">' + ikon("share", 18) + "Bagikan</button>";
   var urutan = layarSempit.matches ? [tombolCari, tombolSimpan, tombolCatat, tombolBanding, tombolBagi] : [tombolSimpan, tombolBanding, tombolCari, tombolCatat, tombolBagi];
   html += '<div class="baris aksi-detail">' + urutan.join("") + "</div>";
-  html += '<p id="catatanMaps" class="kotak-info">Tombol Maps mencari nama warung dan jalannya, bukan menuju titik terverifikasi. Hasilnya bisa berbeda atau tidak ditemukan. Kalau tempatnya sudah benar, pilih Rute lalu Jalan kaki.</p>';
+  html += '<p id="catatanMaps" class="kotak-info">Tombol Maps mencari nama warung dan jalannya, bukan menuju titik terverifikasi. Hasilnya bisa berbeda atau tidak ditemukan. Kalau tempatnya sudah benar, pilih Rute lalu Jalan kaki. <a href="peta.html?pilih=' + w.id + '">Lihat posisinya di peta FoodFinder</a></p>';
   document.getElementById("aksiDetail").innerHTML = html;
 }
 

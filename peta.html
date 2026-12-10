@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="id" data-tema="gelap">
+<html lang="id" data-tema="terang">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Diagram posisi perkiraan warung di sekitar kos dengan perkiraan waktu jalan kaki.">
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#1A1B1E" media="(prefers-color-scheme: dark)">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,7 +13,7 @@
     <title>Peta perkiraan sekitar kos · FoodFinder</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-    <script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.className="js";setTimeout(function(){document.documentElement.className="js tampil"},1500)}catch(e){}</script>
+    <script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("tampil")},1500)}catch(e){}</script>
     <link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/PlusJakartaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,28 +23,48 @@
     <header id="header"></header>
     <script src="js/data.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/ilustrasi.js"></script>
+    <script src="js/animasi.js"></script>
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+    <script src="js/gerak.js"></script>
     <script>siapkanKerangka()</script>
     <main id="konten" tabindex="-1">
-      <h1>Peta perkiraan sekitar kos</h1>
-      <div class="peta-wadah">
-        <p class="kotak-info">Ini diagram ilustratif, bukan peta jalan. Posisi, arah, dan jarak warung adalah perkiraan prototipe, bukan lokasi GPS terverifikasi.</p>
-        <div id="filterPeta" class="baris-chip" role="group" aria-label="Filter peta"></div>
-        <p id="infoPeta" class="redup" aria-live="polite"></p>
-        <div class="legenda" aria-label="Keterangan peta">
-          <span><span class="simbol" style="width:22px;height:22px;display:inline-grid;place-items:center;font-size:13px;font-weight:600">7</span>Angka = perkiraan menit jalan</span>
-          <span><span class="simbol"></span>Buka</span>
-          <span><span class="simbol tutup"></span>Tutup (abu-abu)</span>
-          <span><span style="color:var(--green);font-weight:700" aria-hidden="true">- -</span>Radius 500 m (±7 mnt)</span>
-          <span>Atas = utara</span>
+      <h1>Peta warung sekitar kos</h1>
+      <p>Pilih pin untuk melihat harga, jam buka, dan perkiraan jalan kaki dari kosmu.</p>
+      <div class="tata-peta">
+        <div class="kolom-peta">
+          <div class="alat-peta">
+            <div id="filterPeta" class="baris-chip" role="group" aria-label="Saring warung di peta"></div>
+            <button type="button" id="tombolTerdekat" class="tombol-terdekat" onclick="pilihTerdekatBuka()"></button>
+          </div>
+          <div id="bingkaiPeta" class="bingkai-peta">
+            <div id="geserPeta" class="geser-peta" tabindex="-1">
+              <div id="kanvasPeta" class="kanvas-peta" role="group" aria-label="Diagram perkiraan posisi warung di sekitar kos. Atas adalah utara."></div>
+            </div>
+            <span class="kompas-peta" aria-hidden="true"><b>U</b></span>
+            <div class="zoom-peta" role="group" aria-label="Kontrol peta">
+              <button type="button" id="zoomMasuk" aria-label="Perbesar peta" onclick="ubahZoom(1)"></button>
+              <button type="button" id="zoomKeluar" aria-label="Perkecil peta" onclick="ubahZoom(-1)"></button>
+              <button type="button" id="zoomPusat" aria-label="Kembali ke kos" onclick="pusatkanKe(null, true)"></button>
+            </div>
+            <section id="kartuPilihan" class="kartu-pilihan" aria-label="Warung terpilih" hidden></section>
+          </div>
+          <div class="legenda-peta" aria-label="Keterangan peta">
+            <span><i class="lg-buka" aria-hidden="true"></i>Buka</span>
+            <span><i class="lg-tutup" aria-hidden="true"></i>Tutup</span>
+            <span><i class="lg-radius" aria-hidden="true"></i>500 m &asymp; 7 mnt jalan</span>
+            <span class="lg-catatan">Posisi perkiraan, bukan GPS</span>
+          </div>
+          <p id="infoPeta" class="sr" aria-live="polite"></p>
         </div>
-        <div id="petaGeser" class="peta-geser">
-          <div id="peta" class="peta" role="group" aria-label="Diagram posisi perkiraan warung di sekitar kos"></div>
-        </div>
-        <p class="kecil-teks petunjuk-geser">Geser peta ke samping untuk melihat semua pin. Daftar lengkap ada di bawah.</p>
-        <p class="redup" style="text-align:center">Arahkan atau fokuskan pin untuk melihat ringkasan, klik untuk membuka detail. Tekan Esc untuk menutup ringkasan.</p>
-        <section class="kotak" aria-labelledby="judulDaftarPeta">
-          <h2 id="judulDaftarPeta">Daftar dari perkiraan terdekat</h2>
-          <ul id="daftarPeta" class="daftar-polos" style="gap:0"></ul>
+        <section class="panel-daftar-peta" aria-labelledby="judulDaftarPeta">
+          <div class="kepala-daftar-peta">
+            <h2 id="judulDaftarPeta">Terdekat dari kos</h2>
+            <p id="ringkasPeta" class="redup"></p>
+          </div>
+          <ol id="daftarPeta" class="daftar-peta"></ol>
+          <button type="button" id="tombolSemuaPeta" class="tombol-semua-peta" aria-controls="daftarPeta" aria-expanded="false" onclick="alihkanDaftar()" hidden></button>
         </section>
       </div>
     </main>

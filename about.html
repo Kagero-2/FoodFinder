@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="id" data-tema="gelap">
+<html lang="id" data-tema="terang">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Cara pakai FoodFinder, tentang aplikasi, dan kirim masukan.">
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#1A1B1E" media="(prefers-color-scheme: dark)">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,7 +13,7 @@
     <title>Bantuan & tentang · FoodFinder</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-    <script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.className="js";setTimeout(function(){document.documentElement.className="js tampil"},1500)}catch(e){}</script>
+    <script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("tampil")},1500)}catch(e){}</script>
     <link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/PlusJakartaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,73 +23,113 @@
     <header id="header"></header>
     <script src="js/data.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/ilustrasi.js"></script>
+    <script src="js/animasi.js"></script>
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+    <script src="js/gerak.js"></script>
     <script>siapkanKerangka()</script>
     <main id="konten" tabindex="-1">
-      <div class="kolom" style="max-width:760px;gap:16px;width:100%">
-        <h1>Bantuan & tentang FoodFinder</h1>
-        <nav aria-label="Bagian halaman" class="baris-chip">
-          <a class="chip" href="#bantuan">Bantuan & cara pakai</a>
-          <a class="chip" href="#tentang">Tentang</a>
-          <a class="chip" href="#masukan">Kirim masukan</a>
-        </nav>
-        <section id="bantuan" class="kotak" aria-labelledby="judulBantuan">
-          <h2 id="judulBantuan">Bantuan & cara pakai</h2>
-          <div class="akordeon">
-            <details open>
-              <summary class="tebal">Mencari warung</summary>
-              <p>Buka halaman <a href="warung.html">Warung</a>. Ketik nama atau menu di kotak cari (tekan <kbd>/</kbd> untuk langsung mengetik), lalu pakai chip filter seperti Harga mahasiswa, Buka sekarang, atau Dekat. Urutkan berdasarkan jarak, harga, atau rating.</p>
-            </details>
-            <details id="isiPiringku">
-              <summary class="tebal">Apa itu Isi Piringku?</summary>
-              <p>Panduan porsi sekali makan dari Kementerian Kesehatan. Setengah piring diisi sayur (2/3) dan buah (1/3). Setengah lainnya diisi makanan pokok (2/3) dan lauk-pauk (1/3).</p>
-            </details>
-            <details>
-              <summary class="tebal">Rekomendasi dari kebiasaan</summary>
-              <p>Beranda belajar dari catatan makanmu: jenis makanan, jam makan, harga, ulasan, dan warung yang disimpan. Warung yang baru dimakan hari ini atau kemarin sengaja dilewati supaya tidak bosan. Pilih Favorit, Seimbang, atau Coba baru, dan tekan Kurang cocok untuk menyembunyikan warung selama 7 hari.</p>
-            </details>
-            <details>
-              <summary class="tebal">Budget dan jurnal</summary>
-              <p>Atur budget per makan di <a href="profil.html">Profil</a> atau <a href="jurnal.html">Jurnal</a>. Jatah 7 hari otomatis dihitung budget × 3 makan × 7 hari, atau bisa diatur sendiri. Klik catatan di riwayat untuk mengubah atau menghapusnya. Mode Tanggal Tua hanya menampilkan warung ≤ Rp 13.000. Rekap pola makan di Jurnal merangkum 7 atau 30 hari terakhir: seberapa sering ada sayur/buah, protein, gorengan/bersantan, dan variasi. Centang isi piring saat mencatat supaya rekapnya akurat.</p>
-            </details>
-            <details>
-              <summary class="tebal">Peta dan lokasi kos</summary>
-              <p>Halaman <a href="peta.html">Peta</a> adalah diagram ilustratif dengan radius 500 m dan 1 km; angka di pin adalah perkiraan menit jalan kaki. Jarak dan arah warung berasal dari data contoh, bukan GPS, sehingga angkanya sama untuk semua lokasi kos. Tombol Cari di Google Maps mencari nama dan jalan warung. Ganti atau tambah lokasi kos di Profil, termasuk memakai lokasi saat ini.</p>
-            </details>
-            <details>
-              <summary class="tebal">Data dan privasi</summary>
-              <p>Semua data disimpan di browser perangkat ini (localStorage), tidak dikirim ke server. Login di prototipe ini hanya simulasi dan kata sandinya tidak dienkripsi, jadi jangan pakai kata sandi asli. Pakai Ekspor data di Profil untuk membuat cadangan atau pindah perangkat.</p>
-            </details>
-          </div>
-        </section>
-        <section id="tentang" class="kotak" aria-labelledby="judulTentang">
-          <h2 id="judulTentang">Tentang FoodFinder</h2>
-          <p>FoodFinder membantu mahasiswa di sekitar Bukit Besar, Palembang menemukan warung yang sehat, hemat, dan dekat kos, sekaligus mencatat budget makan harian.</p>
-          <p class="redup">Ini prototipe: data warung, ulasan, dan promo adalah contoh. Semua datamu tersimpan di perangkat ini.</p>
-        </section>
-        <section id="masukan" class="kotak" aria-labelledby="judulMasukan">
-          <h2 id="judulMasukan">Kirim masukan</h2>
-          <p class="kecil-teks">FoodFinder berjalan tanpa server. Masukanmu disimpan di perangkat ini dan ikut dalam Ekspor data, jadi belum otomatis sampai ke tim.</p>
-          <p id="masukanBerhasil" class="kotak-info tebal" role="status" tabindex="-1" style="background:var(--tint-green);color:var(--green)" hidden></p>
-          <form id="formMasukan" class="kolom" style="gap:16px" novalidate onsubmit="return false">
-            <div class="field">
-              <label for="jenisMasukan">Jenis masukan</label>
-              <select id="jenisMasukan">
-                <option>Saran fitur</option>
-                <option>Info warung berubah</option>
-                <option>Ada yang error</option>
-                <option>Lainnya</option>
-              </select>
+      <div>
+        <h1>Bantuan &amp; tentang FoodFinder</h1>
+        <p>Cara pakai, cerita singkat FoodFinder, dan tempat menitipkan masukan.</p>
+      </div>
+      <nav aria-label="Bagian halaman" class="baris-chip nav-bantuan-hp">
+        <a class="chip" href="#bantuan">Bantuan &amp; cara pakai</a>
+        <a class="chip" href="#tentang">Tentang</a>
+        <a class="chip" href="#masukan">Kirim masukan</a>
+      </nav>
+      <div class="tata-bantuan">
+        <div class="kolom-bantuan">
+          <section id="bantuan" class="kotak" aria-labelledby="judulBantuan">
+            <h2 id="judulBantuan">Bantuan & cara pakai</h2>
+            <div class="akordeon">
+              <details open>
+                <summary class="tebal">Mencari warung</summary>
+                <p>Buka halaman <a href="warung.html">Warung</a>. Ketik nama atau menu di kotak cari (tekan <kbd>/</kbd> untuk langsung mengetik), lalu pakai chip filter seperti Harga mahasiswa, Buka sekarang, atau Dekat. Urutkan berdasarkan jarak, harga, atau rating.</p>
+              </details>
+              <details id="isiPiringku">
+                <summary class="tebal">Apa itu Isi Piringku?</summary>
+                <p>Panduan porsi sekali makan dari Kementerian Kesehatan. Setengah piring diisi sayur (2/3) dan buah (1/3). Setengah lainnya diisi makanan pokok (2/3) dan lauk-pauk (1/3).</p>
+              </details>
+              <details>
+                <summary class="tebal">Rekomendasi dari kebiasaan</summary>
+                <p>Beranda belajar dari catatan makanmu: jenis makanan, jam makan, harga, ulasan, dan warung yang disimpan. Warung yang baru dimakan hari ini atau kemarin sengaja dilewati supaya tidak bosan. Pilih Favorit, Seimbang, atau Coba baru, dan tekan Kurang cocok untuk menyembunyikan warung selama 7 hari.</p>
+              </details>
+              <details>
+                <summary class="tebal">Budget dan jurnal</summary>
+                <p>Atur budget per makan di <a href="profil.html">Profil</a> atau <a href="jurnal.html">Jurnal</a>. Jatah 7 hari otomatis dihitung budget × 3 makan × 7 hari, atau bisa diatur sendiri. Klik catatan di riwayat untuk mengubah atau menghapusnya. Mode Tanggal Tua hanya menampilkan warung ≤ Rp 13.000. Rekap pola makan di Jurnal merangkum 7 atau 30 hari terakhir: seberapa sering ada sayur/buah, protein, gorengan/bersantan, dan variasi. Centang isi piring saat mencatat supaya rekapnya akurat.</p>
+              </details>
+              <details>
+                <summary class="tebal">Peta dan lokasi kos</summary>
+                <p>Halaman <a href="peta.html">Peta</a> adalah diagram ilustratif sekitar kos dengan radius 500 m dan 1 km. Setiap pin bergambar jenis makanannya dan menampilkan perkiraan menit jalan kaki; pilih pin untuk melihat harga, jam buka, dan rute perkiraan. Jarak dihitung dari kos yang sedang dipilih, sehingga berubah bila kos diganti. Posisi warung adalah data contoh, bukan GPS terverifikasi. Tombol Google Maps mencari nama dan jalan warung. Ganti atau tambah lokasi kos di Profil, termasuk memakai lokasi saat ini.</p>
+              </details>
+              <details>
+                <summary class="tebal">Data dan privasi</summary>
+                <p>Semua data disimpan di browser perangkat ini (localStorage), tidak dikirim ke server. Login di prototipe ini hanya simulasi. Kata sandi disimpan sebagai hash bersalt (SHA-256) di perangkat ini, tetapi tetap jangan pakai kata sandi asli. Pakai Ekspor data di Profil untuk membuat cadangan atau pindah perangkat.</p>
+              </details>
             </div>
-            <div class="field">
-              <label for="isiMasukan">Pesan <span class="wajib" aria-hidden="true">*</span></label>
-              <textarea id="isiMasukan" rows="4" maxlength="300" aria-describedby="jumlahMasukan" oninput="hitungMasukan()" required></textarea>
-              <p id="jumlahMasukan" class="kecil-teks" style="text-align:right" aria-live="polite">0/300</p>
-              <p id="errorMasukan" class="error" hidden>Tulis pesan minimal 5 huruf</p>
+          </section>
+          <section id="tentang" class="kotak" aria-labelledby="judulTentang">
+            <h2 id="judulTentang">Tentang FoodFinder</h2>
+            <p>FoodFinder membantu mahasiswa menemukan warung yang sehat, hemat, dan dekat kos, sekaligus mencatat budget makan harian.</p>
+            <ul class="nilai-foodfinder">
+              <li><span class="ikon-nilai" data-ikon="wallet"></span><div><strong>Hemat</strong><p>Saring warung sesuai budget per makan dan mode Tanggal Tua.</p></div></li>
+              <li><span class="ikon-nilai" data-ikon="leaf"></span><div><strong>Sehat</strong><p>Panduan Isi Piringku dan rekap pola makan di Jurnal.</p></div></li>
+              <li><span class="ikon-nilai" data-ikon="pin"></span><div><strong>Dekat</strong><p>Perkiraan menit jalan kaki dari kos yang kamu pilih.</p></div></li>
+            </ul>
+            <p class="redup">Ini prototipe: data warung, ulasan, dan promo adalah contoh. Semua datamu tersimpan di perangkat ini.</p>
+          </section>
+          <section id="masukan" class="kotak" aria-labelledby="judulMasukan">
+            <h2 id="judulMasukan">Kirim masukan</h2>
+            <p class="kecil-teks">FoodFinder berjalan tanpa server. Masukanmu disimpan di perangkat ini dan ikut dalam Ekspor data, jadi belum otomatis sampai ke tim.</p>
+            <div class="isi-masukan">
+              <div class="kolom" style="gap:16px">
+                <p id="masukanBerhasil" class="kotak-info tebal" role="status" tabindex="-1" style="background:var(--tint-green);color:var(--green)" hidden></p>
+                <form id="formMasukan" class="kolom" style="gap:16px" novalidate onsubmit="return false">
+                  <fieldset class="grup pilih-jenis-masukan">
+                    <legend>Jenis masukan</legend>
+                    <div class="kartu-jenis-masukan">
+                      <label><input type="radio" name="jenisMasukan" value="Saran fitur" checked><span class="isi-jenis"><span data-ikon="sparkle"></span>Saran fitur</span></label>
+                      <label><input type="radio" name="jenisMasukan" value="Info warung berubah"><span class="isi-jenis"><span data-ikon="flag"></span>Info warung berubah</span></label>
+                      <label><input type="radio" name="jenisMasukan" value="Ada yang error"><span class="isi-jenis"><span data-ikon="alert"></span>Ada yang error</span></label>
+                      <label><input type="radio" name="jenisMasukan" value="Lainnya"><span class="isi-jenis"><span data-ikon="message"></span>Lainnya</span></label>
+                    </div>
+                  </fieldset>
+                  <div class="field">
+                    <label for="isiMasukan">Pesan <span class="wajib" aria-hidden="true">*</span></label>
+                    <textarea id="isiMasukan" rows="5" maxlength="300" aria-describedby="petunjukMasukan jumlahMasukan" oninput="hitungMasukan()" required placeholder="Ceritakan halaman mana, apa yang terjadi, dan apa yang kamu harapkan."></textarea>
+                    <div class="baris-antara">
+                      <p id="petunjukMasukan" class="kecil-teks">Minimal 5 huruf.</p>
+                      <p id="jumlahMasukan" class="kecil-teks" aria-live="polite">0/300</p>
+                    </div>
+                    <p id="errorMasukan" class="error" hidden>Tulis pesan minimal 5 huruf</p>
+                  </div>
+                  <button type="button" class="tombol utama" style="align-self:flex-start" onclick="kirimMasukan()">Simpan masukan</button>
+                </form>
+              </div>
+              <div id="masukanTersimpan" class="panel-masukan" aria-labelledby="judulMasukanTersimpan"></div>
             </div>
-            <button type="button" class="tombol utama" style="align-self:flex-start" onclick="kirimMasukan()">Simpan masukan</button>
-          </form>
-          <div id="masukanTersimpan" class="kolom" style="gap:12px;border-top:1px solid var(--line);padding-top:16px" aria-labelledby="judulMasukanTersimpan" hidden></div>
-        </section>
+          </section>
+        </div>
+        <aside class="samping-bantuan" aria-label="Ringkasan halaman">
+          <nav class="kotak daftar-isi-bantuan" aria-labelledby="judulDaftarIsi">
+            <h2 id="judulDaftarIsi">Di halaman ini</h2>
+            <a href="#bantuan" data-bagian="bantuan"><span data-ikon="help"></span>Bantuan &amp; cara pakai</a>
+            <a href="#tentang" data-bagian="tentang"><span data-ikon="info"></span>Tentang FoodFinder</a>
+            <a href="#masukan" data-bagian="masukan"><span data-ikon="message"></span>Kirim masukan</a>
+          </nav>
+          <section class="kotak angka-foodfinder" aria-labelledby="judulAngka">
+            <h2 id="judulAngka">FoodFinder dalam angka</h2>
+            <dl id="angkaFoodfinder"></dl>
+          </section>
+          <section class="kotak pintasan-bantuan" aria-labelledby="judulPintasan">
+            <h2 id="judulPintasan">Pintasan</h2>
+            <a href="saran.html"><span data-ikon="plus"></span><span><strong>Sarankan warung baru</strong><small>Bantu teman menemukan warung enak</small></span></a>
+            <a href="profil.html"><span data-ikon="wallet"></span><span><strong>Atur budget &amp; kos</strong><small>Budget per makan dan lokasi kos</small></span></a>
+            <a href="peta.html"><span data-ikon="map"></span><span><strong>Buka peta</strong><small>Warung terdekat dari kosmu</small></span></a>
+          </section>
+        </aside>
       </div>
     </main>
     <aside id="barBanding" class="bar-banding" aria-label="Warung yang dibandingkan" hidden></aside>

@@ -1,0 +1,4 @@
+GSAP 3.15.1 (gsap.min.js, ScrollTrigger.min.js)
+Sumber   : paket npm "gsap" (https://www.npmjs.com/package/gsap)
+Lisensi  : GSAP Standard "No Charge" License - https://gsap.com/standard-license
+Disimpan lokal agar website tetap berjalan tanpa koneksi internet.

@@ -1,13 +1,13 @@
 var daftarKos = [
-  { id: "kos-srijaya", nama: "Kos Srijaya", alamat: "Jl. Srijaya Negara, Bukit Besar, Palembang", lat: -2.986, lng: 104.7315 },
-  { id: "kos-bukit-lama", nama: "Kos Bukit Lama", alamat: "Jl. Bukit Lama, Ilir Barat I, Palembang", lat: -2.9826, lng: 104.7289 },
-  { id: "kos-pakjo", nama: "Kos Pakjo", alamat: "Jl. Inspektur Marzuki (Pakjo), Ilir Barat I, Palembang", lat: -2.9886, lng: 104.7351 },
-  { id: "kos-demang", nama: "Kos Demang Lebar Daun", alamat: "Jl. Demang Lebar Daun, Ilir Barat I, Palembang", lat: -2.9901, lng: 104.7282 }
+  { id: "kos-srijaya", nama: "Kos Srijaya", alamat: "Jl. Srijaya Negara", lat: -2.986, lng: 104.7315 },
+  { id: "kos-bukit-lama", nama: "Kos Bukit Lama", alamat: "Jl. Bukit Lama", lat: -2.9826, lng: 104.7289 },
+  { id: "kos-pakjo", nama: "Kos Pakjo", alamat: "Jl. Inspektur Marzuki (Pakjo)", lat: -2.9886, lng: 104.7351 },
+  { id: "kos-demang", nama: "Kos Demang Lebar Daun", alamat: "Jl. Demang Lebar Daun", lat: -2.9901, lng: 104.7282 }
 ];
 
 var daftarWarung = [
   {
-    id: "warung-nasi-bu-yanti", alamat: "Jl. Srijaya Negara, dekat gerbang kampus Bukit Besar", nama: "Warung Nasi Bu Yanti", kategori: "Rumahan", menuAndalan: "Nasi, sayur lodeh, tempe & telur",
+    id: "warung-nasi-bu-yanti", alamat: "Jl. Srijaya Negara, dekat gerbang kampus", nama: "Warung Nasi Bu Yanti", kategori: "Rumahan", menuAndalan: "Nasi, sayur lodeh, tempe & telur",
     harga: 12000, jarak: 350, arah: 40, rating: 4.5, buka: 7, tutup: 21, tag: ["isiPiringku"], ikon: "utensils",
     bayar: ["tunai", "qris"], fasilitas: ["kursi", "colokan"], jamRamai: "12.00-13.00",
     pesan: ["bungkus", "wadah", "gofood", "grabfood"], diet: ["halal", "nabati", "tidakPedas"],
@@ -225,24 +225,67 @@ var frasaKategori = { Rumahan: "warung nasi", Pempek: "pempek", Martabak: "marta
 
 var kategoriSaran = ["Rumahan", "Pempek", "Pindang", "Martabak", "Lakso & Burgo", "Sayuran", "Bubur", "Sarapan", "Ayam & Lele", "Soto & Bakso", "Nasi Goreng & Bowl", "Mi & bakso", "Minuman & jajanan", "Lainnya"];
 
-var daftarFilter = [
-  { id: "murah", nama: "Harga mahasiswa", utama: true },
-  { id: "buka", nama: "Buka sekarang", utama: true },
-  { id: "dekat", nama: "Dekat (< 500 m)", utama: true },
-  { id: "piring", nama: "Isi Piringku" },
-  { id: "protein", nama: "Tinggi protein" },
-  { id: "kuah", nama: "Berkuah" },
-  { id: "qris", nama: "Bisa QRIS" },
-  { id: "nyaman", nama: "Tempat nyaman (colokan, Wi-Fi, AC, lesehan)" },
-  { id: "waktu-pagi", nama: "Makan pagi" },
-  { id: "waktu-siang", nama: "Makan siang" },
-  { id: "waktu-malam", nama: "Makan malam" },
-  { id: "sarapan", nama: "Sarapan cepat", konteks: true },
-  { id: "sepi", nama: "Buka & tidak ramai", konteks: true },
-  { id: "malam", nama: "Buka sampai malam", konteks: true },
-  { id: "tanggal-tua", nama: "Tanggal Tua (≤ Rp13rb)", konteks: true },
-  { id: "baru", nama: "Baru di FoodFinder", konteks: true }
+var grupFilter = [
+  { id: "waktu", nama: "Waktu & jarak" },
+  { id: "bayar", nama: "Pembayaran & pesan" },
+  { id: "gizi", nama: "Gizi & menu" },
+  { id: "tempat", nama: "Tempat" }
 ];
+
+var daftarFilter = [
+  { id: "buka", nama: "Buka sekarang", grup: "waktu" },
+  { id: "dekat", nama: "Dekat (< 500 m)", grup: "waktu" },
+  { id: "waktu-pagi", nama: "Makan pagi", grup: "waktu" },
+  { id: "waktu-siang", nama: "Makan siang", grup: "waktu" },
+  { id: "waktu-malam", nama: "Makan malam", grup: "waktu" },
+  { id: "sarapan", nama: "Sarapan cepat", grup: "waktu", konteks: true },
+  { id: "sepi", nama: "Buka & tidak ramai", grup: "waktu", konteks: true },
+  { id: "malam", nama: "Buka sampai malam", grup: "waktu", konteks: true },
+  { id: "qris", nama: "Bisa QRIS", grup: "bayar" },
+  { id: "debit", nama: "Kartu debit", grup: "bayar" },
+  { id: "online", nama: "Ada di ojek online", grup: "bayar" },
+  { id: "piring", nama: "Isi Piringku", grup: "gizi" },
+  { id: "protein", nama: "Tinggi protein", grup: "gizi" },
+  { id: "kuah", nama: "Berkuah", grup: "gizi" },
+  { id: "nyaman", nama: "Nyaman nongkrong", grup: "tempat" },
+  { id: "baru", nama: "Baru di FoodFinder", grup: "tempat" },
+  { id: "tanggal-tua", nama: "Tanggal Tua (≤ Rp13rb)", grup: "harga", konteks: true }
+];
+
+var daftarKategori = ["Pempek", "Pindang", "Bubur", "Lakso & Burgo", "Martabak", "Sayuran", "Rumahan", "Sarapan", "Ayam & Lele", "Soto & Bakso", "Nasi Goreng & Bowl"];
+
+var daftarDaerah = [
+  { id: "palembang", nama: "Palembang", ilus: "Pempek", foto: "pempek", ket: "Pempek, pindang, burgo, martabak HAR" },
+  { id: "minang", nama: "Minang", ilus: "Sarapan", foto: "rumahan", ket: "Nasi padang, lontong sayur" },
+  { id: "jawa", nama: "Jawa", ilus: "Soto & Bakso", foto: "soto-bakso", ket: "Soto, bakso, pecel lele, warteg" },
+  { id: "sunda-betawi", nama: "Sunda & Betawi", ilus: "Sayuran", foto: "sayuran", ket: "Bubur ayam, lotek, gado-gado" },
+  { id: "rumahan", nama: "Rumahan Nusantara", ilus: "Rumahan", foto: "rumahan", ket: "Nasi sayur, lauk rumahan" },
+  { id: "asia", nama: "Asia & kekinian", ilus: "Nasi Goreng & Bowl", foto: "nasi-goreng-bowl", ket: "Rice bowl dan sejenisnya" }
+];
+
+var DAERAH_WARUNG = {
+  "pempek-cek-wan": "palembang", "martabak-har-kak-rudi": "palembang", "lakso-burgo-wak-yan": "palembang",
+  "pindang-meranjat-cek-nur": "palembang", "nasi-gemuk-wak-inah": "palembang", "pindang-tulang-yai-bakri": "palembang",
+  "nasi-padang-uda-ril": "minang", "lontong-sayur-uni-des": "minang",
+  "warteg-bahari-mahasiswa": "jawa", "ayam-geprek-bang-jo": "jawa", "soto-ayam-cak-har": "jawa",
+  "bakso-mie-ayam-pak-slamet": "jawa", "pecel-lele-mas-agus": "jawa",
+  "bubur-ayam-mang-udin": "sunda-betawi", "lotek-bik-sari": "sunda-betawi", "nasi-goreng-kang-dedi": "sunda-betawi", "gado-gado-bu-ros": "sunda-betawi",
+  "warung-nasi-bu-yanti": "rumahan", "sup-sayur-dapur-ibu": "rumahan",
+  "beef-bowl-corner": "asia"
+};
+
+for (var iDaerah = 0; iDaerah < daftarWarung.length; iDaerah++) {
+  daftarWarung[iDaerah].daerah = DAERAH_WARUNG[daftarWarung[iDaerah].id] || "rumahan";
+}
+
+function cariDaerah(id) {
+  for (var i = 0; i < daftarDaerah.length; i++) {
+    if (daftarDaerah[i].id === id) {
+      return daftarDaerah[i];
+    }
+  }
+  return null;
+}
 
 var daftarSponsor = [
   { id: "pempek-cek-wan", judul: "Kapal selam + es teh cuma Rp17rb", sub: "Tunjukkan KTM, berlaku setiap hari kuliah", tema: "jingga", ikon: "fish" },

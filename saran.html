@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="id" data-tema="gelap">
+<html lang="id" data-tema="terang">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
     <meta name="description" content="Sarankan warung baru untuk ditinjau tim FoodFinder.">
     <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
-    <meta name="theme-color" content="#1C1B19" media="(prefers-color-scheme: dark)">
+    <meta name="theme-color" content="#1A1B1E" media="(prefers-color-scheme: dark)">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -13,7 +13,7 @@
     <title>Sarankan warung baru · FoodFinder</title>
     <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
     <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-    <script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.className="js";setTimeout(function(){document.documentElement.className="js tampil"},1500)}catch(e){}</script>
+    <script>try{var t=localStorage.getItem("foodfinder-tema");if(t){document.documentElement.setAttribute("data-tema",t)}document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("tampil")},1500)}catch(e){}</script>
     <link rel="preload" href="assets/fonts/PlusJakartaSans-Regular.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/PlusJakartaSans-Medium.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="assets/fonts/PlusJakartaSans-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
@@ -23,64 +23,98 @@
     <header id="header"></header>
     <script src="js/data.js"></script>
     <script src="js/main.js"></script>
+    <script src="js/ilustrasi.js"></script>
+    <script src="js/animasi.js"></script>
+    <script src="assets/vendor/gsap/gsap.min.js"></script>
+    <script src="assets/vendor/gsap/ScrollTrigger.min.js"></script>
+    <script src="js/gerak.js"></script>
     <script>siapkanKerangka()</script>
     <main id="konten" tabindex="-1">
-      <div class="kolom" style="max-width:640px;gap:16px;width:100%">
-        <div class="kolom">
-          <h1>Sarankan warung baru</h1>
-          <p class="redup">Saranmu tidak langsung tampil. Tim akan <strong>meninjau dulu</strong> (cek lokasi, menu, dan harga) sebelum warung masuk daftar.</p>
-        </div>
-        <p id="pesanBerhasil" class="kotak-info tebal" role="status" tabindex="-1" style="background:var(--tint-green);color:var(--green)" hidden></p>
-        <section id="bagianDaftar" class="kolom" style="gap:8px" aria-labelledby="judulDaftarSaran" hidden>
-          <h2 id="judulDaftarSaran" tabindex="-1">Saranmu</h2>
-          <ul id="daftarSaran" class="daftar-polos"></ul>
-          <button type="button" id="tombolSalinSaran" class="tombol" style="align-self:flex-start" onclick="salinSaran()">Salin saran untuk dikirim ke tim</button>
-          <p class="kecil-teks">Belum ada server: saran tersimpan di perangkat ini dan ikut di file Ekspor data (Profil). Status berubah setelah tim peninjau mengirim balik file hasil tinjauan untuk diimpor.</p>
-        </section>
-        <form id="formSaran" class="kotak" novalidate onsubmit="return false" onkeydown="enterSimpan(event, kirimSaran)" aria-labelledby="judulForm">
-          <h2 id="judulForm">Form saran warung</h2>
-          <p id="ringkasanError" class="error kotak-info" role="alert" style="background:var(--tint-red)" hidden></p>
-          <p class="kecil-teks">Kolom bertanda <span class="wajib" aria-hidden="true">*</span><span class="sr">bintang</span> wajib diisi</p>
-          <div class="field">
-            <label for="saranNama">Nama warung <span class="wajib" aria-hidden="true">*</span></label>
-            <input id="saranNama" type="text" maxlength="60" autocomplete="off" required placeholder="Mis. Pempek Cek Yuni">
-            <p id="saranNamaError" class="error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="saranKategori">Jenis makanan <span class="wajib" aria-hidden="true">*</span></label>
-            <select id="saranKategori" required></select>
-            <p id="saranKategoriError" class="error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="saranMenu">Menu andalan <span class="wajib" aria-hidden="true">*</span></label>
-            <input id="saranMenu" type="text" maxlength="60" autocomplete="off" required placeholder="Mis. Pempek lenjer + cuko">
-            <p id="saranMenuError" class="error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="saranHarga">Harga mulai <span class="wajib" aria-hidden="true">*</span></label>
-            <div class="input-awalan"><span aria-hidden="true">Rp</span><input id="saranHarga" type="text" inputmode="numeric" autocomplete="off" required placeholder="12.000" oninput="rapikanHarga()"></div>
-            <p id="saranHargaError" class="error" hidden></p>
-          </div>
-          <div class="field">
-            <label for="saranTempat">Alamat atau patokan <span class="wajib" aria-hidden="true">*</span></label>
-            <input id="saranTempat" type="text" maxlength="100" autocomplete="off" required placeholder="Mis. Lorong Damai, 50 m dari Polsri">
-            <p id="saranTempatError" class="error" hidden></p>
-          </div>
-          <fieldset class="grup">
-            <legend>Jam buka <span class="redup">(opsional)</span></legend>
-            <div class="grid-2">
-              <div class="field"><label for="saranBuka" class="redup">Buka</label><select id="saranBuka"></select></div>
-              <div class="field"><label for="saranTutup" class="redup">Tutup</label><select id="saranTutup"></select></div>
+      <div>
+        <h1>Sarankan warung baru</h1>
+        <p>Saranmu tidak langsung tampil. Tim akan <strong>meninjau dulu</strong> (cek lokasi, menu, dan harga) sebelum warung masuk daftar.</p>
+      </div>
+      <div class="tata-saran">
+        <div class="kolom-form-saran">
+          <p id="pesanBerhasil" class="kotak-info tebal" role="status" tabindex="-1" style="background:var(--tint-green);color:var(--green)" hidden></p>
+          <form id="formSaran" class="kotak" novalidate onsubmit="return false" onkeydown="enterSimpan(event, kirimSaran)" aria-labelledby="judulForm">
+            <h2 id="judulForm">Form saran warung</h2>
+            <p id="ringkasanError" class="error kotak-info" role="alert" style="background:var(--tint-red)" hidden></p>
+            <p class="kecil-teks">Kolom bertanda <span class="wajib" aria-hidden="true">*</span><span class="sr">bintang</span> wajib diisi</p>
+            <div class="field">
+              <label for="saranNama">Nama warung <span class="wajib" aria-hidden="true">*</span></label>
+              <input id="saranNama" type="text" maxlength="60" autocomplete="off" required placeholder="Mis. Pempek Cek Yuni">
+              <p id="saranNamaError" class="error" hidden></p>
             </div>
-            <p id="saranBukaError" class="error" hidden></p>
-          </fieldset>
-          <div class="field">
-            <label for="saranCatatan">Catatan untuk peninjau <span class="redup">(opsional)</span></label>
-            <textarea id="saranCatatan" rows="3" maxlength="200" aria-describedby="jumlahSaran" placeholder="Mis. ada menu nabati, bisa QRIS" oninput="hitungSaran()"></textarea>
-            <p id="jumlahSaran" class="kecil-teks" style="text-align:right">0/200</p>
-          </div>
-          <button type="button" class="tombol utama" onclick="kirimSaran()">Kirim saran untuk ditinjau</button>
-        </form>
+            <div class="field">
+              <label for="saranKategori">Jenis makanan <span class="wajib" aria-hidden="true">*</span></label>
+              <select id="saranKategori" required></select>
+              <p id="saranKategoriError" class="error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="saranMenu">Menu andalan <span class="wajib" aria-hidden="true">*</span></label>
+              <input id="saranMenu" type="text" maxlength="60" autocomplete="off" required placeholder="Mis. Pempek lenjer + cuko">
+              <p id="saranMenuError" class="error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="saranHarga">Harga mulai <span class="wajib" aria-hidden="true">*</span></label>
+              <div class="input-awalan"><span aria-hidden="true">Rp</span><input id="saranHarga" type="text" inputmode="numeric" autocomplete="off" required placeholder="12.000" oninput="rapikanHarga()"></div>
+              <p id="saranHargaError" class="error" hidden></p>
+            </div>
+            <div class="field">
+              <label for="saranTempat">Alamat atau patokan <span class="wajib" aria-hidden="true">*</span></label>
+              <input id="saranTempat" type="text" maxlength="100" autocomplete="off" required placeholder="Mis. Lorong Damai, 50 m dari gerbang kampus">
+              <p id="saranTempatError" class="error" hidden></p>
+            </div>
+            <fieldset class="grup">
+              <legend>Jam buka <span class="redup">(opsional)</span></legend>
+              <div class="grid-2">
+                <div class="field"><label for="saranBuka" class="redup">Buka</label><select id="saranBuka"></select></div>
+                <div class="field"><label for="saranTutup" class="redup">Tutup</label><select id="saranTutup"></select></div>
+              </div>
+              <p id="saranBukaError" class="error" hidden></p>
+            </fieldset>
+            <div class="field">
+              <label for="saranCatatan">Catatan untuk peninjau <span class="redup">(opsional)</span></label>
+              <textarea id="saranCatatan" rows="3" maxlength="200" aria-describedby="jumlahSaran" placeholder="Mis. ada menu nabati, bisa QRIS" oninput="hitungSaran()"></textarea>
+              <p id="jumlahSaran" class="kecil-teks" style="text-align:right">0/200</p>
+            </div>
+            <button type="button" class="tombol utama" onclick="kirimSaran()">Kirim saran untuk ditinjau</button>
+          </form>
+        </div>
+        <aside class="samping-saran" aria-label="Pratinjau dan panduan saran">
+          <section class="kotak pratinjau-saran" aria-labelledby="judulPratinjau">
+            <div class="baris-antara">
+              <h2 id="judulPratinjau">Pratinjau kartu</h2>
+              <span id="kelengkapanSaran" class="kelengkapan-saran"></span>
+            </div>
+            <p class="kecil-teks">Begini kira-kira saranmu tampil setelah disetujui.</p>
+            <div id="pratinjauSaran" aria-hidden="true"></div>
+            <div class="bar-kelengkapan" aria-hidden="true"><span id="barKelengkapan"></span></div>
+          </section>
+          <section class="kotak alur-saran" aria-labelledby="judulAlur">
+            <h2 id="judulAlur">Setelah kamu kirim</h2>
+            <ol class="langkah-saran">
+              <li><span class="nomor-langkah" aria-hidden="true">1</span><div><strong>Masuk antrean</strong><p>Saran tersimpan dengan status Menunggu ditinjau.</p></div></li>
+              <li><span class="nomor-langkah" aria-hidden="true">2</span><div><strong>Dicek tim</strong><p>Lokasi, menu, dan harga dicocokkan langsung ke warungnya.</p></div></li>
+              <li><span class="nomor-langkah" aria-hidden="true">3</span><div><strong>Tampil di FoodFinder</strong><p>Kalau disetujui, warung muncul di daftar, peta, dan rekomendasi.</p></div></li>
+            </ol>
+          </section>
+          <section id="bagianDaftar" class="kolom" style="gap:8px" aria-labelledby="judulDaftarSaran" hidden>
+            <h2 id="judulDaftarSaran" tabindex="-1">Saranmu</h2>
+            <ul id="daftarSaran" class="daftar-polos"></ul>
+            <button type="button" id="tombolSalinSaran" class="tombol" style="align-self:flex-start" onclick="salinSaran()">Salin saran untuk dikirim ke tim</button>
+            <p class="kecil-teks">Belum ada server: saran tersimpan di perangkat ini dan ikut di file Ekspor data (Profil). Status berubah setelah tim peninjau mengirim balik file hasil tinjauan untuk diimpor.</p>
+          </section>
+          <section class="kotak tips-saran" aria-labelledby="judulTips">
+            <h2 id="judulTips">Biar cepat disetujui</h2>
+            <ul>
+              <li><span class="ikon-tips" data-ikon="pin"></span>Tulis patokan yang mudah dicari, mis. "depan gerbang kampus".</li>
+              <li><span class="ikon-tips" data-ikon="wallet"></span>Isi harga porsi termurah yang benar-benar dijual.</li>
+              <li><span class="ikon-tips" data-ikon="clock"></span>Cantumkan jam buka kalau tahu, terutama warung malam.</li>
+            </ul>
+          </section>
+        </aside>
       </div>
     </main>
     <aside id="barBanding" class="bar-banding" aria-label="Warung yang dibandingkan" hidden></aside>

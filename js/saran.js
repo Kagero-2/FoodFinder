@@ -108,7 +108,7 @@ function kirimSaran() {
     salah.push("saranHarga");
   }
   if (tempat.length < 5) {
-    tandai("saranTempat", 'Isi alamat atau patokan, misalnya "Lorong Damai, 50 m dari Polsri"');
+    tandai("saranTempat", 'Isi alamat atau patokan, misalnya "Lorong Damai, 50 m dari gerbang kampus"');
     salah.push("saranTempat");
   }
   if ((buka === "") !== (tutup === "")) {
@@ -196,7 +196,41 @@ function salinSaran() {
   salinTeks(teks, "Daftar saran disalin. Tempel ke chat atau email tim peninjau");
 }
 
+var ILUS_SARAN = { "Mi & bakso": "Soto & Bakso", "Minuman & jajanan": "Sarapan", Lainnya: "Rumahan" };
+
+function jam2(h) {
+  return String(h).padStart(2, "0") + ".00";
+}
+
+function perbaruiPratinjau() {
+  var nama = document.getElementById("saranNama").value.trim();
+  var kategori = document.getElementById("saranKategori").value;
+  var menu = document.getElementById("saranMenu").value.trim();
+  var harga = ambilAngka(document.getElementById("saranHarga").value);
+  var tempat = document.getElementById("saranTempat").value.trim();
+  var buka = document.getElementById("saranBuka").value;
+  var tutup = document.getElementById("saranTutup").value;
+  var terisi = [nama, kategori, menu, harga > 0, tempat].filter(Boolean).length;
+  var jamTeks = buka !== "" && tutup !== "" ? "Buka " + jam2(buka) + "–" + jam2(tutup) : "Jam buka belum diisi";
+  document.getElementById("pratinjauSaran").innerHTML =
+    '<article class="kartu-pratinjau">' +
+    '<div class="foto-pratinjau">' + ilustrasiMakanan(ILUS_SARAN[kategori] || kategori || "Rumahan", 96) +
+    '<span class="status-pratinjau">' + ikon("clock", 14) + "Menunggu ditinjau</span></div>" +
+    '<div class="isi-pratinjau">' +
+    '<span class="kat-pratinjau' + (kategori ? "" : " belum-isi") + '">' + aman(kategori || "Jenis makanan") + "</span>" +
+    '<h3 class="' + (nama ? "" : "belum-isi") + '">' + aman(nama || "Nama warung") + "</h3>" +
+    '<p class="' + (menu ? "" : "belum-isi") + '">' + aman(menu || "Menu andalan") + "</p>" +
+    '<p class="harga-pratinjau' + (harga > 0 ? "" : " belum-isi") + '">' + (harga > 0 ? "Mulai " + rupiah(harga) : "Harga mulai") + "</p>" +
+    '<p class="meta-pratinjau' + (tempat ? "" : " belum-isi") + '">' + ikon("pin", 14) + aman(tempat || "Alamat atau patokan") + "</p>" +
+    '<p class="meta-pratinjau' + (buka !== "" && tutup !== "" ? "" : " belum-isi") + '">' + ikon("clock", 14) + jamTeks + "</p>" +
+    "</div></article>";
+  document.getElementById("kelengkapanSaran").textContent = terisi + "/5 wajib terisi";
+  document.getElementById("kelengkapanSaran").classList.toggle("lengkap", terisi === 5);
+  document.getElementById("barKelengkapan").style.width = terisi / 5 * 100 + "%";
+}
+
 function tampilkanHalaman() {
+  perbaruiPratinjau();
   var bagian = document.getElementById("bagianDaftar");
   if (data.saran.length === 0) {
     bagian.hidden = true;
@@ -228,4 +262,9 @@ function tampilkanHalaman() {
 }
 
 isiPilihan();
+document.getElementById("formSaran").addEventListener("input", perbaruiPratinjau);
+document.getElementById("formSaran").addEventListener("change", perbaruiPratinjau);
+Array.prototype.forEach.call(document.querySelectorAll(".ikon-tips"), function (el) {
+  el.innerHTML = ikon(el.getAttribute("data-ikon"), 18);
+});
 mulaiHalaman("");
