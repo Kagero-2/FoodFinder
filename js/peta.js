@@ -300,7 +300,8 @@ function gambarFilter() {
   document.getElementById("filterPeta").innerHTML =
     '<button type="button" class="chip" aria-pressed="' + hanyaBuka + '" onclick="gantiPeta(\'buka\')">' + (hanyaBuka ? ikon("check", 18) : ikon("clock", 18)) + "Buka sekarang</button>" +
     '<button type="button" class="chip" aria-pressed="' + hanyaMurah + '" onclick="gantiPeta(\'murah\')">' + (hanyaMurah ? ikon("check", 18) : ikon("wallet", 18)) + "&le; " + hargaSingkat(data.budget) + "</button>" +
-    '<label class="pilih-daerah-peta"><span class="sr">Jenis masakan daerah</span>' + ikon("bowl", 18) + '<select onchange="gantiDaerahPeta(this.value)">' + opsi + "</select></label>";
+    '<div class="pilih-daerah-peta">' + ikon("bowl", 18) + '<select id="daerahPeta" aria-label="Jenis masakan daerah" onchange="gantiDaerahPeta(this.value)">' + opsi + "</select></div>";
+  jadikanDropdown(document.getElementById("daerahPeta"));
   document.getElementById("tombolTerdekat").innerHTML = ikon("sparkle", 18) + "Terdekat yang buka";
   document.getElementById("zoomMasuk").innerHTML = ikon("plus", 20);
   document.getElementById("zoomKeluar").innerHTML = ikon("minus", 20);

@@ -48,10 +48,6 @@
                 <summary class="tebal">Mencari warung</summary>
                 <p>Buka halaman <a href="warung.html">Warung</a>. Ketik nama atau menu di kotak cari (tekan <kbd>/</kbd> untuk langsung mengetik), lalu pakai chip filter seperti Harga mahasiswa, Buka sekarang, atau Dekat. Urutkan berdasarkan jarak, harga, atau rating.</p>
               </details>
-              <details id="isiPiringku">
-                <summary class="tebal">Apa itu Isi Piringku?</summary>
-                <p>Panduan porsi sekali makan dari Kementerian Kesehatan. Setengah piring diisi sayur (2/3) dan buah (1/3). Setengah lainnya diisi makanan pokok (2/3) dan lauk-pauk (1/3).</p>
-              </details>
               <details>
                 <summary class="tebal">Rekomendasi dari kebiasaan</summary>
                 <p>Beranda belajar dari catatan makanmu: jenis makanan, jam makan, harga, ulasan, dan warung yang disimpan. Warung yang baru dimakan hari ini atau kemarin sengaja dilewati supaya tidak bosan. Pilih Favorit, Seimbang, atau Coba baru, dan tekan Kurang cocok untuk menyembunyikan warung selama 7 hari.</p>
@@ -72,13 +68,39 @@
           </section>
           <section id="tentang" class="kotak" aria-labelledby="judulTentang">
             <h2 id="judulTentang">Tentang FoodFinder</h2>
-            <p>FoodFinder membantu mahasiswa menemukan warung yang sehat, hemat, dan dekat kos, sekaligus mencatat budget makan harian.</p>
+            <p>FoodFinder adalah aplikasi untuk membantu mahasiswa menemukan warung makan yang sehat, hemat, dan dekat dengan kos, sekaligus mencatat budget makan harian.</p>
             <ul class="nilai-foodfinder">
               <li><span class="ikon-nilai" data-ikon="wallet"></span><div><strong>Hemat</strong><p>Saring warung sesuai budget per makan dan mode Tanggal Tua.</p></div></li>
               <li><span class="ikon-nilai" data-ikon="leaf"></span><div><strong>Sehat</strong><p>Panduan Isi Piringku dan rekap pola makan di Jurnal.</p></div></li>
               <li><span class="ikon-nilai" data-ikon="pin"></span><div><strong>Dekat</strong><p>Perkiraan menit jalan kaki dari kos yang kamu pilih.</p></div></li>
             </ul>
+            <div class="akordeon akordeon-piring">
+              <details id="isiPiringku">
+                <summary class="tebal">Apa itu Isi Piringku?</summary>
+                <div class="kartu-piring">
+                  <div class="gambar-piring" aria-hidden="true"></div>
+                  <div class="isi-kartu-piring">
+                    <p>Isi Piringku adalah panduan gizi seimbang dari Kementerian Kesehatan RI untuk satu kali makan. Piring dibagi dua: setengahnya untuk sayuran dan buah, setengahnya lagi untuk makanan pokok dan lauk-pauk. Sayuran dan makanan pokok mendapat porsi lebih besar daripada buah dan lauk.</p>
+                    <ul id="porsiTentang" class="daftar-porsi"></ul>
+                  </div>
+                  <div class="cara-pakai-piring">
+                    <h4>Cara FoodFinder memakainya</h4>
+                    <ul>
+                      <li>Warung yang punya pilihan menu bersayur dan berlauk diberi tanda Isi Piringku. Saring lewat filter <a href="warung.html?f=piring">Isi Piringku</a> di halaman Warung.</li>
+                      <li>Di Jurnal, centang isi piringmu saat mencatat makan. Rekap 7 atau 30 hari menunjukkan seberapa sering makananmu ada sayur atau buah dan protein.</li>
+                      <li>Rekomendasi di Beranda menandai menu hemat yang sudah termasuk Isi Piringku, jadi kamu bisa memilih yang murah sekaligus lebih seimbang.</li>
+                    </ul>
+                    <p class="kecil-teks">Tanda Isi Piringku di aplikasi ini adalah data contoh dan belum diverifikasi ahli gizi. Porsi dan buahnya tetap perlu kamu atur sendiri. <a href="https://kemkes.go.id/id/kemenkes-pecahkan-rekor-dunia-isi-piringku" target="_blank" rel="noopener">Sumber: Kementerian Kesehatan RI</a></p>
+                  </div>
+                </div>
+              </details>
+            </div>
             <p class="redup">Ini prototipe: data warung, ulasan, dan promo adalah contoh. Semua datamu tersimpan di perangkat ini.</p>
+            <div class="tim-pembuat" aria-labelledby="judulTim">
+              <h3 id="judulTim">Tim pembuat</h3>
+              <p class="redup">Empat orang di balik FoodFinder.</p>
+              <ul id="daftarTim" class="grid-tim"></ul>
+            </div>
           </section>
           <section id="masukan" class="kotak" aria-labelledby="judulMasukan">
             <h2 id="judulMasukan">Kirim masukan</h2>

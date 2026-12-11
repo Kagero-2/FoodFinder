@@ -125,10 +125,13 @@ function tampilkanAtas() {
   var langsung = statusLangsung(w);
   document.getElementById("fotoDetail").innerHTML = '<div class="foto-besar">' + fotoWarung(w, "penuh besar") + "</div>";
   document.getElementById("namaWarung").textContent = w.nama;
-  var meta = '<p class="meta">' + w.kategori + ' · <span class="bintang">' + ikon("star", 14) + "</span>" + w.rating.toFixed(1).replace(".", ",") + " · ±" + w.menit + " mnt jalan</p>";
-  meta += '<p class="jalan-kaki">' + ikon("pin", 16) + "<span>±" + w.jarakKos + " m ke arah " + namaArah(w.arah) + " dari " + aman(kosAktif().nama) + " (perkiraan ilustratif)</span></p>";
+  var metaHero = '<p class="meta">' + w.kategori + ' · <span class="bintang">' + ikon("star", 14) + "</span>" + w.rating.toFixed(1).replace(".", ",") + " · ±" + w.menit + " mnt jalan</p>";
+  var meta = '<p class="jalan-kaki">' + ikon("pin", 16) + "<span>±" + w.jarakKos + " m ke arah " + namaArah(w.arah) + " dari " + aman(kosAktif().nama) + " (perkiraan ilustratif)</span></p>";
   meta += '<p class="kecil-teks baris" style="gap:6px;flex-wrap:nowrap;align-items:flex-start">' + ikon("pin", 16) + "<span>" + aman(w.alamat) + "</span></p>";
+  document.getElementById("metaHero").innerHTML = metaHero;
   document.getElementById("metaDetail").innerHTML = meta;
+  document.getElementById("atasDetail").classList.add("hero-detail");
+  document.getElementById("isiDetail").classList.add("mode-hero");
   var html = '<div class="tag-list">';
   if (w.bukaSekarang) {
     html += '<span class="tag hijau">' + ikon("clock", 14) + teksBuka(w) + "</span>";
@@ -150,7 +153,7 @@ function tampilkanAtas() {
   }
   html += "</div>";
   html += '<p class="harga">Mulai <strong>' + rupiah(w.harga) + "</strong>" + (w.harga > data.budget ? ' <span class="tag oranye">Lebih ' + rupiah(w.harga - data.budget) + " dari budget</span>" : ' <span class="tag hijau">Sesuai budget</span>') + "</p>";
-  var tombolSimpan = '<button type="button" class="tombol" aria-pressed="' + disimpan + '" onclick="toggleSimpan(\'' + w.id + '\')">' + ikon("heart", 18) + (disimpan ? "Tersimpan" : "Simpan") + "</button>";
+  var tombolSimpan = '<button type="button" class="tombol tombol-simpan-detail" aria-pressed="' + disimpan + '" onclick="toggleSimpan(\'' + w.id + '\')">' + ikon("heart", 18) + '<span class="teks-tombol">' + (disimpan ? "Tersimpan" : "Simpan") + "</span></button>";
   var tombolBanding = '<button type="button" class="tombol" aria-pressed="' + dibanding + '" onclick="toggleBanding(\'' + w.id + '\')">' + ikon(dibanding ? "check" : "columns", 18) + (dibanding ? "Dibandingkan" : "Bandingkan") + "</button>";
   var tombolCari = '<a id="tombolMaps" class="tombol utama" href="' + tautanCariMaps(w) + '" target="_blank" rel="noopener" aria-describedby="catatanMaps">' + ikon("map", 18) + "Cari di Google Maps<span class=\"sr\"> (buka di tab baru)</span></a>";
   var tombolCatat = '<button type="button" class="tombol" onclick="bukaCatat(\'' + w.id + '\')">' + ikon("plus", 18) + "Catat makan di sini</button>";
@@ -283,9 +286,13 @@ function buatFormUlasan() {
 }
 
 function pilihBintang(n) {
+  var sebelumnya = bintangDipilih || 0;
   bintangDipilih = n;
   for (var i = 1; i <= 5; i++) {
-    document.getElementById("labelBintang" + i).className = i <= n ? "nyala" : "";
+    var label = document.getElementById("labelBintang" + i);
+    var baru = i <= n && i > sebelumnya;
+    label.style.setProperty("--tunda", baru ? (i - sebelumnya - 1) * 70 + "ms" : "0ms");
+    label.className = i <= n ? (baru ? "nyala baru" : "nyala") : "";
   }
   document.getElementById("kataBintang").textContent = kataBintang[n];
   document.getElementById("errorBintang").hidden = true;
@@ -380,14 +387,41 @@ function tampilkanHalaman() {
   tampilkanUlasan();
 }
 
+var indeksTabAktif = -1;
+
+function letakkanPenanda() {
+  var daftar = document.getElementById("tabDetail");
+  var penanda = daftar.querySelector(".penanda-tab");
+  var aktif = daftar.querySelector('[role=tab][aria-selected="true"]');
+  if (!penanda || !aktif) {
+    return;
+  }
+  penanda.style.width = aktif.offsetWidth + "px";
+  penanda.style.transform = "translateX(" + aktif.offsetLeft + "px)";
+}
+
 function bukaTab(idPanel) {
   var tab = document.querySelectorAll("#tabDetail [role=tab]");
+  var indeksBaru = -1;
   for (var i = 0; i < tab.length; i++) {
-    var aktif = tab[i].getAttribute("aria-controls") === idPanel;
-    tab[i].setAttribute("aria-selected", aktif ? "true" : "false");
-    tab[i].tabIndex = aktif ? 0 : -1;
-    document.getElementById(tab[i].getAttribute("aria-controls")).hidden = !aktif;
+    if (tab[i].getAttribute("aria-controls") === idPanel) {
+      indeksBaru = i;
+    }
   }
+  for (var j = 0; j < tab.length; j++) {
+    var aktif = j === indeksBaru;
+    tab[j].setAttribute("aria-selected", aktif ? "true" : "false");
+    tab[j].tabIndex = aktif ? 0 : -1;
+    document.getElementById(tab[j].getAttribute("aria-controls")).hidden = !aktif;
+  }
+  var panel = document.getElementById(idPanel);
+  if (indeksTabAktif >= 0 && indeksTabAktif !== indeksBaru && panel) {
+    panel.classList.remove("masuk-kanan", "masuk-kiri");
+    void panel.offsetWidth;
+    panel.classList.add(indeksBaru > indeksTabAktif ? "masuk-kanan" : "masuk-kiri");
+  }
+  indeksTabAktif = indeksBaru;
+  letakkanPenanda();
 }
 
 function panelDariAlamat() {
@@ -414,6 +448,18 @@ function bukaDariAlamat() {
 
 function siapkanTab(idAwal) {
   var daftar = document.getElementById("tabDetail");
+  var penanda = document.createElement("span");
+  penanda.className = "penanda-tab";
+  penanda.setAttribute("aria-hidden", "true");
+  penanda.style.transition = "none";
+  daftar.insertBefore(penanda, daftar.firstChild);
+  daftar.classList.add("ada-penanda");
+  if (window.ResizeObserver) {
+    new ResizeObserver(function () {
+      penanda.style.transition = "none";
+      letakkanPenanda();
+    }).observe(daftar);
+  }
   daftar.addEventListener("click", function (e) {
     var tombol = e.target.closest("[role=tab]");
     if (tombol) {
@@ -438,6 +484,11 @@ function siapkanTab(idAwal) {
   } else {
     bukaTab(idAwal);
   }
+  requestAnimationFrame(function () {
+    requestAnimationFrame(function () {
+      penanda.style.transition = "";
+    });
+  });
 }
 
 if (!warungIni) {

@@ -216,7 +216,87 @@ function mulaiAnimasi() {
   if (halaman === "detail") {
     uapDetail();
   }
+  pasangHitung();
+  pasangTandaChip();
   if (typeof mulaiGerak === "function") {
     mulaiGerak(halaman);
   }
+}
+
+function formatHitung(nilai, format) {
+  if (format === "rp") {
+    return rupiah(nilai);
+  }
+  return Math.round(nilai) + "×";
+}
+
+function jalankanHitung(el) {
+  var akhir = Number(el.getAttribute("data-hitung"));
+  var format = el.getAttribute("data-format");
+  var mulai = null;
+  var lama = 900;
+  function langkah(waktu) {
+    if (mulai === null) {
+      mulai = waktu;
+    }
+    var t = Math.min(1, (waktu - mulai) / lama);
+    var halus = 1 - Math.pow(1 - t, 3);
+    el.textContent = formatHitung(akhir * halus, format);
+    if (t < 1) {
+      requestAnimationFrame(langkah);
+    } else {
+      el.textContent = formatHitung(akhir, format);
+    }
+  }
+  requestAnimationFrame(langkah);
+}
+
+function pasangHitung() {
+  if (KURANG_GERAK || !("IntersectionObserver" in window)) {
+    return;
+  }
+  var pengamat = new IntersectionObserver(function (daftar) {
+    for (var i = 0; i < daftar.length; i++) {
+      if (daftar[i].isIntersecting) {
+        pengamat.unobserve(daftar[i].target);
+        if (Number(daftar[i].target.getAttribute("data-hitung")) > 0) {
+          jalankanHitung(daftar[i].target);
+        }
+      }
+    }
+  }, { threshold: 0.6 });
+  function pindai() {
+    var baru = document.querySelectorAll("[data-hitung]:not([data-hitung-sudah])");
+    for (var i = 0; i < baru.length; i++) {
+      baru[i].setAttribute("data-hitung-sudah", "ya");
+      pengamat.observe(baru[i]);
+    }
+  }
+  pindai();
+  var akar = document.getElementById("konten") || document.body;
+  new MutationObserver(pindai).observe(akar, { childList: true, subtree: true });
+}
+
+function pasangTandaChip() {
+  document.addEventListener("click", function (e) {
+    var chip = e.target.closest ? e.target.closest(".chip") : null;
+    if (!chip || !chip.parentElement) {
+      return;
+    }
+    var wadah = chip.parentElement;
+    var indeks = Array.prototype.indexOf.call(wadah.children, chip);
+    setTimeout(function () {
+      var baru = wadah.children[indeks];
+      if (!baru || baru.getAttribute("aria-pressed") !== "true") {
+        return;
+      }
+      var tanda = baru.querySelector("svg");
+      if (tanda) {
+        tanda.classList.add("tanda-baru");
+        setTimeout(function () {
+          tanda.classList.remove("tanda-baru");
+        }, 500);
+      }
+    }, 30);
+  }, true);
 }

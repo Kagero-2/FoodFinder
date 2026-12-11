@@ -40,7 +40,7 @@ function tampilkanBudget() {
   html += '<p class="kecil-teks">' + tanggalPendek(mulai) + " – " + tanggalPendek(Date.now()) + " · " + (data.jatahMingguan ? "jatah 7 hari diatur sendiri" : rupiah(data.budget) + " × 3 makan × 7 hari") + "</p></div>";
   html += '<button type="button" class="tombol" onclick="bukaBudget()">' + ikon("edit", 18) + "Ubah budget</button></div>";
   html += '<div class="segmen" role="group" aria-label="Rentang jurnal"><button type="button" aria-pressed="' + (rentang === 7) + '" onclick="gantiRentang(7)">7 hari</button><button type="button" aria-pressed="' + (rentang === 30) + '" onclick="gantiRentang(30)">30 hari</button></div>';
-  html += '<p class="baris" style="align-items:baseline"><span class="redup">' + (lebih ? "Lebih" : "Sisa") + '</span><span class="angka-besar' + (lebih || sisa / jatah < 0.25 ? " merah" : "") + '">' + rupiah(lebih ? total - jatah : sisa) + '</span><span class="redup">dari ' + rupiah(jatah) + "</span></p>";
+  html += '<p class="baris" style="align-items:baseline"><span class="redup">' + (lebih ? "Lebih" : "Sisa") + '</span><span class="angka-besar' + (lebih || sisa / jatah < 0.25 ? " merah" : "") + '" data-hitung="' + Math.round(lebih ? total - jatah : sisa) + '" data-format="rp">' + rupiah(lebih ? total - jatah : sisa) + '</span><span class="redup">dari ' + rupiah(jatah) + "</span></p>";
   html += '<div class="progress' + (lebih ? " merah" : "") + '" role="img" aria-label="Terpakai ' + persen + ' persen"><span style="width:' + persen + '%"></span></div>';
   html += lencanaProgres();
   var sisa7 = sisaJatah();
@@ -72,9 +72,9 @@ function tampilkanBudget() {
   }
   html += "</div></div>";
   html += '<div class="grid-3">';
-  html += '<div class="statistik"><span class="label">Terpakai</span><span class="nilai">' + rupiah(total) + "</span></div>";
-  html += '<div class="statistik"><span class="label">Rata-rata</span><span class="nilai">' + rupiah(list.length ? total / list.length : 0) + '</span><span class="kecil-teks">per makan</span></div>';
-  html += '<div class="statistik"><span class="label">Dicatat</span><span class="nilai">' + list.length + '×</span><span class="kecil-teks">' + warungBeda.length + " tempat berbeda</span></div>";
+  html += '<div class="statistik"><span class="label">Terpakai</span><span class="nilai" data-hitung="' + Math.round(total) + '" data-format="rp">' + rupiah(total) + "</span></div>";
+  html += '<div class="statistik"><span class="label">Rata-rata</span><span class="nilai" data-hitung="' + Math.round(list.length ? total / list.length : 0) + '" data-format="rp">' + rupiah(list.length ? total / list.length : 0) + '</span><span class="kecil-teks">per makan</span></div>';
+  html += '<div class="statistik"><span class="label">Dicatat</span><span class="nilai" data-hitung="' + list.length + '" data-format="kali">' + list.length + '×</span><span class="kecil-teks">' + warungBeda.length + " tempat berbeda</span></div>";
   html += "</div>";
   html += buatGrafik(rentang);
   html += '<button type="button" class="tombol" style="align-self:flex-start" aria-pressed="' + data.tanggalTua + '" onclick="gantiTanggalTua()">' + (data.tanggalTua ? ikon("check", 18) : "") + "Mode Tanggal Tua</button>";

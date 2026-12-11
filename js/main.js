@@ -1277,42 +1277,24 @@ document.addEventListener("keydown", function (e) {
   }
 });
 
-function tautanKaki(link, nama, ikonNama) {
-  return '<li><a href="' + link + '">' + ikon(ikonNama, 18) + "<span>" + nama + "</span></a></li>";
+function tautanKaki(link, nama) {
+  return '<li><a href="' + link + '">' + nama + "</a></li>";
 }
 
-function kembaliKeAtas() {
-  var halus = !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
-  window.scrollTo({ top: 0, behavior: halus ? "smooth" : "auto" });
-  var konten = document.getElementById("konten");
-  if (konten) {
-    konten.focus({ preventScroll: true });
-  }
-}
-
-function kakiAtas(masuk) {
-  var html = '<div class="kaki-atas"><div class="kaki-grid">';
-  html += '<div class="kaki-merek"><a class="kaki-logo" href="index.html" aria-label="FoodFinder, ke Beranda"><span class="kaki-logo-ikon">' + ikonLogo(34) + "</span>";
+function kakiAtas() {
+  var html = '<div class="kaki-atas"><div class="kaki-isi">';
+  html += '<a class="kaki-logo" href="index.html" aria-label="FoodFinder, ke Beranda"><span class="kaki-logo-ikon">' + ikonLogo(32) + "</span>";
   html += "<span><strong>FoodFinder</strong><small>Makan enak, kantong aman</small></span></a>";
-  html += "<p>Membantu mahasiswa menemukan warung yang sehat, hemat, dan dekat kos.</p></div>";
-  html += '<nav class="kaki-kolom kaki-jelajah" aria-labelledby="judulKakiJelajah"><h2 id="judulKakiJelajah">Jelajahi</h2><ul>';
-  html += tautanKaki("index.html", "Beranda", "home") + tautanKaki("warung.html", "Warung", "utensils") + tautanKaki("peta.html", "Peta", "map") + tautanKaki("jurnal.html", "Jurnal", "bookmark");
-  html += "</ul></nav>";
-  html += '<nav class="kaki-kolom" aria-labelledby="judulKakiBantuan"><h2 id="judulKakiBantuan">Bantuan</h2><ul>';
-  html += tautanKaki("about.html#bantuan", "Cara pakai", "help") + tautanKaki("about.html#tentang", "Tentang", "info") + tautanKaki("about.html#masukan", "Kirim masukan", "message") + tautanKaki("saran.html", "Sarankan warung", "plus");
-  html += "</ul></nav>";
-  html += '<div class="kaki-ajak"><h2>Lagi lapar?</h2><p>Lihat warung yang buka sekarang, dekat kosmu.</p>';
-  html += '<a class="kaki-tombol" href="warung.html?f=buka">' + ikon("utensils", 18) + "<span>Cari yang buka</span></a>";
-  html += masuk ? '<a class="kaki-tautan" href="jurnal.html">Lihat jurnal makanmu</a>' : '<a class="kaki-tautan" href="masuk.html">Masuk atau daftar untuk menyimpan favorit</a>';
-  html += "</div></div></div>";
+  html += '<nav class="kaki-bantuan" aria-label="Bantuan"><ul>';
+  html += tautanKaki("about.html#bantuan", "Cara pakai") + tautanKaki("about.html#tentang", "Tentang") + tautanKaki("about.html#masukan", "Kirim masukan") + tautanKaki("saran.html", "Sarankan warung");
+  html += "</ul></nav></div></div>";
   return html;
 }
 
 function buatFooter() {
   var ringkas = document.body.getAttribute("data-halaman") === "masuk";
-  var html = ringkas ? "" : kakiAtas(sudahMasuk());
+  var html = ringkas ? "" : kakiAtas();
   html += '<div class="kaki-bawah"><div class="kaki-bawah-isi"><p>&copy; ' + new Date().getFullYear() + " FoodFinder. Prototipe untuk membantu mahasiswa.</p>";
-  html += '<button type="button" class="kaki-naik" aria-label="Kembali ke atas" onclick="kembaliKeAtas()"><span>Kembali ke atas</span>' + ikon("chevD", 16) + "</button>";
   html += '<p class="kecil-teks">' + CATATAN_ESTIMASI + "</p></div></div>";
   document.getElementById("footer").innerHTML = html;
 }
@@ -1410,7 +1392,7 @@ function toggleSimpan(id) {
   }
   gambarUlang();
   if (posisi < 0) {
-    var tombol = document.querySelectorAll('.tombol-hati[onclick="toggleSimpan(\'' + id + '\')"]');
+    var tombol = document.querySelectorAll('.tombol-hati[onclick="toggleSimpan(\'' + id + '\')"], .tombol-simpan-detail[onclick="toggleSimpan(\'' + id + '\')"]');
     for (var i = 0; i < tombol.length; i++) {
       tombol[i].classList.add("pop");
       if (typeof ledakanHati === "function") {
@@ -2993,6 +2975,16 @@ function mulaiHalaman(halamanAktif) {
   }
 }
 
+var PORSI_PIRING = [["sayur", "Sayuran", "2/3 dari setengah piring", "sumber vitamin dan mineral"], ["buah", "Buah", "1/3 dari setengah piring", "sumber vitamin dan mineral"], ["pokok", "Makanan pokok", "2/3 dari setengah piring", "nasi, lontong, mi, atau ubi"], ["lauk", "Lauk-pauk", "1/3 dari setengah piring", "ikan, ayam, telur, tahu, atau tempe"]];
+
+function htmlDaftarPorsi() {
+  var daftar = "";
+  for (var i = 0; i < PORSI_PIRING.length; i++) {
+    daftar += '<li><span class="warna-porsi ' + PORSI_PIRING[i][0] + '" aria-hidden="true"></span><span><strong>' + PORSI_PIRING[i][1] + "</strong> · " + PORSI_PIRING[i][2] + '<br><span class="kecil-teks">' + PORSI_PIRING[i][3] + "</span></span></li>";
+  }
+  return daftar;
+}
+
 function bukaInfoPiring() {
   var dialog = document.getElementById("dialogPiring");
   if (!dialog) {
@@ -3000,11 +2992,7 @@ function bukaInfoPiring() {
     dialog.id = "dialogPiring";
     dialog.className = "dialog";
     dialog.setAttribute("aria-labelledby", "judulPiring");
-    var porsi = [["sayur", "Sayuran", "2/3 dari setengah piring", "sumber vitamin dan mineral"], ["buah", "Buah", "1/3 dari setengah piring", "sumber vitamin dan mineral"], ["pokok", "Makanan pokok", "2/3 dari setengah piring", "nasi, lontong, mi, atau ubi"], ["lauk", "Lauk-pauk", "1/3 dari setengah piring", "ikan, ayam, telur, tahu, atau tempe"]];
-    var daftar = "";
-    for (var i = 0; i < porsi.length; i++) {
-      daftar += '<li><span class="warna-porsi ' + porsi[i][0] + '" aria-hidden="true"></span><span><strong>' + porsi[i][1] + "</strong> · " + porsi[i][2] + '<br><span class="kecil-teks">' + porsi[i][3] + "</span></span></li>";
-    }
+    var daftar = htmlDaftarPorsi();
     dialog.innerHTML = '<div class="dialog-kepala"><h2 id="judulPiring">Apa itu Isi Piringku?</h2><button type="button" class="tombol-ikon" aria-label="Tutup" onclick="document.getElementById(\'dialogPiring\').close()"><svg class="ikon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>' +
       '<div class="dialog-isi isi-piring"><p>Panduan porsi sekali makan dari Kementerian Kesehatan: setengah piring untuk sayur dan buah, setengahnya lagi untuk makanan pokok dan lauk.</p>' +
       '<div class="gambar-piring" aria-hidden="true"></div><ul class="daftar-porsi">' + daftar + "</ul>" +
@@ -3014,3 +3002,29 @@ function bukaInfoPiring() {
   }
   dialog.showModal();
 }
+
+window.addEventListener("pageswap", function (e) {
+  if (!e.viewTransition || !e.activation || !e.activation.entry) {
+    return;
+  }
+  var tujuan = new URL(e.activation.entry.url);
+  var id = tujuan.searchParams.get("id");
+  if (!/detail\.html$/.test(tujuan.pathname) || !id) {
+    return;
+  }
+  var tautan = document.querySelectorAll("a[href*='detail.html?id=']");
+  for (var i = 0; i < tautan.length; i++) {
+    if (tautan[i].getAttribute("href").indexOf("id=" + id) < 0 || tautan[i].offsetParent === null) {
+      continue;
+    }
+    var kartu = tautan[i].closest("article, li, .kartu-warung");
+    var foto = kartu ? kartu.querySelector(".bingkai-foto") : null;
+    if (foto) {
+      foto.style.viewTransitionName = "foto-warung";
+      e.viewTransition.finished.then(function () {
+        foto.style.viewTransitionName = "";
+      });
+      return;
+    }
+  }
+});

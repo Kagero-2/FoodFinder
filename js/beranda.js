@@ -429,7 +429,7 @@ function isiPaket() {
     dipakai.push(w.id);
     return w;
   }
-  var slot = [["Pagi", ambil(pagi, 0)], ["Siang", ambil(siang, 1)], ["Malam", ambil(malam, 2)]];
+  var slot = [["Pagi", ambil(pagi, 0), "coffee"], ["Siang", ambil(siang, 1), "sun"], ["Malam", ambil(malam, 2), "moon"]];
   var total = 0;
   var adaPiring = false;
   var html = '<div class="kolom"><h2 id="judulRekomendasi">Paket makan seharian</h2><p class="kecil-teks">Pagi, siang, dan malam dari warung yang buka di jam itu</p></div>';
@@ -443,12 +443,12 @@ function isiPaket() {
     if (w.tag.indexOf("isiPiringku") >= 0) {
       adaPiring = true;
     }
-    html += '<div class="kotak-isi kolom"><p class="kecil-teks tebal">' + slot[s][0] + ' · buka ' + jamTeks(w.buka) + "–" + jamTeks(w.tutup) + '</p><a class="tautan-besar" href="detail.html?id=' + w.id + '">' + aman(w.nama) + '</a><p class="menu">' + aman(w.menuAndalan) + '</p><p class="harga"><strong style="font-size:15px">' + rupiah(w.harga) + "</strong></p></div>";
+    html += '<div class="kotak-isi kolom kartu-paket"><p class="waktu-paket"><span class="ikon-paket">' + ikon(slot[s][2], 18) + "</span><strong>" + slot[s][0] + '</strong><span class="jam-paket">' + jamTeks(w.buka) + "–" + jamTeks(w.tutup) + '</span></p><a class="tautan-besar nama-paket" href="detail.html?id=' + w.id + '">' + aman(w.nama) + '</a><p class="menu">' + aman(w.menuAndalan) + '</p><p class="harga-paket">' + rupiah(w.harga) + "</p></div>";
   }
   html += "</div>";
   var jatahHarian = data.budget * 3;
   var selisih = jatahHarian - total;
-  html += '<div class="baris-antara"><div class="kolom"><p>Total <strong>' + rupiah(total) + "</strong></p>";
+  html += '<div class="baris-antara"><div class="kolom"><p>Total <strong data-hitung="' + Math.round(total) + '" data-format="rp">' + rupiah(total) + "</strong></p>";
   if (selisih >= 0) {
     html += '<p class="kecil-teks" style="color:var(--green)">Hemat ' + rupiah(selisih) + " dari jatah harian (" + rupiah(jatahHarian) + ")" + (adaPiring ? " · sudah termasuk Isi Piringku" : "") + "</p>";
   } else {

@@ -103,6 +103,43 @@ function gerakSponsor() {
   gsap.from(s, { scale: 0.92, opacity: 0, duration: 0.8, ease: "power3.out", scrollTrigger: { trigger: s, start: "top 90%", once: true } });
 }
 
+function gerakParalaks() {
+  var banner = document.querySelector(".banner-halaman");
+  if (!banner) {
+    return;
+  }
+  var kecil = window.matchMedia("(max-width: 640px)").matches;
+  var k = kecil ? 0.5 : 1;
+  var lapisan = [
+    [banner, "--par-bg", -18, 18],
+    [banner.querySelector(".ikon-banner"), "--par-y", -8, 22],
+    [banner.querySelector(".hias-kecil.h0"), "--par-y", 16, -24],
+    [banner.querySelector(".hias-kecil.h1"), "--par-y", -4, 30],
+    [banner.querySelector(".hias-kecil.h2"), "--par-y", 6, -26]
+  ];
+  for (var i = 0; i < lapisan.length; i++) {
+    var el = lapisan[i][0];
+    if (!el) {
+      continue;
+    }
+    var dari = {};
+    var ke = { ease: "none", scrollTrigger: { trigger: banner, start: "top bottom", end: "bottom top", scrub: 0.6 } };
+    dari[lapisan[i][1]] = lapisan[i][2] * k + "px";
+    ke[lapisan[i][1]] = lapisan[i][3] * k + "px";
+    gsap.fromTo(el, dari, ke);
+  }
+}
+
+function gerakDetail() {
+  var atas = document.getElementById("atasDetail");
+  if (!atas) {
+    return;
+  }
+  var k = window.matchMedia("(max-width: 640px)").matches ? 0.6 : 1;
+  gsap.fromTo(atas, { "--par-y": "0px" }, { "--par-y": 70 * k + "px", ease: "none", scrollTrigger: { trigger: atas, start: "top top", end: "bottom top", scrub: 0.5 } });
+  gsap.fromTo(atas, { "--par-teks": "0px" }, { "--par-teks": -36 * k + "px", ease: "none", scrollTrigger: { trigger: atas, start: "top top", end: "bottom top", scrub: 0.5 } });
+}
+
 function mulaiGerak(halaman) {
   if (!GERAK_AKTIF) {
     return;
@@ -116,6 +153,11 @@ function mulaiGerak(halaman) {
       gerakBanner();
     }
     gerakMagnet();
+    if (halaman === "detail") {
+      gerakDetail();
+    } else if (halaman !== "beranda") {
+      gerakParalaks();
+    }
     window.addEventListener("load", function () {
       ScrollTrigger.refresh();
     });

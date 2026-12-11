@@ -155,8 +155,34 @@ function isiDariLaporan() {
   }, 100);
 }
 
+function tampilkanTim() {
+  var daftar = document.getElementById("daftarTim");
+  if (!daftar) {
+    return;
+  }
+  daftar.innerHTML = TIM_PEMBUAT.map(function (a) {
+    var foto = '<img src="' + a.foto + "." + EKSTENSI_FOTO[0] + '" data-dasar="' + a.foto + '" alt="" loading="lazy" decoding="async" onerror="if(!cobaFotoLain(this)){this.remove()}">';
+    return '<li class="kartu-tim"><div class="foto-tim"><span class="ikon-foto-tim" aria-hidden="true">' + ikon("user", 40) + "</span>" + foto + '</div><div class="teks-tim"><strong>' + a.nama + "</strong></div></li>";
+  }).join("");
+}
+
+function bukaPiringDariTautan() {
+  if (location.hash === "#isiPiringku") {
+    var rincian = document.getElementById("isiPiringku");
+    if (rincian) {
+      rincian.open = true;
+      rincian.scrollIntoView({ block: "start" });
+    }
+  }
+}
+
+window.addEventListener("hashchange", bukaPiringDariTautan);
+
 pasangIkonData();
 mulaiHalaman("");
+bukaPiringDariTautan();
+tampilkanTim();
+document.getElementById("porsiTentang").innerHTML = htmlDaftarPorsi();
 tampilkanMasukanTersimpan();
 tampilkanAngka();
 pasangDaftarIsi();

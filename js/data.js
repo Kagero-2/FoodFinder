@@ -293,3 +293,10 @@ var daftarSponsor = [
   { id: "martabak-har-kak-rudi", judul: "Martabak HAR berdua lebih hemat", sub: "Diskon 10% bayar QRIS di atas jam 7 malam", tema: "emas", ikon: "utensils" },
   { id: "bubur-ayam-mang-udin", judul: "Sarapan dulu sebelum kelas pagi", sub: "Sudah buka dari jam 05.00, dekat kampus", tema: "biru", ikon: "bowl" }
 ];
+
+var TIM_PEMBUAT = [
+  { nama: "Nama Lengkap Anggota 1", foto: "assets/img/tim/anggota-1" },
+  { nama: "Nama Lengkap Anggota 2", foto: "assets/img/tim/anggota-2" },
+  { nama: "Nama Lengkap Anggota 3", foto: "assets/img/tim/anggota-3" },
+  { nama: "Nama Lengkap Anggota 4", foto: "assets/img/tim/anggota-4" }
+];
