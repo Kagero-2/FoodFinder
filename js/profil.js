@@ -56,7 +56,7 @@ function simpanProfil() {
 }
 
 function tampilkanTema() {
-  var pilihan = [["otomatis", "Otomatis", "contrast"], ["terang", "Terang", "sun"], ["gelap", "Gelap", "moon"]];
+  var pilihan = [["terang", "Terang", "sun"], ["gelap", "Gelap", "moon"]];
   var html = "";
   for (var i = 0; i < pilihan.length; i++) {
     html += '<button type="button" class="tombol" aria-pressed="' + (data.tema === pilihan[i][0]) + '" onclick="pilihTema(\'' + pilihan[i][0] + '\')">' + ikon(pilihan[i][2], 18) + pilihan[i][1] + "</button>";
@@ -65,10 +65,15 @@ function tampilkanTema() {
 }
 
 function pilihTema(tema) {
-  data.tema = tema;
-  simpanData();
-  terapkanTema();
-  tampilkanTema();
+  if (data.tema === tema) {
+    return;
+  }
+  jalankanGantiTema(function () {
+    data.tema = tema;
+    simpanData();
+    terapkanTema();
+    tampilkanTema();
+  });
 }
 
 function tampilkanBudgetProfil() {

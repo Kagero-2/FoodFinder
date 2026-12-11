@@ -497,7 +497,7 @@ function rapikanData(mentah) {
   if (Array.isArray(mentah.bandingkan)) {
     hasil.bandingkan = mentah.bandingkan.filter(function (id) { return cariWarung(id); }).slice(0, MAKS_BANDING);
   }
-  if (["otomatis", "terang", "gelap"].indexOf(mentah.tema) >= 0) {
+  if (["terang", "gelap"].indexOf(mentah.tema) >= 0) {
     hasil.tema = mentah.tema;
   }
   hasil.sudahPaham = mentah.sudahPaham === true;
@@ -802,7 +802,7 @@ function terapkanTema() {
     localStorage.setItem("foodfinder-tema", data.tema);
   } catch (e) {
   }
-  var gelap = data.tema === "gelap" || (data.tema === "otomatis" && window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+  var gelap = data.tema === "gelap";
   var meta = document.querySelectorAll('meta[name="theme-color"]');
   for (var i = 0; i < meta.length; i++) {
     meta[i].setAttribute("content", gelap ? "#1C1B19" : "#FFFFFF");
@@ -814,14 +814,37 @@ function terapkanTema() {
   }
 }
 
-function gantiTema() {
-  var gelap = data.tema === "gelap" || (data.tema === "otomatis" && window.matchMedia("(prefers-color-scheme: dark)").matches);
-  data.tema = gelap ? "terang" : "gelap";
-  simpanData();
-  terapkanTema();
-  if (typeof tampilkanHalaman === "function") {
-    tampilkanHalaman();
+var waktuGantiTema = null;
+
+function jalankanGantiTema(aksi) {
+  var kurangiGerak = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (kurangiGerak) {
+    aksi();
+    return;
   }
+  if (document.startViewTransition) {
+    document.startViewTransition(aksi);
+    return;
+  }
+  var akar = document.documentElement;
+  akar.classList.add("ganti-tema");
+  aksi();
+  clearTimeout(waktuGantiTema);
+  waktuGantiTema = setTimeout(function () {
+    akar.classList.remove("ganti-tema");
+  }, 500);
+}
+
+function gantiTema() {
+  jalankanGantiTema(function () {
+    var gelap = data.tema === "gelap";
+    data.tema = gelap ? "terang" : "gelap";
+    simpanData();
+    terapkanTema();
+    if (typeof tampilkanHalaman === "function") {
+      tampilkanHalaman();
+    }
+  });
 }
 
 function buatHeader(halamanAktif) {
@@ -2952,9 +2975,6 @@ function mulaiHalaman(halamanAktif) {
   }
   siapkanDropdown(document);
   tampilkanPeringatanPenyimpanan();
-  if (window.matchMedia) {
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", terapkanTema);
-  }
   if (typeof tampilkanHalaman === "function") {
     tampilkanHalaman();
   }

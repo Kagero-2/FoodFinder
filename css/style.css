@@ -65,43 +65,6 @@
   --tinggi-header: 154px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root[data-tema="otomatis"] {
-    --bg: #15100C;
-    --surface: #1E1712;
-    --surface-2: #281F18;
-    --kilau: rgba(255, 255, 255, 0.07);
-    --surface-3: #33281F;
-    --ink: #F5EDE4;
-    --ink-2: #E2D6C9;
-    --sub: #B9A898;
-    --line: #33281F;
-    --line-2: #44372C;
-    --line-strong: #8F7F70;
-    --accent-ink: #FFC24D;
-    --green: #6FCF8E;
-    --red: #F87171;
-    --amber: #FBBF24;
-    --tint-orange: #33261A;
-    --tint-green: #16301F;
-    --tint-red: #3A1C1C;
-    --map: #1A140F;
-    --shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
-    --tint-yellow: #3A2C10;
-    --tint-blue: #2E2117;
-    --tint-purple: #33202D;
-    --ink-yellow: #FFC24D;
-    --ink-blue: #E8C3A0;
-    --ink-purple: #E9B5D6;
-    --accent-grad: linear-gradient(135deg, #8E4A24, #5C2D14);
-    --accent-glow: rgba(255, 194, 77, 0.25);
-    --shadow-kartu: 0 1px 2px rgba(0, 0, 0, 0.5), 0 8px 20px -8px rgba(0, 0, 0, 0.6);
-    --shadow-kartu-hover: 0 2px 4px rgba(0, 0, 0, 0.55), 0 16px 32px -10px rgba(0, 0, 0, 0.7);
-    --shadow-kotak: none;
-    color-scheme: dark;
-  }
-}
-
 :root[data-tema="gelap"] {
   --bg: #15100C;
   --surface: #1E1712;
@@ -2182,8 +2145,7 @@ details summary:hover {
   }
 
   .nav-link.aktif,
-:root[data-tema="gelap"] .nav-link.aktif,
-:root[data-tema="otomatis"] .nav-link.aktif {
+:root[data-tema="gelap"] .nav-link.aktif {
     background: var(--accent-grad);
     color: #FFFFFF;
     box-shadow: 0 6px 16px var(--accent-glow);
@@ -2196,17 +2158,6 @@ details summary:hover {
 
   body.ada-bar .toast {
     bottom: calc(var(--bawah-nav) + var(--tinggi-bar, 110px) + 8px);
-  }
-}
-
-@media (max-width: 767px) and (prefers-color-scheme: dark) {
-  :root[data-tema="otomatis"] .nav-utama {
-    background: rgba(28, 27, 25, 0.75);
-    border-color: rgba(255, 255, 255, 0.08);
-  }
-
-  :root[data-tema="otomatis"] .nav-link {
-    color: #D6D0C6;
   }
 }
 
@@ -6566,12 +6517,6 @@ main.keluar {
   background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%20viewBox%3D%220%200%20220%20220%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.04%22%3E%20%3Cpath%20d%3D%22M20%2050h40a20%2020%200%200%201-40%200Z%22/%3E%3Cpath%20d%3D%22M32%2040c0-4%204-4%204-8M46%2040c0-4%204-4%204-8%22/%3E%20%3Cpath%20d%3D%22M150%2030c10%204%2022%200%2028-14%22/%3E%3Cpath%20d%3D%22M150%2030c-6%2010-2%2024%2012%2026%2010-2%2018-14%2016-40%22/%3E%20%3Cpath%20d%3D%22M40%20130v28M33%20130v9a7%207%200%200%200%2014%200v-9M62%20130c-7%200-9%209-9%2016s4%209%209%209v5%22/%3E%20%3Cpath%20d%3D%22M140%20170c0-20%2016-34%2038-34%200%2022-16%2036-38%2034Z%22/%3E%3Cpath%20d%3D%22M140%20170l22-22%22/%3E%20%3Cellipse%20cx%3D%22110%22%20cy%3D%22100%22%20rx%3D%2214%22%20ry%3D%228%22/%3E%3Cpath%20d%3D%22M98%2098c4%203%2020%203%2024%200%22/%3E%20%3Ccircle%20cx%3D%22190%22%20cy%3D%22100%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22200%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%22190%22%20r%3D%222%22/%3E%20%3C/svg%3E");
 }
 
-@media (prefers-color-scheme: dark) {
-  :root.tema-makanan[data-tema="otomatis"] body {
-    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22220%22%20height%3D%22220%22%20viewBox%3D%220%200%20220%20220%22%20fill%3D%22none%22%20stroke%3D%22%23FFFFFF%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20opacity%3D%22.04%22%3E%20%3Cpath%20d%3D%22M20%2050h40a20%2020%200%200%201-40%200Z%22/%3E%3Cpath%20d%3D%22M32%2040c0-4%204-4%204-8M46%2040c0-4%204-4%204-8%22/%3E%20%3Cpath%20d%3D%22M150%2030c10%204%2022%200%2028-14%22/%3E%3Cpath%20d%3D%22M150%2030c-6%2010-2%2024%2012%2026%2010-2%2018-14%2016-40%22/%3E%20%3Cpath%20d%3D%22M40%20130v28M33%20130v9a7%207%200%200%200%2014%200v-9M62%20130c-7%200-9%209-9%2016s4%209%209%209v5%22/%3E%20%3Cpath%20d%3D%22M140%20170c0-20%2016-34%2038-34%200%2022-16%2036-38%2034Z%22/%3E%3Cpath%20d%3D%22M140%20170l22-22%22/%3E%20%3Cellipse%20cx%3D%22110%22%20cy%3D%22100%22%20rx%3D%2214%22%20ry%3D%228%22/%3E%3Cpath%20d%3D%22M98%2098c4%203%2020%203%2024%200%22/%3E%20%3Ccircle%20cx%3D%22190%22%20cy%3D%22100%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2290%22%20cy%3D%22200%22%20r%3D%223%22/%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%22190%22%20r%3D%222%22/%3E%20%3C/svg%3E");
-  }
-}
-
 .banner-halaman {
   position: relative;
   display: flex;
@@ -7604,12 +7549,6 @@ header#header {
   background-image: var(--pola-badan-gelap);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root.tema-makanan[data-tema="otomatis"] body {
-    background-image: var(--pola-badan-gelap);
-  }
-}
-
 .tema-makanan body::before {
   content: "";
   position: fixed;
@@ -7829,19 +7768,6 @@ header#header::after {
   --peta-tepi: #2B2219;
   --peta-marka: #6B5220;
   --peta-pin: #2B221A;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root[data-tema="otomatis"] {
-    --peta-tanah: #1E1711;
-    --peta-blok: #2A2018;
-    --peta-taman: #1B2A1C;
-    --peta-air: #162530;
-    --peta-jalan: #3B3026;
-    --peta-tepi: #2B2219;
-    --peta-marka: #6B5220;
-    --peta-pin: #2B221A;
-  }
 }
 
 .tata-peta {
@@ -9859,4 +9785,17 @@ body[data-halaman="beranda"] .hero-makanan h1 {
   .kaki-tombol:hover {
     transform: none;
   }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease;
+}
+
+:root.ganti-tema,
+:root.ganti-tema *,
+:root.ganti-tema *::before,
+:root.ganti-tema *::after {
+  transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease, fill 0.4s ease, stroke 0.4s ease, box-shadow 0.4s ease !important;
 }
